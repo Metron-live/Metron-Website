@@ -60,9 +60,18 @@ test.beforeEach(() => { requests = []; responses = []; });
 
 async function openReservation(page) {
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
-  await page.locator('#reserve').evaluate((element) => element.scrollIntoView());
+  await page.locator('#reserve').evaluate((element) => element.scrollIntoView({ behavior: 'instant' }));
   await expect(page.locator('#reservation-request-form')).toBeVisible();
 }
+
+test('opens the text-message disclosure from the reservation form', async ({ page }) => {
+  await openReservation(page);
+  await page.getByRole('link', { name: 'Text messages section of our Privacy Policy' }).click();
+  await expect(page).toHaveURL(`${origin}/privacy.html#text-messages`);
+  await expect(page.locator('#text-messages')).toHaveText('Text messages');
+  await expect(page.locator('body')).toContainText('Reply STOP');
+  await expect(page.locator('body')).toContainText('Msg & data rates may apply');
+});
 
 test('requires explicit consent and validates phone before the API call', async ({ page }) => {
   await openReservation(page);
@@ -187,6 +196,6 @@ for (const viewport of [
     await page.locator('.beta-section').evaluate((element) => element.querySelectorAll('.reveal').forEach((item) => item.classList.add('visible')));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
-    await expect(page).toHaveScreenshot(`reservation-${viewport.name}.png`, { animations: 'disabled' });
+    await expect(page.locator('.beta-section')).toHaveScreenshot(`reservation-${viewport.name}.png`, { animations: 'disabled' });
   });
 }

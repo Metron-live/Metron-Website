@@ -35,7 +35,7 @@ test('uses one phone-first, email-alternative verified API flow', () => {
   assert.match(html, /id="reservation-consent"[^>]+type="checkbox" required/);
   assert.doesNotMatch(html, /id="reservation-consent"[^>]+checked/);
   assert.match(html, /href="\/terms\.html"/);
-  assert.match(html, /href="\/privacy\.html#launch-reservations"/);
+  assert.match(html, /href="\/privacy\.html#text-messages"/);
   assert.doesNotMatch(html, /\.netlify\/functions/);
   assert.equal(fs.existsSync(path.join(root, 'netlify.toml')), false);
   assert.equal(fs.existsSync(path.join(root, 'netlify', 'functions', 'beta-signup.js')), false);
@@ -58,4 +58,23 @@ test('discloses reservation processing, Twilio, retention, and deletion', () => 
   assert.match(copy, /up to 90 days afterward/);
   assert.match(copy, /Unverified reservation attempts are deleted or de-identified within 30 days/);
   assert.match(copy, /ask us to delete a reservation at any time/);
+});
+
+test('publishes complete SMS terms and links them from the reservation form', () => {
+  const copy = visibleText(privacy);
+  const reservationForm = html.match(/<form\b[^>]*\bid="reservation-request-form"[^>]*>[\s\S]*?<\/form>/i)?.[0] || '';
+
+  assert.match(reservationForm, /href="\/privacy\.html#text-messages"/);
+  assert.match(privacy, /<h2 id="text-messages">Text messages<\/h2>/);
+  assert.match(copy, /Verification codes you request\./);
+  assert.match(copy, /One launch-day text message with a link to download Metron\./);
+  assert.match(copy, /Optional product updates, but only if you separately consent/);
+  assert.match(copy, /Message frequency varies by message type\./);
+  assert.match(copy, /Verification codes are sent only when you request them\./);
+  assert.match(copy, /The launch-day download link is sent once\./);
+  assert.match(copy, /Optional product updates are recurring/);
+  assert.match(copy, /Msg & data rates may apply\./);
+  assert.match(copy, /Reply STOP to opt out of text messages\. Reply HELP for help/);
+  assert.match(copy, /Mobile carriers are not liable for delayed or undelivered messages\./);
+  assert.doesNotMatch(privacy, /—/);
 });
