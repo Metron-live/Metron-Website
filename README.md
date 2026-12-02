@@ -72,7 +72,7 @@ Emails submitted through the forms are collected via Formspree. You can:
 - Export to CSV
 - Set up integrations with Airtable, Google Sheets, Slack, etc.
 
-The parent interest form uses that same Formspree endpoint. Its collection contract is intentionally limited to a parent or guardian's email, the athlete age band (`13-15` or `16-17`), and an adult confirmation. Do not add a teen name, teen email, school, photo, free-text field, or any other teen information.
+The parent interest form uses that same Formspree endpoint. Its collection contract is intentionally limited to a parent or guardian's email, the athlete age band (`13-15` or `16-17`), and an adult confirmation. Do not add a teen name, teen email, school, photo, free-text field, hidden field, externally associated form control, or any other teen information. The parent or guardian email is purpose-limited in the page copy to an age-eligibility update.
 
 Run the form and local-link contract with:
 
