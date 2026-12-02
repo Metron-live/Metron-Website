@@ -65,16 +65,19 @@ test('publishes complete SMS terms and links them from the reservation form', ()
   const reservationForm = html.match(/<form\b[^>]*\bid="reservation-request-form"[^>]*>[\s\S]*?<\/form>/i)?.[0] || '';
 
   assert.match(reservationForm, /href="\/privacy\.html#text-messages"/);
+  assert.match(reservationForm, /one launch-day text with a Metron download link/);
+  assert.match(reservationForm, /Optional product updates require separate consent/);
+  assert.match(reservationForm, /Msg &amp; data rates may apply/);
   assert.match(privacy, /<h2 id="text-messages">Text messages<\/h2>/);
   assert.match(copy, /Verification codes you request\./);
   assert.match(copy, /One launch-day text message with a link to download Metron\./);
   assert.match(copy, /Optional product updates, but only if you separately consent/);
   assert.match(copy, /Message frequency varies by message type\./);
-  assert.match(copy, /Verification codes are sent only when you request them\./);
-  assert.match(copy, /The launch-day download link is sent once\./);
+  assert.match(copy, /We send a verification code each time you request one and one launch-day download link for your reservation\./);
   assert.match(copy, /Optional product updates are recurring/);
+  assert.match(privacy, /Msg & data rates may apply\./);
   assert.match(copy, /Msg & data rates may apply\./);
-  assert.match(copy, /Reply STOP to opt out of text messages\. Reply HELP for help/);
+  assert.match(copy, /Reply STOP at any time to opt out of text messages\. Reply HELP for help/);
   assert.match(copy, /Mobile carriers are not liable for delayed or undelivered messages\./);
   assert.doesNotMatch(privacy, /—/);
 });
