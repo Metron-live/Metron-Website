@@ -48,7 +48,9 @@ test('collects only parent email, age band, and adult confirmation', () => {
     assert.equal(count(form, /<input\b/gi), 2, 'form must have one email input and one checkbox');
     assert.equal(count(form, /<select\b/gi), 1, 'form must have one age-band select');
     assert.equal(count(form, /<textarea\b/gi), 0, 'form must not accept free-form teen data');
+    assert.equal(count(page, /<textarea\b/gi), 0, 'page must not expose a free-form teen data field');
     assert.equal(count(form, /\bcontenteditable\b/gi), 0, 'form must not expose another editable field');
+    assert.equal(count(page, /\bcontenteditable\b/gi), 0, 'page must not expose another editable surface');
     assert.equal(count(form, /<input\b[^>]*type="hidden"/gi), 0, 'form must not add hidden data fields');
     assert.match(form, /name="parent_or_guardian_email"[^>]*type="email"[^>]*maxlength="254"[^>]*required/);
     assert.match(form, /name="athlete_age_band"[^>]*required/);
