@@ -14,6 +14,9 @@ const count = (source, expression) => (source.match(expression) || []).length;
 const controlNames = (source) => [...source.matchAll(
     /<(?:input|select|textarea|button)\b[^>]*\bname="([^"]+)"/gi
 )].map((match) => match[1]).sort();
+const labels = new Map([...form.matchAll(
+    /<label\b[^>]*for="([^"]+)"[^>]*>([\s\S]*?)<\/label>/gi
+)].map((match) => [match[1], match[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]));
 const visibleText = (source) => source
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -54,6 +57,15 @@ test('contains exactly two fields and the adult confirmation checkbox', () => {
     assert.match(form, /name="athlete_age_band"[^>]*required/);
     assert.match(form, /name="adult_parent_confirmation"[^>]*type="checkbox"[^>]*required/);
     assert.doesNotMatch(form, /name="[^"]*(?:teen|athlete)_(?:name|email|school|photo)/i);
+    assert.deepEqual(
+        [...form.matchAll(/<(?:input|select)\b[^>]*\bid="([^"]+)"/gi)].map((match) => match[1]).sort(),
+        ['adult-confirmation', 'athlete-age-band', 'parent-email']
+    );
+    assert.match(labels.get('parent-email'), /^Parent or guardian email$/);
+    assert.match(labels.get('athlete-age-band'), /^Athlete age band$/);
+    assert.match(labels.get('adult-confirmation'), /^I confirm that I am 18 or older/);
+    assert.match(form, /id="athlete-age-band"[^>]*autocomplete="off"[^>]*aria-describedby="athlete-age-band-help"/);
+    assert.doesNotMatch(form, /type="(?:date|number)"/i);
 });
 
 test('states the adult-only boundary and makes no date or access promise', () => {
@@ -65,7 +77,9 @@ test('states the adult-only boundary and makes no date or access promise', () =>
     assert.match(text, /does not create an account, reserve access, or allow an athlete under 18 to use Metron\./);
     assert.match(text, /For adults only\. If you are under 18, do not submit this form\./);
     assert.match(text, /Enter your own email\. Do not enter your athlete's email address\./);
-    assert.match(text, /Do not send an athlete's name, email, school, photo, or any other information\./);
+    assert.match(text, /Choose only an age band\. Do not enter a birth date or exact age\./);
+    assert.match(text, /We collect only your parent or guardian email and the selected age band\./);
+    assert.match(text, /Do not send an athlete's name, email, school, photo, birth date, or any other information\./);
 });
 
 test('is linked from the homepage callout and footer', () => {
