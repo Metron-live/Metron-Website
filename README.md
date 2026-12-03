@@ -58,6 +58,7 @@ Point your domain's DNS to your hosting provider and configure in their dashboar
 ```
 metron-landing/
 ├── index.html              # Main landing page
+├── parent-interest.html    # Adult-only parent interest list
 ├── privacy.html            # Privacy Policy
 ├── terms.html              # Terms of Service
 ├── health-data-privacy.html # Consumer Health Data Privacy
@@ -70,6 +71,16 @@ Emails submitted through the forms are collected via Formspree. You can:
 - View submissions in the Formspree dashboard
 - Export to CSV
 - Set up integrations with Airtable, Google Sheets, Slack, etc.
+
+The parent interest form uses that same Formspree endpoint. It is for adults only; people under 18 are told not to submit it. Its collection contract is intentionally limited to a parent or guardian's email, the athlete age band (`13-15` or `16-17`), and an adult confirmation. Do not add a teen name, teen email, school, photo, free-text field, hidden field, externally associated form control, or any other teen information. The parent or guardian email is purpose-limited in the page copy to an age-eligibility update.
+
+Run the form and local-link contract with:
+
+```bash
+node --test tests/parent-interest-form.test.js
+```
+
+This check fails if any additional input, select, textarea, hidden field, content-editable surface, or externally associated control is added to the page.
 
 ## Local Development
 
