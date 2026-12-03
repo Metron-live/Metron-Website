@@ -80,6 +80,8 @@ Run the form and local-link contract with:
 node --test tests/parent-interest-form.test.js
 ```
 
+This check fails if any additional input, select, textarea, hidden field, content-editable surface, or externally associated control is added to the page.
+
 ## Local Development
 
 Just open `index.html` in your browser. No build step required.
