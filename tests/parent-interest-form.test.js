@@ -46,6 +46,8 @@ test('collects only parent email, age band, and adult confirmation', () => {
     assert.equal(count(page, /\bform=["']parent-interest-form["']/gi), 0, 'external controls must not attach to the form');
     assert.deepEqual(ageBandValues, ['', '13-15', '16-17'], 'age-band select must not expose other choices');
     assert.equal(count(form, /<input\b/gi), 2, 'form must have one email input and one checkbox');
+    assert.equal(count(form, /<input\b[^>]*type="email"/gi), 1, 'form must have exactly one email input');
+    assert.equal(count(form, /<input\b[^>]*type="text"/gi), 0, 'form must not accept a name or free text');
     assert.equal(count(form, /<select\b/gi), 1, 'form must have one age-band select');
     assert.equal(count(form, /<textarea\b/gi), 0, 'form must not accept free-form teen data');
     assert.equal(count(page, /<textarea\b/gi), 0, 'page must not expose a free-form teen data field');
@@ -66,6 +68,7 @@ test('states the adult-only boundary without a date or access promise', () => {
     assert.match(text, /This list is only so we can tell a parent or guardian if that changes\./);
     assert.match(text, /There is no promised date\./);
     assert.match(text, /does not create an account, reserve access, or allow an athlete under 18 to use Metron\./);
+    assert.match(text, /For adults only\. If you are under 18, do not submit this form\./);
     assert.match(text, /Use your own email and choose one age band\. Do not provide any other information about your athlete\./);
     assert.match(text, /We will use the parent or guardian email only for an age-eligibility update\./);
     assert.match(text, /Do not enter your athlete's email address\./);
