@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Interest List | Metron</title>
+    <meta name="description" content="An adult-only interest list for parents and guardians of athletes ages 13 to 17.">
+    <link rel="canonical" href="https://metron.live/parent-interest.html">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&amp;family=Inter:wght@600;700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --paper: #fafaf8;
+            --ink: #1a1a1a;
+            --ink-soft: #4a4a4a;
+            --night: #0f0f0f;
+            --accent: #d97706;
+            --accent-dark: #a94f03;
+            --line: rgba(26, 26, 26, 0.18);
+            --marble: url('/images/marble.png');
+            --black-marble: url('/images/black-marble.jpg');
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: var(--paper) var(--marble) center/cover fixed;
+            color: var(--ink);
+            font-family: 'Cardo', Georgia, serif;
+            line-height: 1.55;
+        }
+
+        a { color: inherit; }
+
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .site-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 72px;
+            padding: 0 5vw;
+            border-bottom: 1px solid var(--line);
+            background: rgba(250, 250, 248, 0.88) var(--marble) center/cover;
+        }
+
+        .wordmark {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--ink-soft);
+            font-weight: 700;
+            text-underline-offset: 0.25em;
+        }
+
+        main {
+            padding: clamp(3.5rem, 8vw, 7rem) 1.25rem;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(21rem, 1.1fr);
+            gap: clamp(2.5rem, 7vw, 6rem);
+            align-items: start;
+            width: min(100%, 67rem);
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 1rem;
+            color: var(--accent-dark);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 9ch;
+            margin: 0;
+            font-size: clamp(3rem, 7vw, 5.7rem);
+            font-weight: 400;
+            letter-spacing: -0.055em;
+            line-height: 0.97;
+        }
+
+        .intro {
+            max-width: 34rem;
+            margin: 1.5rem 0 0;
+            color: var(--ink-soft);
+            font-size: clamp(1.18rem, 2vw, 1.45rem);
+        }
+
+        .age-notice {
+            margin-top: 2rem;
+            padding: 1.1rem 1.25rem;
+            border-left: 3px solid var(--accent);
+            background: rgba(255, 255, 255, 0.48);
+            color: var(--ink-soft);
+        }
+
+        .age-notice strong { color: var(--ink); }
+
+        .form-card {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(1.5rem, 4vw, 2.4rem);
+            border-radius: 1.25rem;
+            background: var(--night) var(--black-marble) center/cover;
+            box-shadow: 0 1.75rem 4.5rem rgba(25, 18, 9, 0.2);
+            color: white;
+        }
+
+        .form-card::before {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.52);
+            content: '';
+        }
+
+        .form-card > * { position: relative; }
+
+        .form-card h2 {
+            margin: 0 0 0.5rem;
+            font-size: clamp(1.7rem, 3vw, 2.25rem);
+            font-weight: 400;
+        }
+
+        .form-summary {
+            margin: 0 0 1.6rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        form { display: grid; gap: 1.15rem; }
+        .field { display: grid; gap: 0.45rem; }
+        .field label { font-weight: 700; }
+
+        .field input,
+        .field select {
+            width: 100%;
+            min-height: 50px;
+            padding: 0.75rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 0.55rem;
+            background: var(--paper) var(--marble) center/cover;
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .field-help,
+        .privacy-note {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.9rem;
+        }
+
+        .adult-check {
+            display: grid;
+            grid-template-columns: 1.2rem 1fr;
+            gap: 0.7rem;
+            align-items: start;
+            font-size: 0.95rem;
+        }
+
+        .adult-check input {
+            width: 1.1rem;
+            height: 1.1rem;
+            margin: 0.2rem 0 0;
+            accent-color: var(--accent);
+        }
+
+        .submit-button {
+            min-height: 52px;
+            border: 0;
+            border-radius: 0.55rem;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .submit-button:hover { background: var(--accent-dark); }
+
+        footer {
+            padding: 2.25rem 5vw;
+            background: var(--night);
+            color: rgba(255, 255, 255, 0.58);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.25rem;
+            width: min(100%, 67rem);
+            margin: 0 auto;
+        }
+
+        .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+        .footer-links a { text-underline-offset: 0.2em; }
+
+        @media (max-width: 760px) {
+            .site-nav { min-height: 64px; padding: 0 1.25rem; }
+            .page-grid { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Primary navigation">
+        <a class="wordmark" href="/" aria-label="Metron home">Metron</a>
+        <a class="back-link" href="/">Back to home</a>
+    </nav>
+
+    <main>
+        <div class="page-grid">
+            <section aria-labelledby="page-title">
+                <p class="eyebrow">For parents and guardians</p>
+                <h1 id="page-title">A note for the future.</h1>
+                <p class="intro">Metron is for ages 18 and over today, and it will remain 18+ at launch. This list is only so we can tell a parent or guardian if that changes.</p>
+                <p class="age-notice"><strong>There is no promised date.</strong> Joining does not create an account, reserve access, or allow an athlete under 18 to use Metron.</p>
+            </section>
+
+            <section class="form-card" aria-labelledby="form-title">
+                <h2 id="form-title">Parent interest list</h2>
+                <p class="form-summary" id="form-summary">For adults only. If you are under 18, do not submit this form. Use your own email and select one age band. Do not provide any other information about your athlete.</p>
+
+                <form id="parent-interest-form" action="https://formspree.io/f/xkogdvbl" method="POST" aria-describedby="form-summary privacy-note">
+                    <div class="field">
+                        <label for="parent-email">Parent or guardian email</label>
+                        <input id="parent-email" name="parent_or_guardian_email" type="email" autocomplete="section-parent-interest email" inputmode="email" maxlength="254" aria-describedby="parent-email-help" required>
+                        <p class="field-help" id="parent-email-help">Enter your own email. Do not enter your athlete's email address.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="athlete-age-band">Athlete age band</label>
+                        <select id="athlete-age-band" name="athlete_age_band" autocomplete="off" required>
+                            <option value="" selected disabled>Select an age band</option>
+                            <option value="13-15">13 to 15</option>
+                            <option value="16-17">16 to 17</option>
+                        </select>
+                    </div>
+
+                    <label class="adult-check" for="adult-confirmation">
+                        <input id="adult-confirmation" name="adult_parent_confirmation" type="checkbox" value="confirmed" required>
+                        <span>I confirm that I am 18 or older and am the parent or legal guardian of an athlete age 13 to 17.</span>
+                    </label>
+
+                    <button class="submit-button" type="submit">Join the parent interest list</button>
+                    <p class="privacy-note" id="privacy-note">We will use the parent or guardian email only to tell you if Metron's age eligibility changes. Do not send an athlete's name, email, school, photo, or any other information. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>© 2026 Metron Health AI, Inc.</span>
+            <div class="footer-links">
+                <a href="/parent-interest.html" aria-current="page">Parent Interest</a>
+                <a href="/privacy.html">Privacy</a>
+                <a href="/terms.html">Terms</a>
+                <a href="/support.html">Support</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

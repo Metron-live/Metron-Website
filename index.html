@@ -2550,6 +2550,45 @@
         }
 
         /* ==========================================
+           PARENT INTEREST
+        ========================================== */
+        .parent-interest-callout {
+            padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+            background: url('images/marble.png') center/cover;
+            text-align: center;
+        }
+
+        .parent-interest-callout__inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .parent-interest-callout__eyebrow {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .parent-interest-callout h2 {
+            margin-bottom: 1rem;
+            font-family: 'Cardo', serif;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            font-weight: 400;
+        }
+
+        .parent-interest-callout p {
+            max-width: 620px;
+            margin: 0 auto 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================
            FOOTER
         ========================================== */
         footer {
@@ -3363,6 +3402,18 @@
 
 
     <!-- ==========================================
+         PARENT INTEREST
+    ========================================== -->
+    <aside class="parent-interest-callout" aria-labelledby="parent-interest-title">
+        <div class="parent-interest-callout__inner">
+            <span class="parent-interest-callout__eyebrow">For parents and guardians</span>
+            <h2 id="parent-interest-title">Interested in a future option for a younger athlete?</h2>
+            <p>Metron is for ages 18 and over today and at launch. Adults can join a parent interest list to hear if that eligibility changes. No date is promised.</p>
+            <a class="btn btn--primary" href="/parent-interest.html">Parent interest list</a>
+        </div>
+    </aside>
+
+    <!-- ==========================================
          CLOSING QUOTE
     ========================================== -->
     <section class="closing-quote reveal">
@@ -3388,6 +3439,7 @@
                 <span style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:url('images/marble.png') center/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Metron</span>
             </a>
             <div class="footer-links">
+                <a href="/parent-interest.html">Parent Interest</a>
                 <a href="/privacy.html">Privacy</a>
                 <a href="/terms.html">Terms</a>
                 <a href="/health-data-privacy.html">Health Data</a>
