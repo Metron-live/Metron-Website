@@ -100,6 +100,10 @@ def check_source(root: Path) -> list[str]:
     homepage = (root / "index.html").read_text(encoding="utf-8")
     if 'href="/health-data-privacy.html"' not in homepage:
         failures.append("index.html: missing Consumer Health Data Privacy link")
+    if 'href="/privacy.html"' not in source_paths["/terms"].read_text(encoding="utf-8"):
+        failures.append("terms.html: missing public Privacy Policy link")
+    if 'href="/health-data-privacy.html"' not in source_paths["/privacy"].read_text(encoding="utf-8"):
+        failures.append("privacy.html: missing public Consumer Health Data Privacy link")
 
     config = (root / "_config.yml").read_text(encoding="utf-8")
     netlify = (root / "netlify.toml").read_text(encoding="utf-8")
