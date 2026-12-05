@@ -1,3 +1,13 @@
 # Jekyll skips dot-folders by default; Apple fetches /.well-known/apple-app-site-association
 include:
   - .well-known
+
+# Repository guidance and working copy must never become public site content.
+exclude:
+  - CLAUDE.md
+  - METRON_VISION.md
+  - copy.md
+  - README.md
+  - node_modules
+  - test-results
+  - scripts
