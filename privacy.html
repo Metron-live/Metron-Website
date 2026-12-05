@@ -1,273 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy | Metron</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --bg: #FAFAF8;
-            --bg-alt: #F5F5F3;
-            --bg-card: #FFFFFF;
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --text-muted: #888888;
-            --border: #E8E8E6;
-            --accent: #E8734A;
-        }
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text-primary);
-            line-height: 1.7;
-            font-size: 16px;
-        }
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 64px;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            background: rgba(250, 250, 248, 0.9);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
-            z-index: 100;
-        }
-        .nav-inner {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-        }
-        .logo {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-primary);
-            text-decoration: none;
-            letter-spacing: 0.2em;
-        }
-        .content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 8rem 2rem 4rem;
-        }
-        .founders-note {
-            background: var(--bg-alt);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 3rem;
-        }
-        .founders-note p {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-        .founders-note p:last-child { margin-bottom: 0; }
-        .founders-note strong { color: var(--text-primary); }
-        h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.04em;
-            line-height: 1.05;
-        }
-        .last-updated {
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-        }
-        h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            letter-spacing: -0.03em;
-        }
-        h3 {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-top: 1.5rem;
-            margin-bottom: 0.75rem;
-        }
-        p { margin-bottom: 1rem; color: var(--text-secondary); }
-        ul, ol {
-            margin-bottom: 1rem;
-            padding-left: 1.5rem;
-            color: var(--text-secondary);
-        }
-        li { margin-bottom: 0.5rem; }
-        a { color: var(--accent); }
-        strong { color: var(--text-primary); }
-        footer {
-            background: #0f0f0f;
-            border-top: 1px solid rgba(255,255,255,0.07);
-            padding: 2.5rem 2rem;
-        }
-        .footer-content {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-        .footer-logo {
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-        }
-        .footer-logo-text {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: 0.2em;
-            color: rgba(255,255,255,0.75);
-            -webkit-text-fill-color: rgba(255,255,255,0.75);
-            background: none;
-            line-height: 1;
-        }
-        .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-        .footer-links a {
-            color: rgba(255,255,255,0.45);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: rgba(255,255,255,0.8); }
-        .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
-        @media (max-width: 768px) {
-            nav { padding: 1rem 1.5rem; }
-            .content { padding: 6rem 1.5rem 3rem; }
-            h1 { font-size: 2rem; }
-            .footer-content { flex-direction: column; text-align: center; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy: Metron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #f5f3ef; --card: #fff; --text: #1a1a1a; --muted: #6b7280; --accent: #c86800; --border: #e5e7eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0 16px 60px; background: var(--bg) url('/images/marble.png'); color: var(--text); font: 16px/1.7 Cardo, Georgia, serif; }
+    nav { max-width: 760px; margin: 0 auto; padding: 20px 0 0; }
+    .wordmark { color: var(--text); font: 700 22px/1 "Space Grotesk", sans-serif; letter-spacing: .08em; text-decoration: none; }
+    main { max-width: 760px; margin: 24px auto 0; padding: 24px 28px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    h1, h2, h3 { line-height: 1.3; } h1 { margin-top: 0; }
+    h2 { margin-top: 2em; padding-bottom: .4em; border-bottom: 1px solid var(--border); }
+    h3 { margin-top: 1.6em; } a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { padding: 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--bg); } hr { margin: 28px 0; border: 0; border-top: 1px solid var(--border); }
+    footer { max-width: 760px; margin: 28px auto 0; color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 600px) { main { padding: 20px 16px; } table { display: block; overflow-x: auto; } }
+  </style>
 </head>
 <body>
-    <nav>
-        <div class="nav-inner">
-            <a href="/" class="logo">METRON</a>
-        </div>
-    </nav>
-
-    <div class="content">
-        <div class="founders-note">
-            <p><em>A quick note from our founders:</em></p>
-            <p>This is a long privacy policy for compliance purposes, but we wanted to highlight one important point—</p>
-            <p><strong>We will not use your consumer health data for advertising purposes or sell or share health information to advertising platforms, data brokers, or information resellers. We use your consumer health data solely to provide the Services to you, including to tailor fitness recommendations and other Services you request.</strong></p>
-            <p>If you've got questions or concerns, email us at: <a href="mailto:privacy@metron.live">privacy@metron.live</a></p>
-        </div>
-
-        <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: January 7, 2026</p>
-
-        <p>At Metron ("we", "us"), we take your privacy seriously. This Privacy Policy describes how we collect and process your personal information through our website, mobile application, online service offerings and other products or services (collectively, the "Services").</p>
-
-        <p>We collect "consumer health data" in connection with our Services. Please refer to our <a href="health-data-privacy.html">Consumer Health Data Privacy Policy</a> for additional information about the processing of your consumer health data, and your rights under applicable state privacy laws with respect to such data.</p>
-
-        <h2>Categories of Personal Information We Collect</h2>
-        <p>We collect the following categories of personal information:</p>
-
-        <h3>Information you provide to us, including:</h3>
-        <ul>
-            <li>Contact information, such as your first and last name, email address, phone number and mailing address.</li>
-            <li>Account information, including your username and password.</li>
-            <li>Consumer health data, including fitness metrics, workout history, nutrition data, sleep patterns, recovery metrics, and other health-related information that you choose to share with us (see our Consumer Health Data Privacy Policy for more information).</li>
-            <li>Commercial data, including subscription history within our Services.</li>
-            <li>Payment information needed to complete your transactions with us. This information is processed by our payment service providers. We do not have access to your full payment card information.</li>
-            <li>Demographic data such as your age, date of birth, and gender.</li>
-            <li>Fitness goals and preferences, such as training objectives, dietary preferences, and activity levels.</li>
-            <li>Feedback or correspondence, such as information you provide when you contact us with questions, feedback, or otherwise correspond with us online.</li>
-        </ul>
-
-        <h3>Information we receive from third party sources, including:</h3>
-        <ul>
-            <li><strong>Third-Party Health and Fitness Services.</strong> When you explicitly grant us permission to collect data from third parties (such as your accounts with Garmin, Oura, Whoop, Apple Health, Strava, Withings, and others), information that you authorize will be transmitted through to us.</li>
-            <li><strong>Third-party login information,</strong> such as information we receive when you authenticate through a third-party service.</li>
-        </ul>
-
-        <h3>Information we collect automatically, including:</h3>
-        <ul>
-            <li><strong>Device data,</strong> such as your device's operating system type and version, browser type, IP address, unique identifiers, and general location information such as city, state or geographic area.</li>
-            <li><strong>Usage data,</strong> such as pages or screens you viewed, how long you spent on a page or screen, navigation paths, and whether you have opened our emails or clicked links within them.</li>
-        </ul>
-
-        <h2>How We Use Personal Information</h2>
-        <ul>
-            <li><strong>To provide our Services to you,</strong> including to provide personalized training plans, nutrition recommendations, and recovery insights based on the information you provide; provide support and assistance; create and manage your account; and process transactions.</li>
-            <li><strong>To communicate with you.</strong> We use personal information to respond to your requests, provide customer support, and communicate about our Services.</li>
-            <li><strong>To improve, monitor, and personalize our Services.</strong> We use personal information to improve our Services, understand your needs and interests, and personalize your experience.</li>
-            <li><strong>For research and development.</strong> We may use your personal information for research and development purposes, including to analyze and improve our Services. We may create aggregated, de-identified, or anonymous data from personal information we collect.</li>
-            <li><strong>Compliance and protection.</strong> We may use personal information to comply with legal obligations and to defend our company against legal claims or disputes.</li>
-        </ul>
-
-        <p><strong>We will not use your consumer health data for advertising purposes or sell or share such health information to advertising platforms, data brokers, or information resellers.</strong></p>
-
-        <h2>How We Disclose Your Data</h2>
-        <p>We may disclose your personal information to:</p>
-        <ul>
-            <li><strong>Service Providers.</strong> This includes AI service providers (such as Anthropic), cloud platform and hosting providers (such as Railway and AWS), and analytics providers.</li>
-            <li><strong>Law enforcement,</strong> government agencies or other third parties where we believe in good faith to be necessary or appropriate to comply with applicable laws.</li>
-            <li><strong>Business transferees,</strong> such as acquirers in business transactions involving our company.</li>
-            <li><strong>Other third parties</strong> at your direction or with your authorization.</li>
-        </ul>
-
-        <h2>Your Rights and Choices</h2>
-        <p>Depending on your location, you may request the following with respect to your consumer health data:</p>
-        <ul>
-            <li>Confirm whether we collect, share or sell your consumer health data.</li>
-            <li>Access your consumer health data</li>
-            <li>Delete your consumer health data</li>
-            <li>Withdraw your consent from our collection or sharing of your consumer health data.</li>
-        </ul>
-
-        <h2>How To Submit Personal Information Requests</h2>
-        <p>To submit a request regarding any of the rights described above, please send us an email at <a href="mailto:privacy@metron.live">privacy@metron.live</a></p>
-
-        <h2>Security</h2>
-        <p>We employ technical, organizational, and physical safeguards designed to protect the personal information we collect. We protect personal information in-transit and at rest using encryption and other security measures. However, no security measures are failsafe and we cannot guarantee the security of your personal information.</p>
-
-        <h2>Personal Information of Children</h2>
-        <p>We do not knowingly collect or solicit personal information from children under 18. If you are under 18, please do not attempt to register for or otherwise use the Services or send us any personal information. If we learn we have collected personal information from a child under 18, we will delete that information. If you believe that a child under 18 may have provided us personal information, please contact us at <a href="mailto:privacy@metron.live">privacy@metron.live</a></p>
-
-        <h2>Changes to this Privacy Policy</h2>
-        <p>We may need to change this Privacy Policy from time to time. If we do so, we will notify you by updating the date of this Privacy Policy and posting it on our website. If you use the Services after any changes have been posted, you acknowledge all of the changes.</p>
-
-        <h2>Contact Information</h2>
-        <p>If you have any questions or comments about this Privacy Policy, please contact us by email at: <a href="mailto:privacy@metron.live">privacy@metron.live</a></p>
-    </div>
-
-    <footer>
-        <div class="footer-content">
-            <a href="/" class="footer-logo"><span class="footer-logo-text">METRON</span></a>
-            <div class="footer-links">
-                <a href="/privacy.html">Privacy</a>
-                <a href="/terms.html">Terms</a>
-                <a href="/health-data-privacy.html">Health Data</a>
-                <a href="https://instagram.com/metron.ai" target="_blank" rel="noopener">Instagram</a>
-            </div>
-            <span class="footer-copy">&copy; 2026 Metron Health AI, Inc.</span>
-        </div>
-    </footer>
+  <nav aria-label="Home"><a class="wordmark" href="/">Metron</a></nav>
+  <main>
+<h1>Privacy Policy</h1>
+<p><strong>Metron Health AI, Inc.</strong> <strong>Effective date: December 10, 2026</strong></p>
+<hr>
+<p>This Privacy Policy explains what data Metron collects, why we collect it, how we use and protect it, and the choices you have. We've written it in plain English. If something is unclear, email us at <strong>privacy@metron.live</strong>.</p>
+<p>Our versioned <a href="consumer-health-data-privacy-policy.html">Consumer Health Data Privacy Policy</a> gives additional details about consumer health data categories, purposes, sources, sharing, third parties, and rights. It is the controlling notice for consumer health data.</p>
+<hr>
+<h2>1. Who we are</h2>
+<p>Metron is a personal wellness app for iOS. We help you track training, recovery, sleep, nutrition, and overall readiness using your own data and an AI coaching layer (Arete). References to "Metron," "we," "us," or "our" mean Metron Health AI, Inc.</p>
+<hr>
+<h2>2. Data we collect</h2>
+<h3>2.1 Account data</h3>
+<p>When you create an account we collect:</p>
+<ul><li><strong>Email address</strong> (required)</li><li><strong>Name</strong> (first name, optionally last name)</li><li><strong>Sign-in provider token:</strong> if you use Apple Sign-In or Google Sign-In, we receive a unique identifier from that provider. We do not receive your Apple ID password.</li><li><strong>Phone number</strong> (optional, for SMS verification if you choose it)</li></ul>
+<h3>2.2 Health and wellness data</h3>
+<p>Metron's core purpose is tracking your health. We collect:</p>
+<ul><li><strong>HealthKit data:</strong> with your explicit permission, we read workouts, steps, walking and running distance, active and resting energy, heart rate and beat-to-beat timing, resting heart rate, HRV (heart rate variability), sleep analysis, body weight, body-fat percentage, VO2 max, cycling cadence, and mindfulness sessions. You control which categories to share in iOS Health settings. We write only workouts you finish in Metron, with their active energy and walking or running distance; Metron does not request respiratory rate, blood oxygen, clinical records, or other HealthKit types.</li><li><strong>Manual logs:</strong> workouts you log in-app, food/nutrition entries, sleep notes, mood or recovery check-ins.</li><li><strong>Biometric scores:</strong> readiness, recovery, and pillar scores we calculate from the above data. These live in Metron's database and are not written back to HealthKit.</li><li><strong>Wearable sync data:</strong> if you connect a third-party wearable (see §2.4), we receive the data those services share with us.</li></ul>
+<h3>2.3 Arete AI chat data</h3>
+<p>Arete is Metron's AI coaching feature. When you use it:</p>
+<ul><li><strong>Conversation messages:</strong> your questions and Arete's responses are stored so Arete can reference prior context.</li><li><strong>Embeddings:</strong> a numerical representation of conversation history is stored to enable long-term memory and personalized responses. Embeddings are created on Metron's own servers. Your conversation text is not sent to a separate embedding provider.</li><li><strong>Context data passed to the AI:</strong> to give relevant advice, Arete receives only the relevant context needed for a response, such as summaries or derived signals from your recent workouts, sleep, heart rate variability, recovery, and other data from wearables you connect. We do not send raw HealthKit or wearable-provider records to the AI provider. Data from Strava, Oura and Withings is never sent to the AI provider.</li></ul>
+<p>If you choose voice input, Apple speech recognition transcribes microphone audio on your device. Metron does not send or store the recording; only the resulting text is handled like a message you typed. If you choose a spoken reply, Metron sends only Arete's response text to Cartesia to synthesize audio. That reply may mention wellness information, but Cartesia does not receive your microphone recording, account profile, raw health or wearable records, or the underlying context as a separate payload. If network speech is unavailable, the app may synthesize the reply on your device.</p>
+<p>Arete uses that context to personalize wellness coaching and explain patterns; it does not use wearable data for advertising or to make medical diagnoses. Arete's responses are powered by Anthropic's Claude through Metron's server-side infrastructure. Your messages and the relevant context are processed by Anthropic subject to its commercial terms and data processing addendum. Anthropic does not use Metron's commercial API inputs or outputs to train its models by default. Standard API inputs and outputs are deleted from Anthropic's backend within 30 days, subject to its stated safety, legal, and separately agreed retention exceptions. Metron does not opt your conversations into model training.</p>
+<h3>2.4 Wearable and third-party integrations</h3>
+<p>If you connect an external service, we receive data from it via OAuth (read-only access):</p>
+<table><thead><tr><th>Service</th><th>Data received</th></tr></thead><tbody><tr><td><strong>Strava</strong></td><td>Workout activities (type, duration, distance, heart rate, GPS route if present)</td></tr><tr><td><strong>Garmin</strong></td><td>Workouts, sleep, HRV, VO2 Max, stress scores</td></tr><tr><td><strong>Whoop</strong></td><td>Recovery scores, HRV, sleep stages, strain</td></tr><tr><td><strong>Google Health / Fitbit</strong></td><td>Sleep, activity and fitness, heart rate, health measurements, and weight data that you authorize</td></tr><tr><td><strong>Oura</strong></td><td>Sleep, readiness, activity, and workout data</td></tr><tr><td><strong>Withings</strong></td><td>Measurements and activity data</td></tr><tr><td><strong>Polar</strong></td><td>Workouts and measurements</td></tr><tr><td><strong>Hevy</strong></td><td>Strength workouts</td></tr></tbody></table>
+<p>We request the minimum OAuth scopes needed. You can revoke access at any time in your wearable provider's account settings or in Metron Settings → Integrations.</p>
+<p>We use Strava data only to show you your own activities. We do not use it with AI or analytics. We keep it for no more than 7 days.</p>
+<p>The use of information received from Google Health API and/or Developer Tools will adhere to the <a href="https://developers.google.com/health/policies/health-api-developer-user-data-policy">Google Health API Developer and User Data Policy</a>, including the Limited Use requirements.</p>
+<h3>2.4a Google Calendar</h3>
+<p>If you choose to connect Google Calendar, Metron asks Google for permission to see, create, change, and delete events on the Google calendars you own. We use this access only to provide features you can see in the app: we read the times of your existing events so your training plan is scheduled around times you are already busy, we add your planned Metron workouts to your calendar, we update or remove those workout events when your plan changes, and we notice when you move a Metron workout in Google Calendar so the app keeps the new time. Metron never changes or deletes events it did not create.</p>
+<p>We store the access keys Google gives us so the connection keeps working, and we store the workout times you set. We do not keep copies of your other calendar events. We do not sell Google user data. We do not use it for advertising, and we do not share it with advertising platforms, data brokers, or information resellers. We do not use it to decide creditworthiness or for lending. We do not use it to develop, improve, or train generalized artificial intelligence or machine learning models. No person at Metron reads your calendar data unless you ask us to in a support request, it is needed for security, or the law requires it.</p>
+<p>Metron's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy (<a href="https://developers.google.com/terms/api-services-user-data-policy">https://developers.google.com/terms/api-services-user-data-policy</a>), including the Limited Use requirements.</p>
+<p>You can disconnect Google Calendar at any time in Metron under Profile, Connected Services. When you disconnect, we revoke Metron's access with Google and delete the stored access keys. You can also remove Metron's access at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>. When you delete your Metron account, we delete all data we received from Google within 30 days. To ask for deletion by email, write to privacy@metron.live.</p>
+<h3>2.5 Subscription and billing data</h3>
+<p>Subscriptions are processed entirely by Apple via StoreKit. We never see your payment card number. We receive from Apple:</p>
+<ul><li>Whether you have an active subscription (Metron Free, Metron Pro, or Founding Member)</li><li>Subscription product identifier and expiry date</li><li>Transaction identifier (for receipt validation)</li></ul>
+<p>If Metron grants the no-card 30-day reverse trial, we store the trial start date, expiry date, and eligibility state in your account so we can provide Metron Pro access during the trial and return the account to Metron Free when it expires. If a verified reserver redeems the separate 90-day Founding Member Apple offer, Apple processes the offer, purchase confirmation, and renewal through StoreKit.</p>
+<h3>2.6 Workout video data (v2.0 preview)</h3>
+<p>When Metron generates a demonstration video for an exercise, that video is generated by our AI pipeline and stored on our servers. We do not process video footage of you.</p>
+<h3>2.7 Technical and usage data</h3>
+<p>We collect standard operational data:</p>
+<ul><li><strong>Device information:</strong> iOS version, device model, app version</li><li><strong>Product interaction:</strong> first-party events for installation, onboarding, plan use, workout starts and completions, adaptation decisions, trials, paywalls, purchases, and exact-day retention. A random installation identifier lets us count activity before sign-up; when you create or sign in to an account, we link that identifier and its earlier events to your account.</li><li><strong>Crash and performance diagnostics:</strong> stack traces, launch and hang measurements, and related diagnostics; after sign-in these may be associated with your Metron user ID</li><li><strong>API request logs:</strong> timestamps and endpoints accessed (not payload content), retained for 30 days</li><li><strong>Push notification tokens:</strong> to send you workout reminders or recovery alerts if you opt in</li></ul>
+<p>We do not use advertising identifiers (IDFA). We do not sell data to advertisers.</p>
+<p>Product-interaction events are stored only in Metron's Postgres database; the app does not include a third-party product-analytics SDK. Event properties come from a closed, versioned list. They do not contain health measurements, workout values, Arete messages, notes, or other free text. We use them to measure the onboarding and purchase funnel, whether athletes return to view a plan on specific calendar days, and aggregate plan follow-through.</p>
+<hr>
+<h2>3. How we use your data</h2>
+<table><thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead><tbody><tr><td>Operate the app: calculate scores, display your data</td><td>Contract (providing the service you signed up for)</td></tr><tr><td>AI coaching: personalize Arete's responses</td><td>Contract and your explicit AI permission</td></tr><tr><td>Wearable sync: display third-party data in your dashboard</td><td>Your explicit consent (OAuth authorization)</td></tr><tr><td>Send you notifications</td><td>Your explicit consent (iOS permission prompt)</td></tr><tr><td>Improve Metron: fix bugs and measure onboarding, plan-follow-through, retention, and purchase funnels using product-interaction events and data you log yourself</td><td>Legitimate interest</td></tr><tr><td>Fraud prevention and security</td><td>Legitimate interest</td></tr><tr><td>Comply with legal obligations</td><td>Legal obligation</td></tr></tbody></table>
+<p>We do not use health data for advertising purposes. We do not sell your data.</p>
+<p>We use product-interaction events and de-identified, aggregated data you log yourself to improve Metron. We never use data from Apple Health or connected wearables for this.</p>
+<h3>3.1 Text messages</h3>
+<p>If you provide a mobile phone number to reserve Metron or create an account, we may send you SMS text messages for the following purposes:</p>
+<ul><li>Verification codes you request to confirm your phone number or account.</li><li>One launch-day text message with a link to download Metron.</li><li>Optional product updates, only if you separately consent to receive them.</li></ul>
+<p>Message frequency varies. Verification codes are sent only when you request them, the launch-day download link is sent once, and optional updates may recur only if you consent. Msg &amp; data rates may apply.</p>
+<p>Reply STOP at any time to opt out of text messages. You may receive one final message confirming your opt-out. Reply HELP for help, or email <strong>support@metron.live</strong>. Mobile carriers are not liable for delayed or undelivered messages.</p>
+<hr>
+<h2>4. How we share your data</h2>
+<p>We share data only as described here:</p>
+<p><strong>Service providers (processors):</strong> We use third-party services to operate Metron. These companies access your data only to perform services on our behalf and are contractually prohibited from using it for other purposes:</p>
+<table><thead><tr><th>Provider</th><th>Purpose and limits</th></tr></thead><tbody><tr><td>Railway / cloud hosting </td><td>App server hosting and database. Its contract review must cover the consumer health data it hosts.</td></tr><tr><td>Anthropic </td><td>AI processing for Arete and approved wellness features after explicit AI permission. Metron sends only the context needed for the request.</td></tr><tr><td>Cartesia </td><td>Text-to-speech for spoken Arete replies. Response text may mention wellness information. Metron does not send microphone recordings, account profile data, raw health or wearable records, or the underlying context as a separate payload.</td></tr><tr><td>OpenAI </td><td>Safety moderation for the shipped generative-video path only. Metron policy prohibits consumer health data, account identifiers, and Arete messages in that path.</td></tr><tr><td>Sentry </td><td>Redacted product-interaction analytics and crash/performance monitoring. Metron does not intentionally send request bodies, conversation text, or health values.</td></tr><tr><td>Twilio </td><td>Phone or email one-time verification. Metron sends no health data in verification messages.</td></tr><tr><td>Apple </td><td>StoreKit subscription processing, Sign in with Apple, HealthKit at your direction, and push delivery. Metron never receives your payment-card number.</td></tr><tr><td>Google Health / Fitbit and Google Calendar </td><td>Health data and calendar features you explicitly connect, subject to minimum scopes and Google's Limited Use requirements.</td></tr><tr><td>Strava </td><td>Workout activities you authorize Metron to read.</td></tr><tr><td>Garmin </td><td>Workouts and wellness data you authorize Metron to read.</td></tr><tr><td>Whoop </td><td>Recovery, sleep, strain, and workout data you authorize Metron to read.</td></tr><tr><td>Oura </td><td>Sleep, readiness, activity, and workout data you authorize Metron to read.</td></tr><tr><td>Withings </td><td>Measurements and activity data you authorize Metron to read.</td></tr><tr><td>Polar </td><td>Workouts and measurements you authorize Metron to read.</td></tr><tr><td>Hevy </td><td>Strength workouts you authorize Metron to read.</td></tr></tbody></table>
+<p>Metron creates production embeddings on its own servers. It does not send user text or embeddings to a separate embedding provider. Metron does not send user data to DeepSeek  or Voyage AI . Metabase  is restricted to authorized internal operational reporting and may not export free-text or row-level consumer health data.</p>
+<p><strong>Legal requirements:</strong> We may disclose data if required by law, court order, or to protect the rights and safety of Metron or our users.</p>
+<p><strong>Business transfers:</strong> If Metron is acquired or merges with another company, your data may transfer to the new entity. We will notify you via email before your data is subject to a different privacy policy.</p>
+<p>We do not sell, rent, or trade your personal data to any third party for their own purposes.</p>
+<hr>
+<h2>5. Data retention</h2>
+<table><thead><tr><th>Data type</th><th>Retention period</th></tr></thead><tbody><tr><td>Account data</td><td>Until you delete your account</td></tr><tr><td>Health/wellness logs</td><td>Until you delete your account, or you delete individual entries</td></tr><tr><td>Arete conversation history</td><td>Until you delete your account, or you clear history in Settings</td></tr><tr><td>Wearable sync data</td><td>Until you delete the data or your account. Strava data: no more than 7 days.</td></tr><tr><td>Aggregated/deidentified data you log yourself</td><td>May remain after it can no longer be linked to you. Never includes data from Apple Health or connected wearables.</td></tr><tr><td>API request logs</td><td>30 days</td></tr><tr><td>Product-interaction, crash, and performance diagnostics</td><td>90 days</td></tr></tbody></table>
+<p>When you disconnect a service, we revoke Metron's access where the provider supports it and stop retrieving data. When you delete your account, we promptly delete your data from our active systems and revoke connected services. Operational API request logs and product-interaction, crash, and performance diagnostics age out under the 30- and 90-day periods above; they do not contain request payloads. We promptly delete or anonymize personal data after an account deletion, except where the law requires us to keep it. Backups are overwritten on their normal schedule.</p>
+<hr>
+<h2>6. Your rights and choices</h2>
+<h3>6.1 Access and portability</h3>
+<p>You can view all your logged data inside the Metron app. To request a machine-readable export of your data, email <strong>privacy@metron.live</strong> with subject line "Data Export Request." We will respond within 30 days.</p>
+<h3>6.2 Correction</h3>
+<p>You can edit your account information in Settings → Profile at any time.</p>
+<h3>6.3 Deletion</h3>
+<p>To delete your account and all associated data: Settings → Account → Delete Account. The app signs you out when deletion succeeds, and the deletion is permanent and cannot be undone. Alternatively, email <strong>privacy@metron.live</strong> with subject "Account Deletion Request." See §5 for the data deleted, anonymized, or retained for a limited period.</p>
+<h3>6.4 Revoking consents</h3>
+<ul><li><strong>HealthKit:</strong> iOS Settings → Privacy &amp; Security → Health → Metron</li><li><strong>Notifications:</strong> iOS Settings → Notifications → Metron</li><li><strong>Wearable integrations:</strong> Metron Settings → Integrations → Disconnect</li></ul>
+<h3>6.5 California residents</h3>
+<p>Metron does not currently meet the business thresholds that make the CCPA apply, and it monitors those thresholds. We nevertheless provide access and deletion channels and do not sell or share personal information for cross-context behavioral advertising. Other California privacy laws may apply independently. To exercise a request, use the channels in §6.1 and §6.3 above. We will not discriminate against you for exercising a privacy right.</p>
+<h3>6.6 Where Metron is offered</h3>
+<p>Metron is offered in the United States only and is not intended for use in other countries.</p>
+<hr>
+<h2>7. Data security</h2>
+<p>We protect your data using:</p>
+<ul><li>Encrypted connections (HTTPS/TLS) for all data in transit</li><li>Encrypted storage at rest for your database records</li><li>Authentication tokens stored in iOS Keychain (not plain storage)</li><li>Principle of least privilege for internal system access</li></ul>
+<p>No security system is perfect. If you believe your account has been compromised, change your password immediately and email <strong>privacy@metron.live</strong>.</p>
+<p>If a breach affects your health data, we will notify you and regulators as required by law.</p>
+<hr>
+<h2>8. Children's privacy</h2>
+<p>Metron is an adult wellness service for people age 18 and older. It is not directed to children. You may not create an account or use Metron if you are under 18. If we learn that an under-18 user created an account, we will disable and delete it as required. If you believe a child provided data to Metron, email <strong>privacy@metron.live</strong>.</p>
+<hr>
+<h2>9. Changes to this policy</h2>
+<p>We will notify you of material changes by email (to the address on your account) and by an in-app notice at least 14 days before changes take effect. Continued use of Metron after that date constitutes acceptance. For minor changes (typo fixes, clarifications that don't affect your rights), we will update the effective date.</p>
+<hr>
+<h2>10. Contact</h2>
+<p><strong>Privacy inquiries:</strong> privacy@metron.live <strong>General support:</strong> support@metron.live <strong>Metron Health AI, Inc.</strong></p>
+<hr>
+<p>*This policy was last reviewed by the Metron team on December 10, 2026.*</p>
+  </main>
+  <footer>
+    <p><a href="/terms.html">Terms of Service</a> | <a href="/privacy.html">Privacy Policy</a> | <a href="/health-data-privacy.html">Consumer Health Data Privacy</a></p>
+    <p>&copy; 2026 Metron Health AI, Inc.</p>
+  </footer>
 </body>
 </html>
