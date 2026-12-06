@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 from pathlib import Path
 import re
 import sys
@@ -29,6 +30,11 @@ PUBLIC_REQUIREMENTS = {
     ),
     "/privacy": (
         "2.3 Arete AI chat data",
+        "3.1 Text messages",
+        "Msg & data rates may apply",
+        "STOP",
+        "HELP",
+        "Mobile carriers are not liable",
         "Data retention",
         "Anthropic",
         "Cartesia",
@@ -70,8 +76,9 @@ def check_live(base_url: str) -> list[str]:
         if status != 200:
             failures.append(f"{path}: expected 200, received {status}")
             continue
+        decoded_body = html.unescape(body)
         for phrase in phrases:
-            if phrase.casefold() not in body.casefold():
+            if phrase.casefold() not in decoded_body.casefold():
                 failures.append(f"{path}: missing {phrase!r}")
     for path in INTERNAL_PATHS:
         try:
@@ -92,17 +99,24 @@ def check_source(root: Path) -> list[str]:
         "/health-data-privacy": root / "health-data-privacy.html",
     }
     for path, phrases in PUBLIC_REQUIREMENTS.items():
-        body = source_paths[path].read_text(encoding="utf-8")
+        body = html.unescape(source_paths[path].read_text(encoding="utf-8"))
         for phrase in phrases:
             if phrase.casefold() not in body.casefold():
                 failures.append(f"{source_paths[path]}: missing {phrase!r}")
 
     homepage = (root / "index.html").read_text(encoding="utf-8")
+    privacy_html = source_paths["/privacy"].read_text(encoding="utf-8")
     if 'href="/health-data-privacy.html"' not in homepage:
         failures.append("index.html: missing Consumer Health Data Privacy link")
+    if 'href="/privacy.html#text-messages"' not in homepage:
+        failures.append("index.html: missing Text messages privacy section link")
+    if 'id="text-messages"' not in privacy_html:
+        failures.append("privacy.html: missing #text-messages anchor")
+    if any(dash in privacy_html for dash in ("—", "&mdash;", "&#8212;")):
+        failures.append("privacy.html: contains forbidden em dash")
     if 'href="/privacy.html"' not in source_paths["/terms"].read_text(encoding="utf-8"):
         failures.append("terms.html: missing public Privacy Policy link")
-    if 'href="/health-data-privacy.html"' not in source_paths["/privacy"].read_text(encoding="utf-8"):
+    if 'href="/health-data-privacy.html"' not in privacy_html:
         failures.append("privacy.html: missing public Consumer Health Data Privacy link")
 
     config = (root / "_config.yml").read_text(encoding="utf-8")
