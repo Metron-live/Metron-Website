@@ -71,6 +71,16 @@ Emails submitted through the forms are collected via Formspree. You can:
 - Export to CSV
 - Set up integrations with Airtable, Google Sheets, Slack, etc.
 
+The adult-only parent interest list is available at `/parent-interest.html`. It
+uses the same Formspree endpoint and accepts only a parent or guardian email,
+one athlete age band (not a birth date or exact age), and the required adult
+confirmation. It has no free-text or file field for information about the
+athlete. Run its contract and local-link checks with:
+
+```bash
+node --test tests/parent-interest-form.test.js
+```
+
 ## Local Development
 
 Just open `index.html` in your browser. No build step required.
