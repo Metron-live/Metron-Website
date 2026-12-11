@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 
 ENTITY = "Metron Health AI, Inc."
-EFFECTIVE_DATE = "December 10, 2026"
+EFFECTIVE_DATE = "December 11, 2026"
 PUBLIC_REQUIREMENTS = {
     "/terms": (
         "18 years old",
