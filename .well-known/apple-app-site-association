@@ -1,1 +1,24 @@
-{"webcredentials":{"apps":["DC6RSGMEZN.com.benshaishapira.metron"]}}
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["CJNF8CBX7P.com.metron.live"],
+        "components": [
+          { "/": "/", "exclude": true, "comment": "home page stays in the browser" },
+          { "/": "/privacy*", "exclude": true },
+          { "/": "/terms*", "exclude": true },
+          { "/": "/health-data*", "exclude": true },
+          { "/": "/consumer-health-privacy*", "exclude": true },
+          { "/": "/support*", "exclude": true },
+          { "/": "/*" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "DC6RSGMEZN.com.benshaishapira.metron",
+      "CJNF8CBX7P.com.metron.live"
+    ]
+  }
+}
