@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-signup="a">
 
 <head>
 <meta charset="UTF-8">
@@ -34,3300 +34,249 @@
     <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* ==========================================
-           RESET & BASE
-        ========================================== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg: #FAFAF8;
-            --bg-alt: #F5F5F3;
-            --bg-card: transparent;
-            --marble: url('images/marble.png') center/cover;
-            --bg-dark: #0f0f0f;
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --text-muted: #888888;
-            --border: #E8E8E6;
-            --border-dark: #D4D4D2;
-            --accent: #F5A623;
-            --accent-light: rgba(245, 166, 35, 0.08);
-            --accent-mid: rgba(245, 166, 35, 0.18);
-            --green: #22c55e;
-            --yellow: #fbbf24;
-            --red: #ef4444;
-            --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
-            --shadow-card-hover: 0 2px 6px rgba(0,0,0,0.06), 0 20px 48px rgba(0,0,0,0.10);
-            --shadow-phone: 0 40px 100px rgba(0,0,0,0.22), 0 10px 30px rgba(0,0,0,0.10);
-            --radius-card: 20px;
-            --nav-height: 80px;
-            --section-v: clamp(4rem, 8vw, 7rem);
-            --max-w: 1100px;
-            --max-w-narrow: 720px;
-            --ease: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        body {
-            font-family: 'Cardo', 'Inter', -apple-system, BlinkMacSystemFont, serif;
-            background: url('images/marble.png') center/cover fixed;
-            color: var(--text-primary);
-            line-height: 1.6;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Inter', -apple-system, sans-serif;
-            letter-spacing: -0.04em;
-            line-height: 1.15;
-        }
-
-        /* ==========================================
-           TYPOGRAPHY UTILITIES
-        ========================================== */
-        .t-display {
-            font-size: clamp(2.4rem, 5.5vw, 4rem);
-            font-weight: 700;
-            letter-spacing: -0.04em;
-            line-height: 1.08;
-        }
-
-        .t-h2 {
-            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.18;
-        }
-
-        .t-body-lg {
-            font-size: 1.125rem;
-            line-height: 1.75;
-        }
-
-        .t-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: var(--accent);
-        }
-
-        .text-gradient {
-            background: linear-gradient(120deg, var(--accent) 0%, #C95A32 45%, var(--accent) 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient-shift 5s linear infinite;
-        }
-
-        .text-muted { color: var(--text-muted); }
-        .text-secondary { color: var(--text-secondary); }
-
-        /* ==========================================
-           LAYOUT UTILITIES
-        ========================================== */
-        .container {
-            max-width: var(--max-w);
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .container--narrow {
-            max-width: var(--max-w-narrow);
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .section {
-            padding: var(--section-v) 0;
-        }
-
-        .section--alt {
-            background: url('images/marble.png') center/cover;
-        }
-
-        .section--dark {
-            background: var(--bg-dark);
-            color: white;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .section-header .t-label {
-            margin-bottom: 0.75rem;
-            display: block;
-        }
-
-        /* ==========================================
-           SCROLL REVEAL
-        ========================================== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            .reveal { opacity: 1; transform: none; }
-        }
-
-        /* ==========================================
-           ANIMATIONS
-        ========================================== */
-        @keyframes gradient-shift {
-            0%   { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-            50%       { transform: translateY(-14px) rotate(1deg); }
-        }
-
-        @keyframes pulse-ring {
-            0%   { box-shadow: 0 0 0 0 rgba(232, 115, 74, 0.45); }
-            70%  { box-shadow: 0 0 0 14px rgba(232, 115, 74, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(232, 115, 74, 0); }
-        }
-
-        @keyframes badge-float {
-            0%, 100% { transform: translateY(0px); }
-            50%       { transform: translateY(-7px); }
-        }
-
-        @keyframes scroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        @keyframes dot-blink {
-            0%, 100% { opacity: 1; }
-            50%       { opacity: 0.3; }
-        }
-
-        /* ==========================================
-           SOCRATES QUOTE HERO
-        ========================================== */
-        /* Quote overlay on video */
-        .quote-overlay {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            z-index: 3;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-left: clamp(2rem, 6vw, 6rem);
-            padding-right: 2rem;
-            pointer-events: none;
-        }
-
-        .quote-hero__text {
-            font-family: 'Cardo', serif;
-            font-size: clamp(1.8rem, 3.5vw, 3rem);
-            font-weight: 400;
-            font-style: normal;
-            text-align: left;
-            max-width: 900px;
-            line-height: 1.1;
-            letter-spacing: 0.25em;
-            background: url('images/marble.png') center/cover fixed;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 15px rgba(0,0,0,0.3));
-            opacity: 0.3;
-            animation: cinematicFadeIn 900ms cubic-bezier(0.25, 0.1, 0.25, 1) 1.5s forwards;
-        }
-
-        /* Marble dust particles */
-        .quote-hero__particles {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .quote-hero__particle {
-            position: absolute;
-            width: 2px;
-            height: 2px;
-            background: rgba(210, 195, 175, 0.3);
-            border-radius: 50%;
-            animation: particleDrift linear infinite;
-        }
-        @keyframes particleDrift {
-            0% { transform: translateY(0) translateX(0); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
-        }
-
-        .quote-hero__attribution {
-            font-family: 'Cardo', serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            font-style: normal;
-            letter-spacing: -0.01em;
-            margin-top: 1.5rem;
-            text-align: left;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.3;
-            animation: cinematicFadeIn 900ms cubic-bezier(0.25, 0.1, 0.25, 1) 1.5s forwards;
-        }
-
-        .scroll-cue {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 4;
-            width: 64px;
-            height: 64px;
-            opacity: 0.3;
-            animation: scrollCueReveal 500ms ease-out 2.2s forwards;
-        }
-
-        .scroll-cue__heptagon {
-            position: absolute;
-            inset: 0;
-            width: 64px;
-            height: 64px;
-            animation: heptagonSpin 12s linear infinite;
-        }
-
-        .scroll-cue__arrow-fixed {
-            position: absolute;
-            inset: 0;
-            width: 64px;
-            height: 64px;
-            z-index: 1;
-        }
-
-        @keyframes scrollCueReveal {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes heptagonSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Cinematic load sequence — nav items fade in with logo */
-        .nav--quote-mode .nav__links,
-        .nav--quote-mode .nav__cta,
-        .nav--quote-mode .nav__hamburger,
-        .nav--quote-mode .nav__logo-subtitle {
-            opacity: 0.3;
-            animation: logoFadeIn 900ms cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s forwards;
-        }
-
-        /* Logo: fades in at 3.5s (when quote is fully visible) */
-        .nav--quote-mode .nav__logo-icon,
-        .nav--quote-mode .nav__logo-text {
-            opacity: 0;
-            animation: logoFadeIn 2s cubic-bezier(0.25, 0.1, 0.25, 1) 3.5s forwards;
-        }
-
-        @keyframes logoFadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes cinematicFadeIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Tagline corner: fades in at 0.9s */
-        .video-banner__tagline-corner {
-            opacity: 0.3;
-            animation: cinematicFadeIn 700ms cubic-bezier(0.25, 0.1, 0.25, 1) 0.9s forwards;
-        }
-
-        /* Scroll cue: fades in at 5s (after everything else) */
-
-        /* After animation completes, ensure pointer events work */
-
-        /* Tagline corner on video */
-
-
-        /* Skip intro on repeat visits (sessionStorage) */
-        .hero-skip-intro .quote-hero__text,
-        .hero-skip-intro .quote-hero__attribution,
-        .hero-skip-intro .scroll-cue,
-        .hero-skip-intro .video-banner__tagline-corner,
-        .hero-skip-intro .nav--quote-mode .nav__links,
-        .hero-skip-intro .nav--quote-mode .nav__cta,
-        .hero-skip-intro .nav--quote-mode .nav__hamburger,
-        .hero-skip-intro .nav--quote-mode .nav__logo-subtitle,
-        .hero-skip-intro .nav--quote-mode .nav__logo-m,
-        .hero-skip-intro .nav--quote-mode .nav__logo-wordmark-img,
-        .hero-skip-intro .nav--quote-mode .nav__mega-trigger {
-            opacity: 1 !important;
-            animation: none !important;
-            transform: none !important;
-        }
-
-        /* ==========================================
-           SECTION DIVIDERS
-        ========================================== */
-        .section-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-            padding: 3rem 0;
-        }
-        .section-divider__line {
-            height: 1px;
-            width: 80px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-        }
-        .section-divider__heptagon {
-            width: 16px;
-            height: 16px;
-            opacity: 0.5;
-        }
-        .section-divider__heptagon polygon {
-            fill: none;
-            stroke: var(--accent);
-            stroke-width: 1.5;
-        }
-
-        /* ==========================================
-           VIDEO VIGNETTE
-        ========================================== */
-        .video-banner__vignette {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
-            pointer-events: none;
-        }
-
-        /* ==========================================
-           PARALLAX VIDEO
-        ========================================== */
-        .video-banner__video {
-            will-change: transform;
-        }
-
-        /* ==========================================
-           SMOOTH SCROLL REVEAL
-        ========================================== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-delay-1 { transition-delay: 0.15s; }
-        .reveal-delay-2 { transition-delay: 0.3s; }
-        .reveal-delay-3 { transition-delay: 0.45s; }
-
-        /* ==========================================
-           DROP CAPS
-        ========================================== */
-        .drop-cap::first-letter {
-            font-family: 'Cardo', serif;
-            font-size: 3.5em;
-            float: left;
-            line-height: 0.8;
-            margin-right: 0.08em;
-            margin-top: 0.05em;
-            color: var(--accent);
-        }
-
-        /* ==========================================
-           PULL QUOTES
-        ========================================== */
-        .pull-quote {
-            font-family: 'Cardo', serif;
-            font-size: clamp(1.4rem, 3vw, 2.2rem);
-            font-style: italic;
-            color: var(--accent);
-            text-align: center;
-            padding: 2rem 3rem;
-            position: relative;
-            line-height: 1.4;
-        }
-        .pull-quote::before {
-            content: '"';
-            font-size: 4rem;
-            color: var(--accent);
-            opacity: 0.3;
-            position: absolute;
-            top: -0.5rem;
-            left: 1rem;
-            font-family: 'Cardo', serif;
-        }
-
-        /* ==========================================
-           CLOSING QUOTE (above footer)
-        ========================================== */
-        .closing-quote {
-            background: #000;
-            padding: 5rem 2rem;
-            text-align: center;
-        }
-        .closing-quote__text {
-            font-family: 'Cardo', serif;
-            font-size: clamp(1.3rem, 2.5vw, 2rem);
-            font-style: italic;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            max-width: 650px;
-            margin: 0 auto 1rem;
-            line-height: 1.5;
-        }
-        .closing-quote__attribution {
-            font-family: 'Cardo', serif;
-            font-size: 0.95rem;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.6;
-        }
-
-        /* ==========================================
-           BUTTONS
-        ========================================== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 1.4rem;
-            border-radius: 10px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all var(--ease);
-            border: none;
-            white-space: nowrap;
-        }
-
-        .btn-primary {
-            background: var(--text-primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            opacity: 0.85;
-            transform: translateY(-2px);
-        }
-
-        .btn-accent {
-            background: var(--accent);
-            color: white;
-            animation: pulse-ring 2.5s infinite;
-        }
-
-        .btn-accent:hover {
-            background: #D4612F;
-            transform: translateY(-2px);
-        }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1.5px solid var(--border-dark);
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--text-primary);
-        }
-
-        /* ==========================================
-           NAVIGATION
-        ========================================== */
-        .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: var(--nav-height);
-            display: flex;
-            align-items: center;
-            padding: 0 2rem;
-            background: transparent;
-            transition: background var(--ease), border-color var(--ease), backdrop-filter var(--ease);
-            border-bottom: 1px solid transparent;
-            z-index: 100;
-        }
-
-        /* Marble text fill utility */
-        .marble-fill {
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* All white text on dark sections gets marble fill */
-        .section--dark h2,
-        .section--dark h3,
-        .section--dark p,
-        .section--dark span,
-        .section--dark li,
-        .section--dark a,
-        .section--dark label,
-        .section--dark .btn,
-        footer h2,
-        footer h3,
-        footer p,
-        footer span,
-        footer a,
-        footer li {
-            background: url('images/marble.png') center/cover !important;
-            -webkit-background-clip: text !important;
-            background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-        }
-
-        /* Keep buttons visible with marble border */
-        .section--dark .btn,
-        footer .btn {
-            border-color: rgba(200, 190, 175, 0.4) !important;
-        }
-
-        /* Over the video: marble text, transparent bg */
-        .nav--over-video .nav__logo-icon path { fill: url(#marblePattern); }
-        .nav--over-video .nav__logo-text {
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav--over-video .nav__link {
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 1;
-        }
-        .nav--over-video .nav__link:hover { opacity: 0.8; }
-        .nav--over-video .nav__hamburger span { background: #e8ddd0; }
-        .nav--over-video .nav__cta {
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            border-color: rgba(232,221,208,0.4);
-        }
-        .nav--over-video .nav__cta:hover {
-            opacity: 0.8;
-        }
-
-        .nav.scrolled {
-            background: url('images/marble.png') center/cover;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-bottom-color: rgba(200, 190, 175, 0.4);
-        }
-
-        /* When scrolled: marble bg, amber accents, dark text */
-        .nav.scrolled .nav__logo-icon path { fill: var(--accent); }
-        .nav.scrolled .nav__logo-text {
-            background: none !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: var(--accent) !important;
-            color: var(--accent);
-        }
-        .nav.scrolled .nav__logo-tm {
-            background: none !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: var(--accent) !important;
-        }
-        .nav.scrolled .nav__logo-subtitle {
-            background: none !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: var(--accent) !important;
-        }
-        .nav.scrolled .nav__link {
-            background: none !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: var(--text-primary) !important;
-            color: var(--text-primary);
-        }
-        .nav.scrolled .nav__hamburger span { background: var(--text-primary); }
-        .nav.scrolled .nav__cta {
-            background: var(--accent) !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: white !important;
-            border-color: var(--accent);
-            color: white;
-        }
-
-        .nav__inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-        }
-
-        .nav__logo,
-        .nav__logo:link,
-        .nav__logo:visited,
-        .nav__logo:hover,
-        .nav__logo:active {
-            text-decoration: none !important;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            margin-top: 1rem;
-        }
-
-        .nav__logo-tm {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.13em;
-            font-weight: 700;
-            vertical-align: super;
-            position: relative;
-            top: -0.6em;
-            opacity: 1;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-left: 0.05em;
-        }
-
-        .nav.scrolled .nav__logo-tm {
-            background: none;
-            -webkit-background-clip: unset;
-            background-clip: unset;
-            color: var(--accent);
-            -webkit-text-fill-color: var(--accent);
-        }
-
-        .nav__logo-group {
-            display: flex;
-            flex-direction: column;
-            line-height: 1;
-        }
-
-        .nav__logo-subtitle {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.42rem;
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-top: 0.02rem;
-            transition: color var(--ease);
-        }
-
-        .nav.scrolled .nav__logo-subtitle {
-            color: var(--accent);
-        }
-
-        /* M icon — matches splash ratio (120x96 → scaled to 62x50) */
-        .nav__logo-m {
-            height: 50px;
-            width: auto;
-            filter: brightness(0) invert(1);
-            transition: filter var(--ease);
-        }
-
-        /* Metron wordmark image — matches splash ratio (286x81 → scaled to height 42) */
-        .nav__logo-wordmark-img {
-            height: 42px;
-            width: auto;
-            filter: brightness(0) invert(1);
-            transition: filter var(--ease);
-        }
-
-        /* Scrolled state: amber tint */
-        .nav.scrolled .nav__logo-m,
-        .nav.scrolled .nav__logo-wordmark-img {
-            filter: brightness(0) saturate(100%) invert(65%) sepia(90%) saturate(500%) hue-rotate(5deg) brightness(100%);
-        }
-
-        /* Cinematic fade on quote mode */
-        .nav--quote-mode .nav__logo-m,
-        .nav--quote-mode .nav__logo-wordmark-img {
-            opacity: 0;
-            animation: logoFadeIn 2s cubic-bezier(0.25, 0.1, 0.25, 1) 3.5s forwards;
-        }
-
-        /* Legacy text fallback — keeping for compatibility */
-        .nav__logo-text {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.2rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            color: var(--text-primary);
-            -webkit-text-fill-color: var(--text-primary);
-            background: none;
-            text-decoration: none;
-            line-height: 1;
-            transition: color var(--ease), -webkit-text-fill-color var(--ease);
-        }
-
-        .nav__links {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex: 1;
-        }
-
-        .nav__link {
-            font-family: 'Cardo', serif;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color var(--ease);
-        }
-
-        .nav__link:hover {
-            color: var(--accent);
-        }
-
-        /* Mega menu trigger */
-        .nav__mega-trigger {
-            font-family: 'Cardo', serif;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color var(--ease);
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            position: relative;
-        }
-
-        .nav__mega-trigger:hover { color: var(--accent); }
-
-        .nav__mega-trigger.active {
-            color: var(--accent);
-        }
-
-        .nav__mega-trigger.active::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            right: 0;
-            height: 1.5px;
-            background: var(--accent);
-        }
-
-        /* Caret: small rotating heptagon */
-        .nav__mega-caret {
-            width: 12px;
-            height: 8px;
-            transition: transform 0.2s ease;
-        }
-
-        .nav__mega-trigger.active .nav__mega-caret {
-            transform: rotate(180deg);
-        }
-
-        /* Over-video state */
-        .nav--over-video .nav__mega-trigger {
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-
-
-        .nav--over-video .nav__mega-trigger:hover,
-        .nav--over-video .nav__mega-trigger.active {
-            opacity: 1;
-        }
-
-        /* Scrolled state */
-        .nav.scrolled .nav__mega-trigger {
-            background: none !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: var(--text-primary) !important;
-        }
-
-        .nav.scrolled .nav__mega-trigger:hover,
-        .nav.scrolled .nav__mega-trigger.active {
-            -webkit-text-fill-color: var(--accent) !important;
-        }
-
-
-
-        /* Cinematic fade — same timing as nav links */
-        .nav--quote-mode .nav__mega-trigger {
-            opacity: 0.3;
-            animation: logoFadeIn 900ms cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s forwards;
-        }
-
-        /* ==========================================
-           MEGA MENU PANEL
-        ========================================== */
-        .mega-panel {
-            position: fixed;
-            top: var(--nav-height);
-            left: 0;
-            right: 0;
-            min-height: 620px;
-            height: auto;
-            background: rgba(12, 12, 14, 0.72);
-            backdrop-filter: blur(32px) saturate(140%);
-            -webkit-backdrop-filter: blur(32px) saturate(140%);
-            z-index: 99;
-            display: none;
-            opacity: 0;
-            transform: translateY(-8px);
-            transition: opacity 0.2s ease-out, transform 0.2s ease-out;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .mega-panel.open {
-            display: flex;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .mega-panel__inner {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            max-width: var(--max-w);
-            margin: 0 auto;
-            padding: 3.5rem 2rem;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* Left column: menu items */
-        .mega-panel__items {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-            justify-content: center;
-            max-width: 480px;
-        }
-
-        .mega-panel__item {
-            text-decoration: none;
-            display: block;
-            transition: all 0.15s ease;
-        }
-
-        .mega-panel__item:hover .mega-panel__item-title {
-            color: var(--accent);
-        }
-
-        .mega-panel__item-title {
-            font-family: 'Cardo', serif;
-            font-size: 1.125rem;
-            font-weight: 500;
-            color: rgba(255,255,255,0.92);
-            transition: color 0.15s ease;
-            margin-bottom: 0.25rem;
-        }
-
-        .mega-panel__item-desc {
-            font-family: 'Cardo', serif;
-            font-size: 0.9375rem;
-            font-weight: 400;
-            color: rgba(255,255,255,0.62);
-            line-height: 1.5;
-        }
-
-        /* Right column: featured */
-        .mega-panel__featured {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .mega-panel__featured-title {
-            font-family: 'Cardo', serif;
-            font-size: 1.5rem;
-            font-weight: 500;
-            color: rgba(255,255,255,0.92);
-            margin-bottom: 0.75rem;
-        }
-
-        .mega-panel__featured-body {
-            font-family: 'Cardo', serif;
-            font-size: 1rem;
-            font-weight: 400;
-            color: rgba(255,255,255,0.6);
-            line-height: 1.5;
-            max-width: 320px;
-            margin-bottom: 2rem;
-        }
-
-        .mega-panel__featured-heptagon {
-            width: 100px;
-            height: 100px;
-            animation: heptagonSpin 12s linear infinite;
-        }
-
-        .mega-panel__featured-heptagon polygon {
-            fill: rgba(255,255,255,0.08);
-            stroke: rgba(255,255,255,0.2);
-            stroke-width: 0.8;
-        }
-
-        .mega-panel__featured-quote {
-            font-family: 'Cardo', serif;
-            font-size: 1rem;
-            font-style: italic;
-            color: rgba(255,255,255,0.7);
-            line-height: 1.5;
-            max-width: 360px;
-            margin-bottom: 1.5rem;
-        }
-
-        .mega-panel__featured-author {
-            font-family: 'Cardo', serif;
-            font-size: 0.85rem;
-            color: var(--accent);
-        }
-
-        /* Hide mega menu on mobile */
-        @media (max-width: 768px) {
-            .mega-panel { display: none !important; }
-            .nav__mega-trigger { display: none; }
-        }
-
-        /* Mobile accordion items */
-        .mobile-menu__accordion-title {
-            font-family: 'Cardo', serif;
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text-primary);
-            cursor: pointer;
-            padding: 0.85rem 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-radius: 8px;
-            transition: all var(--ease);
-        }
-
-        .mobile-menu__accordion-title:hover {
-            background: rgba(245, 166, 35, 0.1);
-            color: var(--accent);
-        }
-
-        .mobile-menu__accordion-body {
-            display: none;
-            padding: 0 1rem 0.5rem 1.5rem;
-        }
-
-        .mobile-menu__accordion-body.open {
-            display: block;
-        }
-
-        .mobile-menu__accordion-body a {
-            display: block;
-            padding: 0.5rem 0;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            text-decoration: none;
-        }
-
-        .mobile-menu__accordion-body a:hover {
-            color: var(--accent);
-        }
-
-        .nav__cta {
-            padding: 0.55rem 1.1rem;
-            font-size: 0.875rem;
-            font-family: 'Space Grotesk', sans-serif;
-            transition: all var(--ease);
-        }
-
-        .nav__hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 5px;
-        }
-
-        .nav__hamburger span {
-            width: 22px;
-            height: 2px;
-            background: var(--text-primary);
-            transition: all 0.3s;
-            display: block;
-        }
-
-        /* Mobile Menu */
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: var(--nav-height);
-            left: 0;
-            right: 0;
-            background: url('images/marble.png') center/cover;
-            border-bottom: 1px solid var(--border);
-            padding: 1rem;
-            flex-direction: column;
-            gap: 0.25rem;
-            z-index: 99;
-        }
-
-        .mobile-menu.active {
-            display: flex;
-        }
-
-        .mobile-menu a {
-            padding: 0.85rem 1rem;
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 700;
-            font-family: 'Cardo', serif;
-            border-radius: 8px;
-            transition: all var(--ease);
-        }
-
-        .mobile-menu a:hover {
-            background: rgba(245, 166, 35, 0.1);
-            color: var(--accent);
-        }
-
-        .mobile-menu .btn-primary {
-            margin-top: 0.5rem;
-            text-align: center;
-            background: var(--accent) !important;
-            -webkit-background-clip: unset !important;
-            -webkit-text-fill-color: white !important;
-            color: white;
-        }
-
-        /* ==========================================
-           VIDEO BANNER
-        ========================================== */
-        .video-banner {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            min-height: 500px;
-            max-height: none;
-            overflow: hidden;
-            background: #0a0a0a;
-        }
-
-        .video-banner__video {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            transform: translate(-50%, -50%);
-            object-fit: cover;
-        }
-
-        .video-banner__overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to right,
-                rgba(0,0,0,0.75) 0%,
-                rgba(0,0,0,0.55) 35%,
-                rgba(0,0,0,0.20) 60%,
-                rgba(0,0,0,0.10) 100%
-            );
-            z-index: 1;
-        }
-
-        .video-banner__hero-grid {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 4rem;
-            align-items: end;
-            max-width: none;
-            margin: 0;
-            padding: calc(var(--nav-height) + 3rem) 2rem 3rem clamp(2rem, 5vw, 4rem);
-        }
-
-        .video-banner__hero-content {
-            color: white;
-        }
-
-        .video-banner__eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.7;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 1.25rem;
-        }
-
-        .video-banner__dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.5);
-        }
-
-        .video-banner__headline {
-            font-family: 'Cardo', serif;
-            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.02em;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1.5rem;
-            filter: drop-shadow(0 2px 20px rgba(0,0,0,0.3));
-        }
-
-        .video-banner__headline .text-gradient {
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.9;
-        }
-
-        .video-banner__sub-text {
-            font-family: 'Cardo', serif;
-            font-size: 1.3rem;
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.8;
-            line-height: 1.5;
-            margin-bottom: 2rem;
-            max-width: 520px;
-        }
-
-        .video-banner__form {
-            display: flex;
-            gap: 0.5rem;
-            max-width: 440px;
-        }
-
-        .video-banner__form-input {
-            flex: 1;
-            padding: 0.85rem 1.1rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            font-size: 0.95rem;
-            color: white;
-            outline: none;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .video-banner__form-input::placeholder {
-            color: rgba(255,255,255,0.5);
-        }
-
-        .video-banner__form-input:focus {
-            border-color: var(--accent);
-            background: rgba(255,255,255,0.15);
-        }
-
-        .video-banner__form-btn {
-            white-space: nowrap;
-        }
-
-        .video-banner__trust {
-            margin-top: 1rem;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.35);
-        }
-
-        .video-banner__hero-content .hero__success {
-            color: white;
-        }
-
-        .video-banner__hero-content .hero__error {
-            color: #ff6b6b;
-        }
-
-        .video-banner__tagline-corner {
-            position: absolute;
-            top: var(--nav-height);
-            right: 0;
-            z-index: 3;
-            padding: 1.8rem clamp(1.5rem, 4vw, 3rem);
-            text-align: right;
-        }
-
-        .video-banner__tagline-mobile {
-            display: none;
-        }
-
-        .video-banner__tagline {
-            font-family: 'Cardo', serif;
-            font-size: clamp(1.8rem, 3.5vw, 3rem);
-            font-weight: 700;
-            background: url('images/marble.png') center/cover fixed;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.01em;
-            line-height: 1.1;
-            filter: drop-shadow(0 2px 15px rgba(0,0,0,0.3));
-            margin-bottom: 0.4rem;
-            white-space: nowrap;
-        }
-
-        .video-banner__sub {
-            font-family: 'Cardo', serif;
-            font-size: clamp(1rem, 1.5vw, 1.3rem);
-            background: url('images/marble.png') center/cover;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 1;
-            font-weight: 400;
-            font-style: italic;
-        }
-
-        /* ==========================================
-           HERO
-        ========================================== */
-        .hero {
-            padding-top: 4rem;
-            padding-bottom: 5rem;
-            padding-left: 1.5rem;
-            padding-right: 1.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Hero lava background — seamless flowing gradient, no image, no seams */
-        .hero-lava-wrap {
-            position: absolute;
-            inset: -100px;
-            background: linear-gradient(
-                135deg,
-                #7a2000,
-                #C05010,
-                #E8734A,
-                #F59E0B,
-                #DC4E0A,
-                #C05010,
-                #7a2000
-            );
-            background-size: 400% 400%;
-            filter: url(#lava-filter) blur(22px);
-            z-index: 0;
-            animation: lava-drift 30s ease-in-out infinite;
-        }
-
-        @keyframes lava-drift {
-            0%   { background-position: 0%   30%; }
-            25%  { background-position: 60%  70%; }
-            50%  { background-position: 100% 30%; }
-            75%  { background-position: 40%  80%; }
-            100% { background-position: 0%   30%; }
-        }
-
-        /* Readability overlay: white on left (text), transparent on right (phone) */
-        .hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to right,
-                rgba(255,255,255,0.97)  0%,
-                rgba(255,255,255,0.94) 30%,
-                rgba(255,255,255,0.88) 48%,
-                rgba(255,255,255,0.40) 68%,
-                rgba(255,255,255,0.25) 100%
-            );
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .hero__grid {
-            max-width: var(--max-w);
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 4rem;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero__eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--accent);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 1.25rem;
-        }
-
-        .hero__dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            animation: dot-blink 1.8s ease-in-out infinite;
-        }
-
-        .hero__headline {
-            margin-bottom: 1.5rem;
-            color: var(--text-primary);
-        }
-
-        .hero__sub {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            max-width: 500px;
-        }
-
-        .hero__form {
-            display: flex;
-            gap: 0.625rem;
-            margin-bottom: 1rem;
-            max-width: 460px;
-        }
-
-        .hero__form-input {
-            flex: 1;
-            padding: 0.85rem 1rem;
-            border: 1.5px solid var(--border-dark);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-family: 'Inter', sans-serif;
-            background: url('images/marble.png') center/cover;
-            color: var(--text-primary);
-            min-width: 0;
-            transition: border-color var(--ease);
-        }
-
-        .hero__form-input:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .hero__form-btn {
-            flex-shrink: 0;
-        }
-
-        .hero__trust {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .hero__trust .sep { color: var(--border-dark); }
-
-        .hero__success {
-            display: none;
-            background: rgba(34, 197, 94, 0.08);
-            border: 1px solid rgba(34, 197, 94, 0.25);
-            border-radius: 10px;
-            padding: 1rem 1.25rem;
-            font-size: 0.95rem;
-            color: #15803d;
-            max-width: 460px;
-            margin-bottom: 1rem;
-        }
-
-        .hero__success strong { display: block; margin-bottom: 0.2rem; font-size: 1rem; }
-
-        .hero__error {
-            display: none;
-            font-size: 0.85rem;
-            color: var(--red);
-            margin-bottom: 0.75rem;
-        }
-
-        /* Hero Phone */
-        .hero__phone-wrap {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-            padding: 1rem;
-            margin-top: auto;
-        }
-
-        .hero__phone {
-            width: 220px;
-            background: #000;
-            border-radius: 40px;
-            padding: 10px;
-            box-shadow: var(--shadow-phone);
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero__phone-notch {
-            width: 90px;
-            height: 26px;
-            background: #000;
-            border-radius: 0 0 14px 14px;
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-        }
-
-        .hero__phone-screen {
-            background: #0a0a0a;
-            border-radius: 30px;
-            padding: 0;
-            min-height: auto;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .phone-screen-img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 30px;
-        }
-
-        /* Floating data badges */
-        .hero__badge {
-            position: absolute;
-            background: white !important;
-            border-radius: 12px;
-            box-shadow: var(--shadow-card);
-            padding: 0.5rem 0.9rem;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-primary) !important;
-            -webkit-text-fill-color: var(--text-primary) !important;
-            -webkit-background-clip: unset !important;
-            background-clip: unset !important;
-            white-space: nowrap;
-            z-index: 3;
-        }
-
-        .hero__badge--hrv {
-            top: 14%;
-            left: -8%;
-            animation: badge-float 4.5s ease-in-out infinite;
-        }
-
-        .hero__badge--adjusted {
-            top: 52%;
-            right: -6%;
-            animation: badge-float 5.5s ease-in-out infinite 0.7s;
-        }
-
-        .hero__badge--recovery {
-            bottom: 12%;
-            left: -4%;
-            animation: badge-float 4s ease-in-out infinite 1.2s;
-        }
-
-        .badge-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            margin-right: 5px;
-        }
-
-        .badge-dot--green { background: var(--green); }
-        .badge-dot--amber { background: var(--yellow); }
-        .badge-dot--coral { background: var(--accent); }
-
-        /* (Old hero phone content styles removed — now using screenshot image) */
-
-        /* ==========================================
-           STATS BAR
-        ========================================== */
-        .stats-bar {
-            background: url('images/marble.png') center/cover;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 2.25rem 1.5rem;
-        }
-
-        .stats-bar__inner {
-            max-width: var(--max-w);
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .stats-bar__item {
-            text-align: center;
-            padding: 0 1rem;
-        }
-
-        .stats-bar__number {
-            display: block;
-            font-family: 'Inter', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: -0.04em;
-            line-height: 1;
-            margin-bottom: 0.35rem;
-        }
-
-        .stats-bar__label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .stats-bar__divider {
-            width: 1px;
-            height: 40px;
-            background: var(--border);
-        }
-
-        /* ==========================================
-           PROBLEM — scroll-driven call & response
-        ========================================== */
-        .problem-scroll {
-            position: relative;
-            height: 320vh;
-        }
-
-        .problem-sticky {
-            position: sticky;
-            top: var(--nav-height);
-            height: calc(100vh - var(--nav-height));
-            display: flex;
-            align-items: flex-start;
-            padding-top: 4rem;
-            overflow: hidden;
-        }
-
-        .problem__inner {
-            max-width: var(--max-w);
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: auto auto auto;
-            column-gap: 5rem;
-            row-gap: 0;
-            align-items: start;
-            width: 100%;
-            position: relative;
-            z-index: 1;
-        }
-
-        .problem__eyebrow { margin-bottom: 1.25rem; display: block; font-size: 0.9rem; }
-
-        .problem__headline {
-            font-size: clamp(3rem, 5vw, 4.6rem);
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            line-height: 1.0;
-            color: var(--text-primary);
-            margin: 0 0 1.75rem;
-            align-self: start;
-        }
-
-        /* Left — animates in, spans all 3 rows via subgrid */
-        .problem__left {
-            display: grid;
-            grid-row: span 3;
-            grid-template-rows: subgrid;
-            opacity: 0;
-            transform: translateY(-22px);
-            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-                        transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .problem__left.visible { opacity: 1; transform: translateY(0); }
-
-        /* Right — spans all 3 rows via subgrid */
-        .problem__right {
-            display: grid;
-            grid-row: span 3;
-            grid-template-rows: subgrid;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Orange wall: slides down from top over right half */
-        .problem__wall {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 50%;
-            height: 100%;
-            background: var(--accent);
-            transform: translateY(-100%);
-            transition: transform 0.72s cubic-bezier(0.77, 0, 0.18, 1);
-            z-index: 0;
-            pointer-events: none;
-        }
-        .problem__wall.visible {
-            transform: translateY(0);
-        }
-
-        /* Text content — fades in shortly after wall lands, subgrid for row alignment */
-        .problem__right-content {
-            display: grid;
-            grid-row: span 3;
-            grid-template-rows: subgrid;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.45s ease 0.62s, transform 0.45s ease 0.62s;
-        }
-        .problem__right.visible .problem__right-content {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .problem__solution-label {
-            font-size: 0.9rem;
-            font-weight: 800;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: #000;
-            display: block;
-            margin-bottom: 1.25rem;
-        }
-
-        .problem__solution-headline {
-            font-size: clamp(3rem, 5vw, 4.6rem);
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            line-height: 1.0;
-            color: #fff;
-            margin: 0 0 1.75rem;
-            align-self: start;
-        }
-
-        .problem__solution-body {
-            font-size: 1rem;
-            color: rgba(255,255,255,0.88);
-            line-height: 1.7;
-        }
-
-        .problem__desc {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-            margin-top: 1.5rem;
-            max-width: 36ch;
-        }
-
-        /* Features section gets more width than default container */
-        #features .container { max-width: 1400px; padding: 0 3rem; }
-
-        /* ==========================================
-           FEATURE CARDS — sticky scroll switcher
-        ========================================== */
-        .features-scroll { position: relative; height: 300vh; }
-
-        .features-sticky {
-            position: sticky;
-            top: var(--nav-height);
-            height: max(calc(100vh - var(--nav-height)), 680px);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            padding: 1.5rem 0 1rem;
-            overflow: visible;
-        }
-
-        .features-sticky__inner {
-            display: grid;
-            grid-template-columns: clamp(280px, 38%, 480px) 1fr;
-            gap: clamp(2rem, 4vw, 4rem);
-            align-items: start;
-            width: 100%;
-        }
-
-        /* Left column */
-        .features-left {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            align-self: stretch;
-        }
-
-        .features-headline {
-            grid-column: 1 / -1;
-            font-size: clamp(2.4rem, 4vw, 4rem);
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            line-height: 1.0;
-            color: var(--text-primary);
-            margin: 0 0 2rem;
-            text-align: center;
-        }
-
-        /* Big active display */
-        .features-active { margin-bottom: 2rem; }
-
-        .features-active__num {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: clamp(5.5rem, 8vw, 9rem);
-            font-weight: 800;
-            color: var(--accent);
-            -webkit-text-fill-color: var(--accent);
-            line-height: 0.85;
-            display: block;
-            letter-spacing: -0.04em;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-
-        .features-active__name {
-            font-size: clamp(1.35rem, 2vw, 1.9rem);
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 1.1;
-            color: var(--text-primary);
-            display: block;
-            margin-top: 0.6rem;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-
-        .features-active__desc {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-            margin-top: 1.25rem;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-
-        .features-active__bullets {
-            list-style: none;
-            padding: 0;
-            margin-top: 1rem;
-            margin-bottom: 1.5rem;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-        .features-active__bullets li {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            padding-left: 1.1rem;
-            position: relative;
-            margin-bottom: 0.45rem;
-        }
-        .features-active__bullets li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.44em;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
-        /* Progress pills */
-        .features-progress {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            position: absolute;
-            bottom: 5rem;
-            left: 0;
-        }
-        .features-progress__dot {
-            height: 3px;
-            width: 20px;
-            border-radius: 2px;
-            background: var(--border);
-            transition: background 0.4s var(--ease), width 0.4s var(--ease);
-        }
-        .features-progress__dot.active { background: var(--accent); width: 34px; }
-
-        .features-panel {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 620px;
-        }
-
-        .feature-card {
-            background: transparent;
-            border: none;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
-            pointer-events: none;
-        }
-        .feature-card.active {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .feature-card__mockup {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 1rem;
-            height: 100%;
-        }
-
-        /* Scale up phone to realistic size (~2x) for the floating display */
-        .features-panel .mini-phone {
-            width: 268px;
-            border-radius: 40px;
-            padding: 12px;
-            box-shadow: 0 40px 100px rgba(0,0,0,0.32), 0 12px 32px rgba(0,0,0,0.16);
-        }
-        .features-panel .mini-phone-inner {
-            border-radius: 28px;
-            padding: 0;
-            min-height: auto;
-        }
-        .features-panel .mini-notch {
-            width: 102px;
-            height: 28px;
-            border-radius: 0 0 16px 16px;
-            margin-bottom: 16px;
-        }
-        .features-panel .mini-screen-img {
-            border-radius: 28px;
-        }
-
-        .feature-card__bullets {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            margin-top: auto;
-        }
-
-        .feature-card__bullets li {
-            font-size: 0.97rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-        }
-
-        .feature-card__bullets li::before {
-            content: '✓';
-            color: var(--green);
-            font-weight: 700;
-            flex-shrink: 0;
-            margin-top: 0.05rem;
-        }
-
-        /* ==========================================
-           MINI PHONE (Feature Card Mockups)
-        ========================================== */
-        .mini-phone {
-            width: 148px;
-            background: #000;
-            border-radius: 22px;
-            padding: 7px;
-            box-shadow: 0 16px 40px rgba(0,0,0,0.35);
-        }
-
-        .mini-phone-inner {
-            background: #0a0a0a;
-            border-radius: 16px;
-            padding: 0;
-            min-height: auto;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .mini-screen-img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .mini-notch {
-            width: 50px;
-            height: 14px;
-            background: #000;
-            border-radius: 0 0 8px 8px;
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-        }
-
-        /* (Old mini-phone content styles removed — now using screenshot images) */
-
-        /* ==========================================
-           INTEGRATIONS
-        ========================================== */
-        .integrations {
-            padding: 5rem 0;
-            overflow: hidden;
-            border-top: none;
-            border-bottom: none;
-            background: #000;
-            position: relative;
-            z-index: 2;
-        }
-
-        .integrations__headline {
-            text-align: center;
-            font-family: 'Cardo', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: rgba(255,255,255,0.92);
-            letter-spacing: -0.03em;
-            margin-bottom: 3rem;
-        }
-
-        .integrations-track {
-            display: flex;
-            gap: 0;
-            animation: scroll 28s linear infinite;
-            width: max-content;
-        }
-
-
-        .integration-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0 2rem;
-            min-width: 100px;
-        }
-
-        .integration-item img {
-            height: 68px;
-            width: 68px;
-            object-fit: contain;
-            border-radius: 16px;
-            filter: drop-shadow(0 0 6px rgba(255,255,255,0.12)) drop-shadow(0 1px 4px rgba(255,255,255,0.08));
-        }
-
-        .integration-item span {
-            font-size: 0.75rem;
-            color: #ffffff;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        /* ==========================================
-           HOW IT WORKS
-        ========================================== */
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            counter-reset: steps;
-        }
-
-        .step {
-            position: relative;
-            padding: 2rem;
-            background: url('images/marble.png') center/cover;
-            border-radius: var(--radius-card);
-            border: 1px solid var(--border);
-        }
-
-        .step__number {
-            font-family: 'Inter', sans-serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--accent-mid);
-            line-height: 1;
-            margin-bottom: 0.75rem;
-            letter-spacing: -0.04em;
-        }
-
-        .step__time {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-            margin-bottom: 0.5rem;
-        }
-
-        .step__title {
-            font-family: 'Cardo', serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
-        }
-
-        .step__desc {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-        }
-
-        /* Connector line between steps */
-        .steps-connector {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-top: 3rem;
-            color: var(--border-dark);
-            font-size: 1.5rem;
-        }
-
-        /* ==========================================
-           COMPARISON TABLE
-        ========================================== */
-        #compare .container { max-width: 1300px; }
-
-        .compare-wrapper {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            position: relative;
-            border-radius: var(--radius-card);
-            border: 1px solid var(--border);
-            background: url('images/marble.png') center/cover;
-        }
-
-        .compare-table {
-            width: 100%;
-            min-width: 700px;
-            border-collapse: collapse;
-        }
-
-        .compare-table thead tr {
-            border-bottom: 2px solid var(--border);
-        }
-
-        .compare-table th {
-            padding: 1.75rem 1.75rem;
-            text-align: center;
-            font-family: 'Inter', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            background: url('images/marble.png') center/cover;
-        }
-
-        .compare-table th:first-child {
-            text-align: left;
-            width: 32%;
-        }
-
-        .compare-table th.col-metron {
-            background: rgba(232, 115, 74, 0.06);
-            color: var(--accent);
-            position: relative;
-        }
-
-        .compare-badge {
-            display: block;
-            font-size: 0.65rem;
-            font-weight: 600;
-            background: var(--accent);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 20px;
-            margin: 0.3rem auto 0;
-            width: fit-content;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .compare-table td {
-            padding: 1.4rem 1.75rem;
-            text-align: center;
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .compare-table td:first-child {
-            text-align: left;
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-
-        .compare-table td.col-metron {
-            background: rgba(232, 115, 74, 0.03);
-        }
-
-        .compare-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .compare-table tbody tr:hover td {
-            background: url('images/marble.png') center/cover;
-        }
-
-        .compare-table tbody tr:hover td.col-metron {
-            background: rgba(232, 115, 74, 0.06);
-        }
-
-        .chk {
-            display: inline-block;
-            width: 9px; height: 9px;
-            border-radius: 50%;
-            background: var(--accent);
-            font-size: 0;
-            vertical-align: middle;
-        }
-        .chk-partial {
-            display: inline-block;
-            width: 9px; height: 9px;
-            border-radius: 50%;
-            background: rgba(232,115,74,0.28);
-            font-size: 0;
-            vertical-align: middle;
-        }
-        .chk-no {
-            display: inline-block;
-            width: 9px; height: 9px;
-            border-radius: 50%;
-            background: #d8d8d4;
-            font-size: 0;
-            vertical-align: middle;
-        }
-
-        /* ==========================================
-           TESTIMONIALS — BOLD FEATURE STYLE
-        ========================================== */
-        .testimonial-feature {
-            background: #111;
-            padding: 110px 0;
-        }
-
-        .testimonial-feature__inner {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            text-align: center;
-        }
-
-        .testimonial-feature__heading {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.4rem, 5.5vw, 4.5rem);
-            font-weight: 800;
-            color: #fff;
-            line-height: 1.08;
-            letter-spacing: -0.03em;
-            margin-bottom: 3rem;
-        }
-
-        .testimonial-feature__quote-wrap {
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            padding-top: 2.5rem;
-        }
-
-        .testimonial-feature__quote {
-            font-size: clamp(1.15rem, 2.2vw, 1.6rem);
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.88);
-            line-height: 1.55;
-            font-style: italic;
-            margin-bottom: 1.5rem;
-            transition: opacity 0.3s ease;
-        }
-
-        .testimonial-feature__quote.t-fade {
-            opacity: 0;
-        }
-
-        .testimonial-feature__author {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.4);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: opacity 0.3s ease;
-        }
-
-        .testimonial-feature__author.t-fade {
-            opacity: 0;
-        }
-
-        /* ==========================================
-           BETA CTA
-        ========================================== */
-        .beta-section {
-            position: relative;
-            padding: var(--section-v) 1.5rem;
-            text-align: center;
-            overflow: hidden;
-        }
-        .beta-section::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            background: url('/images/metron_background.png') center center / cover no-repeat;
-            filter: blur(2px) saturate(1.15);
-            z-index: 0;
-        }
-        .beta-section::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.06);
-            z-index: 0;
-        }
-        .beta-section__inner {
-            position: relative;
-            z-index: 1;
-            max-width: 520px;
-            margin: 0 auto;
-        }
-
-        .beta-section__eyebrow {
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.75);
-            display: block;
-            margin-bottom: 1rem;
-        }
-
-        .beta-section__headline {
-            font-size: clamp(2.4rem, 5vw, 3.6rem);
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 1.05;
-            color: #fff;
-            margin-bottom: 1.25rem;
-        }
-
-        .beta-section__sub {
-            color: rgba(255,255,255,0.85);
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-        }
-
-        .beta-section__value {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-            margin-bottom: 2rem;
-            align-items: center;
-        }
-
-        .beta-section__value li {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: rgba(255,255,255,0.8);
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .beta-section__value li::before {
-            content: '';
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.8);
-            flex-shrink: 0;
-        }
-
-        .beta-form {
-            display: flex;
-            gap: 0.625rem;
-            margin-bottom: 1rem;
-        }
-
-        .beta-form__input {
-            flex: 1;
-            padding: 0.85rem 1rem;
-            border: 1.5px solid var(--border-dark);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-family: 'Inter', sans-serif;
-            background: url('images/marble.png') center/cover;
-            color: var(--text-primary);
-            min-width: 0;
-            transition: border-color var(--ease);
-        }
-
-        .beta-form__input::placeholder { color: var(--text-muted); }
-
-        .beta-form__input:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .beta-form__btn {
-            flex-shrink: 0;
-            border: 2px solid rgba(255,255,255,0.55);
-            animation: none;
-        }
-
-        .beta-disclaimer {
-            font-size: 0.78rem;
-            color: rgba(255,255,255,0.6);
-        }
-
-        .beta-success {
-            display: none;
-            text-align: center;
-            padding: 1.5rem;
-        }
-
-        .beta-success__icon {
-            width: 52px;
-            height: 52px;
-            background: var(--green);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin: 0 auto 1rem;
-        }
-
-        .beta-success__title { font-size: 1.2rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem; }
-        .beta-success__sub   { font-size: 0.9rem; color: var(--text-secondary); }
-
-        .beta-error {
-            display: none;
-            font-size: 0.85rem;
-            color: #dc2626;
-            margin-bottom: 0.75rem;
-        }
-
-
-        /* Reserve form (launch reservations) */
-        .reserve { margin: 0 auto 2rem; text-align: left; }
-        .reserve__title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-align: center; margin-bottom: 1rem; }
-        .reserve__label { display: block; font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 0.5rem; }
-        .reserve__consent { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.25rem 0 0.75rem; font-size: 0.78rem; line-height: 1.45; color: rgba(255,255,255,0.85); }
-        .reserve__consent input { margin-top: 0.2rem; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--accent); }
-        .reserve__consent a, .reserve__links a, .reserve__fine a { color: #fff; text-decoration: underline; }
-        .reserve__fine { font-size: 0.78rem; color: rgba(255,255,255,0.75); margin-bottom: 0.5rem; }
-        .reserve__error { font-size: 0.85rem; font-weight: 600; color: #fff; background: rgba(160,20,20,0.75); border-radius: 8px; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
-        .reserve__links { font-size: 0.8rem; color: rgba(255,255,255,0.85); display: flex; gap: 1rem; flex-wrap: wrap; }
-        .reserve__links button { background: none; border: 0; padding: 0; font: inherit; color: #fff; text-decoration: underline; cursor: pointer; }
-        .reserve__done { text-align: center; font-size: 1.15rem; font-weight: 700; color: #fff; padding: 1rem 0; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:#0a0a0a}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0a0a0a;color:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:root{--ink:#0a0a0a;--ink2:#111111;--white:#fff;--soft:rgba(255,255,255,.78);--line:rgba(255,255,255,.18);--pad:clamp(1.25rem,5vw,4rem);--v:clamp(5rem,11vw,9rem)}
+.serif{font-family:'Cardo',serif}
+/* motion: reveal on scroll, honours reduced motion */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.25,.1,.25,1),transform .8s cubic-bezier(.25,.1,.25,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1.25rem var(--pad)}
+.nav__logo{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none}
+.nav__logo img{height:26px;width:auto}
+.nav__logo span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:-.01em;color:#fff}
+.nav__cta{font:600 .8rem 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:.6rem 1.2rem}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0a0a}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.92) 0%,rgba(10,10,10,.35) 45%,rgba(10,10,10,.55) 100%)}
+.hero__inner{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:3rem;align-items:end;padding:8rem var(--pad) clamp(2.5rem,5vw,4rem)}
+.hero__h1{font-family:'Cardo',serif;font-weight:400;font-size:clamp(3rem,8.4vw,7.2rem);line-height:.98;letter-spacing:-.025em;color:#fff}
+.hero__sub{font-family:'Cardo',serif;font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.4;color:var(--soft);margin-top:1.5rem;max-width:30ch}
+.hero__card{background:rgba(10,10,10,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.hero__card-line{text-wrap:balance;font-family:'Cardo',serif;font-size:1.3rem;line-height:1.25;margin-bottom:1.1rem;color:#fff}
+/* bands */
+.band{padding:var(--v) var(--pad)}
+.band--ink2{background:var(--ink2)}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{display:block;font:600 .75rem 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:1.5rem}
+.h2{font-family:'Cardo',serif;font-weight:400;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;letter-spacing:-.02em;color:#fff}
+.lead{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--soft);max-width:40ch;margin-top:1.5rem}
+/* plan + screens */
+.plan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.screens{display:flex;gap:clamp(.6rem,1.6vw,1.2rem);align-items:flex-start;justify-content:center}
+.screen{flex:1;min-width:0;text-align:center}
+.screen img{width:100%;height:auto;border-radius:clamp(18px,2.6vw,30px);display:block;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.screen:nth-child(2){margin-top:clamp(1.5rem,5vw,4rem)}
+.screen figcaption{font:500 .78rem 'Inter',sans-serif;letter-spacing:.04em;color:var(--soft);margin-top:.9rem}
+/* three things */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem);margin-top:clamp(2.5rem,6vw,4.5rem)}
+.three__item{border-top:1px solid var(--line);padding-top:1.5rem}
+.three__n{font-family:'Cardo',serif;font-size:1rem;color:var(--soft);display:block;margin-bottom:1rem}
+.three__h{font-family:'Cardo',serif;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.1;color:#fff;margin-bottom:.8rem}
+.three__p{color:var(--soft);font-size:1rem}
+/* sign-up bands */
+.signup{text-align:center}
+.signup__inner{max-width:560px;margin:0 auto}
+.signup__line{font-family:'Cardo',serif;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.15;margin-bottom:2rem;text-wrap:balance}
+.signup__eyebrow{display:block;font:600 .8rem 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:1.5rem}
+.signup__h{font-family:'Cardo',serif;font-weight:400;font-size:clamp(2.8rem,8vw,6rem);line-height:1;letter-spacing:-.025em;margin-bottom:1.5rem}
+.signup__price{font-family:'Cardo',serif;font-size:1.15rem;color:var(--soft);margin-bottom:3rem}
+.signup__store{font-family:'Cardo',serif;font-size:1.15rem;margin:2.5rem 0 .4rem}
+.signup__fine{font-size:.9rem;color:var(--soft)}
+/* price */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem);margin-top:clamp(2.5rem,6vw,4rem)}
+.price__item{border-top:1px solid var(--line);padding-top:1.25rem}
+.price__k{font:600 .75rem 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:.8rem}
+.price__v{font-family:'Cardo',serif;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;color:#fff}
+.price__s{color:var(--soft);font-size:.95rem;margin-top:.5rem}
+/* faq */
+.faq-list{max-width:760px;margin:2.5rem auto 0}
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;color:#fff;text-align:left;font:400 1.35rem 'Cardo',serif;padding:1.4rem 0;cursor:pointer}
+.faq-icon{font:400 1.4rem 'Inter',sans-serif;color:var(--soft);transition:transform .2s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;color:var(--soft);font-size:1rem;transition:max-height .3s ease}
+.faq-item.open .faq-answer{max-height:420px;padding-bottom:1.4rem}
+/* footer */
+.footer{padding:3rem var(--pad);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--soft)}
+.footer a{text-decoration:none}.footer a:hover{text-decoration:underline}
+.footer__links{display:flex;gap:1.5rem;flex-wrap:wrap}
+/* Option B: marble bands and marble sign-up panels */
+html[data-signup="b"] .band--marble{background:url('images/marble.png') center/cover;color:#1a1a1a}
+html[data-signup="b"] .band--marble .h2,html[data-signup="b"] .band--marble .three__h,html[data-signup="b"] .band--marble .price__v,html[data-signup="b"] .band--marble .faq-question{color:#1a1a1a}
+html[data-signup="b"] .band--marble .lead,html[data-signup="b"] .band--marble .eyebrow,html[data-signup="b"] .band--marble .three__p,html[data-signup="b"] .band--marble .three__n,html[data-signup="b"] .band--marble .price__k,html[data-signup="b"] .band--marble .price__s,html[data-signup="b"] .band--marble .screen figcaption,html[data-signup="b"] .band--marble .faq-answer,html[data-signup="b"] .band--marble .faq-icon{color:#4a4a4a}
+html[data-signup="b"] .band--marble .three__item,html[data-signup="b"] .band--marble .price__item,html[data-signup="b"] .band--marble .faq-item{border-color:rgba(26,26,26,.25)}
+html[data-signup="b"] .band--marble .screen img{box-shadow:0 24px 60px rgba(0,0,0,.28)}
+html[data-signup="b"] .hero__card{background:transparent;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-signup="b"] .hero__card-line{display:none}
+/* Option A: marble bands are plain near-black */
+@media (max-width:860px){
+ .hero__inner{grid-template-columns:1fr;gap:2rem;padding-top:7rem}
+ .plan{grid-template-columns:1fr}
+ .three,.price{grid-template-columns:1fr}
+ .three__item,.price__item{padding-top:1.25rem}
+}
+@media (max-width:480px){.hero__h1{font-size:3rem}.screens{gap:.5rem}}
+        .reserve { --r-fg: #fff; --r-muted: rgba(255,255,255,0.78); --r-line: rgba(255,255,255,0.55); --r-input-bg: transparent; --r-btn-bg: #fff; --r-btn-fg: #0a0a0a; --r-err: #ffb4b4; text-align: left; font-family: 'Inter', sans-serif; color: var(--r-fg); }
+        .reserve__label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--r-muted); margin-bottom: 0.6rem; }
+        .reserve__row { display: flex; gap: 0.75rem; align-items: stretch; }
+        .reserve__input { flex: 1; min-width: 0; font: 400 1rem 'Inter', sans-serif; color: var(--r-fg); background: var(--r-input-bg); border: 0; border-bottom: 1px solid var(--r-line); border-radius: 0; padding: 0.85rem 0.1rem; }
+        .reserve__input::placeholder { color: var(--r-muted); opacity: 0.8; }
+        .reserve__input:focus { outline: none; border-bottom-color: var(--r-fg); }
+        .reserve__btn { flex-shrink: 0; font: 600 0.95rem 'Inter', sans-serif; background: var(--r-btn-bg); color: var(--r-btn-fg); border: 0; border-radius: 999px; padding: 0.85rem 1.6rem; cursor: pointer; }
+        .reserve__btn:disabled { opacity: 0.6; cursor: default; }
+        .reserve__consent { display: flex; gap: 0.7rem; align-items: flex-start; margin: 1.1rem 0 0.5rem; font-size: 0.8rem; line-height: 1.5; color: var(--r-muted); }
+        .reserve__consent input { margin-top: 0.15rem; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--r-fg); }
+        .reserve a { color: var(--r-fg); text-decoration: underline; }
+        .reserve__note { font-size: 0.85rem; color: var(--r-muted); margin-top: 0.9rem; }
+        .reserve__error { font-size: 0.9rem; font-weight: 600; color: var(--r-err); margin-top: 0.9rem; }
+        .reserve__links { font-size: 0.85rem; display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.9rem; }
+        .reserve__links button { background: none; border: 0; padding: 0; font: inherit; color: var(--r-fg); text-decoration: underline; cursor: pointer; }
+        .reserve__done { font-family: 'Cardo', serif; font-size: 1.35rem; line-height: 1.4; color: var(--r-fg); padding: 0.5rem 0; }
         .reserve [hidden] { display: none !important; }
-        .reserve__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-        /* ==========================================
-           FAQ
-        ========================================== */
-        .faq-list {
-            max-width: 700px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
+        /* Option B: the module becomes a marble panel with black text */
+        html[data-signup="b"] .reserve { --r-fg: #1a1a1a; --r-muted: #4a4a4a; --r-line: rgba(26,26,26,0.45); --r-input-bg: rgba(255,255,255,0.55); --r-btn-bg: #0a0a0a; --r-btn-fg: #fff; --r-err: #9b1c1c; background: url('images/marble.png') center/cover; border-radius: 20px; padding: 1.75rem; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+        html[data-signup="b"] .reserve__input { padding: 0.85rem 0.9rem; border: 1px solid var(--r-line); border-radius: 10px; }
+        html[data-signup="b"] .reserve__input:focus { border-color: var(--r-fg); }
 
-        .faq-item {
-            border-bottom: 1px solid rgba(200, 185, 170, 0.3);
-        }
-
-        .faq-item:first-child {
-            border-top: 1px solid rgba(200, 185, 170, 0.3);
-        }
-
-        .faq-question {
-            width: 100%;
-            text-align: left;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 1.5rem 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            font-family: 'Cardo', serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            transition: color var(--ease);
-        }
-
-        .faq-question:hover { color: var(--accent); }
-
-        .faq-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 2px solid var(--border-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            font-weight: 400;
-            line-height: 1;
-            flex-shrink: 0;
-            transition: all var(--ease);
-            color: var(--text-secondary);
-        }
-
-        .faq-question[aria-expanded="true"] .faq-icon {
-            transform: rotate(45deg);
-            border-color: var(--accent);
-            color: var(--accent);
-            background: var(--accent-light);
-        }
-
-        .faq-answer {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            line-height: 1.75;
-            max-height: 0;
-            overflow: hidden;
-            opacity: 0;
-            padding-bottom: 0;
-            transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
-                        opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-                        padding-bottom 0.28s ease;
-        }
-        .faq-answer.open {
-            opacity: 1;
-            padding-bottom: 1.75rem;
-        }
-
-        /* ==========================================
-           FOOTER
-        ========================================== */
-        footer {
-            background: var(--bg-dark);
-            border-top: 1px solid rgba(255,255,255,0.07);
-            padding: 2.5rem 2rem;
-        }
-
-        .footer-content {
-            max-width: var(--max-w);
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-logo img { height: 22px; width: auto; opacity: 0.85; }
-
-        .footer-links {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: rgba(255,255,255,0.45);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color var(--ease);
-        }
-
-        .footer-links a:hover { color: rgba(255,255,255,0.8); }
-
-        .footer-copy {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.3);
-        }
-
-        /* ==========================================
-           RESPONSIVE
-        ========================================== */
-        @media (max-width: 1100px) {
-            #features .container { padding: 0 1.5rem; }
-            .features-active__num { font-size: clamp(4rem, 8vw, 7rem); }
-            .features-active__desc { font-size: 1rem; }
-            .features-panel { height: clamp(400px, 55vh, 560px); }
+        @media (max-width: 600px) {
+            .reserve__row { flex-direction: column; gap: 1rem; }
+            .reserve__input { font-size: 16px; }
+            .reserve__btn { width: 100%; }
+            html[data-signup="b"] .reserve { padding: 1.25rem; }
         }
 
 
-        @media (max-width: 900px) {
-            .hero::after {
-                background: rgba(255,255,255,0.88);
-            }
-
-            .hero__grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .hero__phone-wrap {
-                order: -1;
-                display: flex;
-                justify-content: center;
-            }
-
-            .hero__sub {
-                max-width: 100%;
-            }
-
-            .hero__badge--hrv,
-            .hero__badge--adjusted,
-            .hero__badge--recovery {
-                display: none;
-            }
-
-            /* Features: single column, full-size phone always */
-            .features-scroll { height: 300vh; }
-            .features-sticky { position: sticky; top: var(--nav-height); height: max(calc(100vh - var(--nav-height)), 680px); padding: 1rem 0 5rem; overflow: visible; }
-            .features-sticky__inner {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto auto;
-                gap: 1.5rem;
-                height: auto;
-                align-items: start;
-                overflow: visible;
-            }
-            .features-headline { display: none; }
-            .features-active { margin-bottom: 0.15rem; }
-            .features-active__num { font-size: clamp(2.6rem, 9vw, 3.8rem); }
-            .features-active__name { font-size: clamp(1rem, 3.5vw, 1.2rem); margin-top: 0.3rem; }
-            .features-active__desc { font-size: 0.88rem; line-height: 1.5; margin-top: 0.4rem; }
-            .features-active__bullets { margin-top: 0.35rem; margin-bottom: 0; }
-            .features-active__bullets li { font-size: 0.82rem; margin-bottom: 0.2rem; }
-            .features-progress { position: static; bottom: auto; margin-top: 0.35rem; }
-            /* Phone renders at full base size — no overrides */
-
-            /* Features section gap + integrations z-index reset on mobile */
-            #features { padding-bottom: 4rem; }
-            .integrations { z-index: auto; }
-
-            /* Problem: disable sticky on mobile, horizontal slide-in */
-            .problem-scroll { height: auto; }
-            .problem-sticky { position: static; height: auto; padding: var(--section-v) 0; overflow: hidden; }
-            .problem__wall { display: none; }
-            .problem__inner { grid-template-columns: 1fr; gap: 1.75rem; padding: 0 1.5rem; }
-            /* Break out of subgrid */
-            .problem__left,
-            .problem__right { display: block; grid-row: auto; }
-            /* Problem slides in from left */
-            .problem__left {
-                opacity: 0;
-                transform: translateX(-36px);
-                transition: opacity 0.55s ease, transform 0.55s ease;
-            }
-            .problem__left.visible { opacity: 1; transform: none; }
-            /* Solution slides in from right with orange card */
-            .problem__right {
-                background: var(--accent);
-                border-radius: 16px;
-                padding: 2rem;
-                opacity: 0;
-                transform: translateX(36px);
-                transition: opacity 0.55s ease 0.1s, transform 0.55s ease 0.1s;
-            }
-            .problem__right.visible { opacity: 1; transform: none; }
-            .problem__right-content { opacity: 1; transform: none; transition: none; }
-            .problem__solution-label { color: rgba(255,255,255,0.75); }
-            .problem__solution-headline { color: #fff; font-size: clamp(1.8rem, 6vw, 2.8rem); }
-            .problem__solution-body { color: rgba(255,255,255,0.88); }
-
-            .steps-grid { grid-template-columns: 1fr; }
-            .steps-connector { display: none; }
-
-            .testimonial-feature { padding: 60px 0; }
-        }
-
-        @media (max-width: 768px) {
-            body { overflow-x: hidden; }
-
-            .nav__links { display: none; }
-            .nav__cta   { display: none; }
-            .nav__hamburger { display: flex; }
-
-            .video-banner {
-                height: auto;
-                min-height: 100vh;
-            }
-
-            .video-banner__hero-grid {
-                position: relative;
-                grid-template-columns: 1fr;
-                gap: 0.8rem;
-                align-items: start !important;
-                padding-top: calc(var(--nav-height) + 0.5rem);
-                padding-bottom: 1rem;
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-
-            .hero__phone { width: 200px; }
-
-            .hero__badge--hrv,
-            .hero__badge--adjusted,
-            .hero__badge--recovery {
-                display: none;
-            }
-
-            .hero__phone-wrap {
-                display: flex;
-                justify-content: flex-end !important;
-                padding-right: 1rem;
-                margin-top: auto;
-            }
-
-            .video-banner__tagline-corner {
-                display: none;
-            }
-
-            .video-banner__tagline-mobile {
-                display: block;
-                text-align: right;
-                padding: 0 1.5rem 0.5rem 0;
-                order: -1;
-            }
-
-            .video-banner__headline {
-                font-size: clamp(1.6rem, 7vw, 2.4rem);
-                margin-bottom: 0.5rem;
-            }
-
-            .video-banner__sub-text {
-                font-size: 0.82rem;
-                margin-bottom: 0.5rem;
-                line-height: 1.4;
-            }
-
-            .video-banner__tagline {
-                font-size: clamp(1.2rem, 5vw, 1.8rem);
-            }
-
-            .hero {
-                padding-top: 2rem;
-                padding-bottom: 3rem;
-            }
-            .hero__form { max-width: 100%; flex-direction: column; }
-            /* Prevent iOS auto-zoom on input focus */
-            .hero__form-input,
-            .beta-form__input { font-size: 16px; }
-
-            .stats-bar__divider { display: none; }
-            .stats-bar__inner {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem 0.5rem;
-            }
-            .stats-bar__item { padding: 0; }
-
-            .beta-form { flex-direction: column; }
-
-            .footer-content { flex-direction: column; text-align: center; }
-            .footer-links { justify-content: center; }
-        }
-
-        @media (max-width: 480px) {
-            .hero__trust { flex-direction: column; gap: 0.4rem; }
-            .hero__trust .sep { display: none; }
-
-            .features-headline { font-size: clamp(2rem, 8vw, 2.8rem); }
-            .testimonial-feature { padding: 48px 0; }
-            .testimonial-feature__heading { font-size: clamp(1.8rem, 7vw, 2.8rem); }
-        }
-    </style>
+</style>
 </head>
-
 <body>
+<script>document.documentElement.classList.add('js');</script>
 
-    <!-- ==========================================
-         NAVIGATION
-    ========================================== -->
-    <nav class="nav nav--over-video nav--quote-mode" id="nav">
-        <div class="nav__inner">
-            <a href="/" class="nav__logo">
-                <img src="images/m-cropped.png" alt="M" class="nav__logo-m">
-                <div class="nav__logo-group">
-                    <img src="images/metron-cropped.png" alt="Metron" class="nav__logo-wordmark-img">
-                    <span class="nav__logo-subtitle">The AI for athletes who win</span>
-                </div>
-            </a>
-            <div class="nav__links">
-                <button class="nav__mega-trigger" data-panel="platform">
-                    Platform
-                    <svg class="nav__mega-caret" viewBox="0 0 12 8" width="12" height="8"><path d="M1 1 L6 6 L11 1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <button class="nav__mega-trigger" data-panel="athletes">
-                    Athletes
-                    <svg class="nav__mega-caret" viewBox="0 0 12 8" width="12" height="8"><path d="M1 1 L6 6 L11 1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <a href="#compare" class="nav__link">Compare</a>
-                <a href="#faq" class="nav__link">FAQ</a>
-            </div>
-            <a href="#beta" class="btn btn-primary nav__cta">Get the App</a>
-            <button class="nav__hamburger" id="hamburger" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+<header class="nav">
+    <a class="nav__logo" href="/" aria-label="Metron"><img src="images/m-cropped-white.png" alt=""><span>Metron</span></a>
+    <a class="nav__cta" href="#beta">Get the app</a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="videos/montage-web.mp4" type="video/mp4"></video>
+    <div class="hero__inner">
+        <div>
+            <h1 class="hero__h1 rv">Your unfair advantage.</h1>
+            <p class="hero__sub rv">Performance, democratized. The AI for athletes who win.</p>
         </div>
-    </nav>
-
-    <!-- Mega Menu Panels -->
-    <div class="mega-panel" id="mega-platform" data-panel="platform">
-        <div class="mega-panel__inner">
-            <div class="mega-panel__items">
-                <a href="#hero" class="mega-panel__item">
-                    <div class="mega-panel__item-title">Overview</div>
-                    <div class="mega-panel__item-desc">Performance, democratized. Your unfair advantage is a training plan built around your goal, your schedule and your gear, with Arete, your AI coach, in your corner.</div>
-                </a>
-                <a href="#features" class="mega-panel__item" data-idx="0">
-                    <div class="mega-panel__item-title">Plan Engine</div>
-                    <div class="mega-panel__item-desc">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead.</div>
-                </a>
-                <a href="#features" class="mega-panel__item" data-idx="1">
-                    <div class="mega-panel__item-title">Guided Sessions</div>
-                    <div class="mega-panel__item-desc">Follow a guided session with rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.</div>
-                </a>
-                <a href="#features" class="mega-panel__item" data-idx="2">
-                    <div class="mega-panel__item-title">Arete AI Coach</div>
-                    <div class="mega-panel__item-desc">Arete is your AI coach. Ask it about your plan and your training. Arete is part of your 30 day trial and Metron Elite. Arete is a coaching assistant, not a doctor, and it does not give medical advice.</div>
-                </a>
-                <a href="#hero" class="mega-panel__item">
-                    <div class="mega-panel__item-title">After launch</div>
-                    <div class="mega-panel__item-desc">Metron launches with training. More comes after launch.</div>
-                </a>
-                <a href="#integrations" class="mega-panel__item">
-                    <div class="mega-panel__item-title">Integrations</div>
-                    <div class="mega-panel__item-desc">Connect Apple Health and the data from devices that share with it flows into Metron. Your runs and rides count toward your training history.</div>
-                </a>
-            </div>
-            <div class="mega-panel__featured">
-                <div class="mega-panel__featured-title">Performance, democratized.</div>
-                <div class="mega-panel__featured-body">Your unfair advantage is a training plan built around your goal, your schedule and your gear, with Arete, your AI coach, in your corner. Built for you.</div>
-                <svg class="mega-panel__featured-heptagon" viewBox="-32 -32 64 64">
-                    <polygon points="0.0,-28.0 21.9,-17.5 27.3,6.2 12.1,25.2 -12.1,25.2 -27.3,6.2 -21.9,-17.5"/>
-                </svg>
-            </div>
-        </div>
-    </div>
-
-    <div class="mega-panel" id="mega-athletes" data-panel="athletes">
-        <div class="mega-panel__inner">
-            <div class="mega-panel__items">
-                <a href="#features" class="mega-panel__item">
-                    <div class="mega-panel__item-title">Endurance</div>
-                    <div class="mega-panel__item-desc">For runners and riders. Connect Apple Health and your runs and rides count toward your training history.</div>
-                </a>
-                <a href="#features" class="mega-panel__item">
-                    <div class="mega-panel__item-title">Strength</div>
-                    <div class="mega-panel__item-desc">For lifters. Follow a guided session with rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.</div>
-                </a>
-                <a href="#features" class="mega-panel__item">
-                    <div class="mega-panel__item-title">General fitness</div>
-                    <div class="mega-panel__item-desc">For busy lives and real training. A plan built around your goal, your days and your gear.</div>
-                </a>
-                <a href="#features" class="mega-panel__item">
-                    <div class="mega-panel__item-title">Built to win</div>
-                    <div class="mega-panel__item-desc">The AI for athletes who win. A plan built for you, with Arete, your AI coach, in your corner.</div>
-                </a>
-            </div>
-            <div class="mega-panel__featured" style="gap: 1.2rem;">
-                <!-- Mini heptagon: endurance athlete profile -->
-                <svg width="120" height="120" viewBox="-32 -32 64 64" style="margin-bottom: 0.5rem;">
-                    <!-- Outer heptagon (full shape) -->
-                    <polygon points="0.0,-28.0 21.9,-17.5 27.3,6.2 12.1,25.2 -12.1,25.2 -27.3,6.2 -21.9,-17.5" fill="none" stroke="rgba(217,119,6,0.3)" stroke-width="0.8"/>
-                    <!-- Inner heptagon (endurance profile: high Cardio+Recovery, mid Training+Sleep, lower Strength+Body) -->
-                    <polygon points="0.0,-19.6 13.1,-10.5 10.9,2.5 10.9,22.7 -10.9,22.7 -10.9,2.5 -15.3,-12.3" fill="rgba(217,119,6,0.15)" stroke="rgba(217,119,6,0.6)" stroke-width="1"/>
-                </svg>
-                <p class="mega-panel__featured-quote">Stop guessing. Get a plan built around your goal, schedule and gear, plus Arete, your AI coach.</p>
-                <span class="mega-panel__featured-author">30 days free, no card</span>
-                <a href="#how-it-works" style="font-family: 'Cardo', serif; font-size: 0.85rem; color: var(--accent); text-decoration: none; margin-top: 0.5rem;">See how it works →</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Menu with Accordions -->
-    <div class="mobile-menu" id="mobile-menu">
-        <div class="mobile-menu__accordion-title" data-accordion="mob-platform">Platform <span>+</span></div>
-        <div class="mobile-menu__accordion-body" id="mob-platform">
-            <a href="#hero">Overview</a>
-            <a href="#features">Plan Engine</a>
-            <a href="#features">Rebalancing Engine</a>
-            <a href="#features">Arete AI Coach</a>
-            <a href="#hero">After launch</a>
-            <a href="#integrations">Integrations</a>
-        </div>
-        <div class="mobile-menu__accordion-title" data-accordion="mob-athletes">Athletes <span>+</span></div>
-        <div class="mobile-menu__accordion-body" id="mob-athletes">
-            <a href="#features">Endurance</a>
-            <a href="#features">Strength</a>
-            <a href="#features">General fitness</a>
-            <a href="#features">Built to win</a>
-        </div>
-        <a href="#compare">Compare</a>
-        <a href="#faq">FAQ</a>
-        <a href="#beta" class="btn btn-primary">Get the App</a>
-    </div>
-
-
-    <!-- ==========================================
-         SOCRATES QUOTE HERO
-    ========================================== -->
-    <!-- ==========================================
-         VIDEO BANNER (with quote overlay)
-    ========================================== -->
-    <section class="video-banner" id="hero">
-        <video class="video-banner__video" autoplay muted loop playsinline>
-            <source src="videos/montage-web.mp4" type="video/mp4">
-        </video>
-        <div class="video-banner__overlay"></div>
-        <div class="video-banner__vignette"></div>
-        <div class="quote-hero__particles" id="quote-particles"></div>
-
-        <!-- Socrates quote centered on video -->
-        <div class="quote-overlay">
-            <p class="quote-hero__text">"It is a shame for a man to grow old without seeing the beauty and strength of which his body is capable."</p>
-            <span class="quote-hero__attribution">Socrates, c. 400 BC</span>
-        </div>
-
-        <!-- Scroll cue: rotating white heptagon + fixed arrow cutout -->
-        <div class="scroll-cue">
-            <!-- Rotating heptagon -->
-            <svg class="scroll-cue__heptagon" viewBox="-32 -32 64 64">
-                <polygon points="0.0,-28.0 21.9,-17.5 27.3,6.2 12.1,25.2 -12.1,25.2 -27.3,6.2 -21.9,-17.5" fill="white"/>
-            </svg>
-            <!-- Static arrow overlay (black, stays fixed) -->
-            <svg class="scroll-cue__arrow-fixed" viewBox="-32 -32 64 64">
-                <line x1="0" y1="-7" x2="0" y2="9" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
-                <polyline points="-5,4 0,9 5,4" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            </svg>
-        </div>
-
-        <!-- Corner tagline -->
-        <div class="video-banner__tagline-corner">
-            <h2 class="video-banner__tagline">Performance, democratized.</h2>
-            <p class="video-banner__sub">For every athlete. At every level.</p>
-        </div>
-    </section>
-
-
-    <!-- ==========================================
-         PROBLEM
-    ========================================== -->
-    <section class="section section--dark" id="problem" style="padding: var(--section-v) 0;">
-        <div class="container" style="max-width: 800px;">
-            <span class="t-label reveal" style="font-family: 'Cardo', serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 1.5rem;">The problem</span>
-            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 2rem;">You're tracking everything. Nothing's talking.</h2>
-            <div class="reveal reveal-delay-2" style="font-family: 'Cardo', serif; font-size: 1.15rem; line-height: 1.75; color: rgba(255,255,255,0.8);">
-                <p style="margin-bottom: 1.5rem;">You slept four hours. You ran ten miles yesterday. This morning your training app wants intervals. Your nutrition app has no idea you trained fasted. Your recovery score is red. Your coach app tells you to push.</p>
-                <p style="margin-bottom: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.95);">Five apps. Five answers. Zero coordination.</p>
-                <p>The data exists. Nothing reads all of it.</p>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- ==========================================
-         TRANSITION LINE
-    ========================================== -->
-    <section style="background: #000; padding: 4rem 2rem; text-align: center;">
-        <p class="reveal" style="font-family: 'Cardo', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-style: italic; font-weight: 400; background: url('images/marble.png') center/cover fixed; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; max-width: 600px; margin: 0 auto; line-height: 1.4;">There had to be a better way.</p>
-    </section>
-
-
-    <!-- ==========================================
-         INTEGRATIONS
-    ========================================== -->
-    <section class="integrations" id="integrations">
-        <!-- Introducing Metron -->
-        <div style="text-align: center; padding: 0 2rem 3rem; max-width: 800px; margin: 0 auto;">
-            <span class="reveal" style="font-family: 'Cardo', serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 1.5rem;">The solution</span>
-            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem;">Your unfair advantage.</h2>
-            <p class="reveal reveal-delay-2" style="font-family: 'Cardo', serif; font-size: 1.1rem; color: rgba(255,255,255,0.75); line-height: 1.65; max-width: 650px; margin: 0 auto 2.5rem;">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead. Follow guided sessions, connect Apple Health and ask Arete, the AI coach that knows your training.</p>
-        </div>
-        <p class="integrations__headline" style="margin-bottom: 2rem; padding: 0 16px;">Connects with Apple Health</p>
-        <div class="integrations-track" style="animation:none;width:auto;justify-content:center;">
-            <div class="integration-item"><img src="images/health.png" alt="Apple Health"><span>Apple Health</span></div>
-        </div>
-    </section>
-
-
-
-
-    <!-- ==========================================
-         MAGIC MOMENT
-    ========================================== -->
-    <section class="section section--dark" id="magic-moment" style="padding: var(--section-v) 0;">
-        <div class="container" style="max-width: 800px;">
-            <span class="reveal" style="font-family: 'Cardo', serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 1.5rem; text-align: center;">Your week</span>
-            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 3rem; text-align: center;">Built around you.</h2>
-            <div class="reveal reveal-delay-2" style="font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 2.2; color: rgba(255,255,255,0.7);">
-                <div style="display: flex; gap: 1.2rem; align-items: baseline; margin-bottom: 1rem;">
-                    <span style="font-family: 'Inter', sans-serif; font-weight: 700; color: var(--accent); white-space: nowrap; min-width: 90px;">Goal</span>
-                    <span style="font-family: 'Cardo', serif;">You tell Metron what you are training for.</span>
-                </div>
-                <div style="display: flex; gap: 1.2rem; align-items: baseline; margin-bottom: 1rem;">
-                    <span style="font-family: 'Inter', sans-serif; font-weight: 700; color: var(--accent); white-space: nowrap; min-width: 90px;">Days</span>
-                    <span style="font-family: 'Cardo', serif;">You pick the days you can train.</span>
-                </div>
-                <div style="display: flex; gap: 1.2rem; align-items: baseline; margin-bottom: 1rem;">
-                    <span style="font-family: 'Inter', sans-serif; font-weight: 700; color: var(--accent); white-space: nowrap; min-width: 90px;">Gear</span>
-                    <span style="font-family: 'Cardo', serif;">You list the gear you have.</span>
-                </div>
-                <div style="display: flex; gap: 1.2rem; align-items: baseline;">
-                    <span style="font-family: 'Inter', sans-serif; font-weight: 700; color: var(--accent); white-space: nowrap; min-width: 90px;">Plan</span>
-                    <span style="font-family: 'Cardo', serif;">You get a plan built for you, with every session laid out for the week ahead.</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================
-         FEATURES
-    ========================================== -->
-    <section class="section--alt" id="features" style="padding-top: var(--section-v);">
-        <div class="features-scroll">
-            <div class="features-sticky">
-                <div class="container">
-                    <div class="features-sticky__inner">
-                        <h2 class="features-headline">One plan. One coach.</h2>
-
-                        <!-- Left: active display -->
-                        <div class="features-left">
-                            <div class="features-active">
-                                <span class="features-active__num" id="fa-num">01</span>
-                                <span class="features-active__name" id="fa-name">Your Plan</span>
-                            </div>
-                            <p class="features-active__desc" id="fa-desc">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead.</p>
-                            <ul class="features-active__bullets" id="fa-bullets">
-                                <li>Built around your goal</li>
-                                <li>Built around your schedule</li>
-                                <li>Built around your gear</li>
-                            </ul>
-                            <div class="features-progress">
-                                <span class="features-progress__dot active" data-idx="0"></span>
-                                <span class="features-progress__dot" data-idx="1"></span>
-                                <span class="features-progress__dot" data-idx="2"></span>
-                            </div>
+        <div class="hero__card rv" id="reserve-top">
+            <p class="hero__card-line">Get the download link on launch day.</p>
+            <form class="reserve" data-reserve novalidate>
+                    <div data-r="step-contact">
+                        <label class="reserve__label" for="reserve-contact-1">US phone number or email</label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-contact-1" data-r="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="(555) 555-0123 or you@email.com" maxlength="320">
+                            <button type="submit" class="reserve__btn" data-r="send">Send code</button>
                         </div>
-
-                        <!-- Right panel -->
-                    <div class="features-panel">
-
-                        <!-- Card 1: Plan Engine -->
-                        <div class="feature-card active" data-idx="0">
-                            <div class="feature-card__mockup">
-                                <div class="mini-phone">
-                                    <div class="mini-phone-inner">
-                                        <div class="mini-notch"></div>
-                                        <img src="images/screen-plan-progress.png" alt="Training plan progress" class="mini-screen-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2: Adaptation Engine -->
-                        <div class="feature-card" data-idx="1">
-                            <div class="feature-card__mockup">
-                                <div class="mini-phone">
-                                    <div class="mini-phone-inner">
-                                        <div class="mini-notch"></div>
-                                        <img src="images/screen-arete-recommendation.png" alt="Arete AI recommendation" class="mini-screen-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 3: Arete Coach -->
-                        <div class="feature-card" data-idx="2">
-                            <div class="feature-card__mockup">
-                                <div class="mini-phone">
-                                    <div class="mini-phone-inner">
-                                        <div class="mini-notch"></div>
-                                        <img src="images/screen-ai-chat.png" alt="AI coach chat" class="mini-screen-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        </div><!-- /features-panel -->
-                    </div><!-- /features-sticky__inner -->
-                </div><!-- /container -->
-            </div><!-- /features-sticky -->
-        </div><!-- /features-scroll -->
-    </section>
-
-
-    <!-- ==========================================
-         HOW IT WORKS
-    ========================================== -->
-    <section class="section" id="how-it-works">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 style="font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.0;">From zero to your plan.</h2>
-            </div>
-            <div class="steps-grid">
-                <div class="step reveal">
-                    <div class="step__number">01</div>
-                    <div class="step__time">Your goal</div>
-                    <h3 class="step__title">Tell us about yourself</h3>
-                    <p class="step__desc">Tell Metron your goal, your days and your gear.</p>
-                </div>
-                <div class="step reveal reveal-delay-1">
-                    <div class="step__number">02</div>
-                    <div class="step__time">Your plan</div>
-                    <h3 class="step__title">Metron builds your plan</h3>
-                    <p class="step__desc">You get a plan built for you, with every session laid out for the week ahead.</p>
-                </div>
-                <div class="step reveal reveal-delay-2">
-                    <div class="step__number">03</div>
-                    <div class="step__time">Every session</div>
-                    <h3 class="step__title">Train with a guide</h3>
-                    <p class="step__desc">Follow a guided session with rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider reveal">
-        <div class="section-divider__line"></div>
-        <svg class="section-divider__heptagon" viewBox="0 0 20 20"><polygon points="10,1 17,4.5 19,12 14.5,18.5 5.5,18.5 1,12 3,4.5"/></svg>
-        <div class="section-divider__line"></div>
-    </div>
-
-    <!-- ==========================================
-         COMPARISON TABLE
-    ========================================== -->
-    <section class="section section--alt" id="compare">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 style="font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.0;">The Metron Advantage</h2>
-            </div>
-            <div class="compare-wrapper reveal reveal-delay-1">
-                <table class="compare-table">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th class="col-metron">Metron</th>
-                            <th>Standard LLMs</th>
-                            <th>In-Person Trainers</th>
-                            <th>Generic Fitness Apps</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Connects to Apple Health</td>
-                            <td class="col-metron"><span class="chk">✓</span></td>
-                            <td><span class="chk-no">✕</span></td>
-                            <td><span class="chk-partial">~</span> sometimes</td>
-                            <td><span class="chk-partial">~</span> limited</td>
-                        </tr>
-                        <tr>
-                            <td>Raises your weights when you lift more</td>
-                            <td class="col-metron"><span class="chk">✓</span></td>
-                            <td><span class="chk-no">✕</span></td>
-                            <td><span class="chk-partial">~</span> manually</td>
-                            <td><span class="chk-no">✕</span></td>
-                        </tr>
-                        <tr>
-                            <td>Plan built around your goal, days and gear</td>
-                            <td class="col-metron"><span class="chk">✓</span> training</td>
-                            <td><span class="chk-partial">~</span> generic advice</td>
-                            <td><span class="chk-partial">~</span> training only</td>
-                            <td><span class="chk-partial">~</span> limited</td>
-                        </tr>
-                        <tr>
-                            <td>Keeps your training history</td>
-                            <td class="col-metron"><span class="chk">✓</span></td>
-                            <td><span class="chk-no">✕</span> forgets each session</td>
-                            <td><span class="chk-partial">~</span> if they take notes</td>
-                            <td><span class="chk-no">✕</span></td>
-                        </tr>
-                        <tr>
-                            <td>Available 24/7</td>
-                            <td class="col-metron"><span class="chk">✓</span></td>
-                            <td><span class="chk">✓</span></td>
-                            <td><span class="chk-no">✕</span></td>
-                            <td><span class="chk">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Cost</td>
-                            <td class="col-metron">30 days free, then $14.99/mo</td>
-                            <td>$20/mo</td>
-                            <td>$100 to $300/mo</td>
-                            <td>$5 to $15/mo</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider reveal">
-        <div class="section-divider__line"></div>
-        <svg class="section-divider__heptagon" viewBox="0 0 20 20"><polygon points="10,1 17,4.5 19,12 14.5,18.5 5.5,18.5 1,12 3,4.5"/></svg>
-        <div class="section-divider__line"></div>
-    </div>
-
-    <!-- ==========================================
-         TESTIMONIALS
-    ========================================== -->
-    <section class="testimonial-feature" id="testimonials">
-        <div class="testimonial-feature__inner">
-            <h2 class="testimonial-feature__heading reveal">Built for athletes who win.</h2>
-
-            <div class="testimonial-feature__quote-wrap reveal reveal-delay-1" style="margin-bottom: 3rem;">
-                <p class="testimonial-feature__quote">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead.</p>
-                <span class="testimonial-feature__author">Your plan</span>
-            </div>
-
-            <div class="testimonial-feature__quote-wrap reveal reveal-delay-2" style="margin-bottom: 3rem;">
-                <p class="testimonial-feature__quote">Follow a guided session with rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.</p>
-                <span class="testimonial-feature__author">Train with a guide</span>
-            </div>
-
-            <div class="testimonial-feature__quote-wrap reveal reveal-delay-3">
-                <p class="testimonial-feature__quote">Arete is your AI coach. Ask it about your plan and your training. Arete is a coaching assistant, not a doctor, and it does not give medical advice.</p>
-                <span class="testimonial-feature__author">Ask Arete</span>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ==========================================
-         BETA CTA
-    ========================================== -->
-    <section class="beta-section" id="beta">
-        <div class="beta-section__inner">
-            <span class="beta-section__eyebrow reveal">30 days free, no card</span>
-            <h2 class="beta-section__headline reveal reveal-delay-1">
-                Stop Guessing.<br>Start Winning.
-            </h2>
-            <p class="beta-section__sub reveal reveal-delay-2">
-                Launching on the App Store. Founding price: $79.99 a year for the first 1,000 buyers or until January 31, 2027.
-            </p>
-            <ul class="beta-section__value reveal reveal-delay-2">
-                <li>A plan built around your goal, schedule and gear</li>
-                <li>Guided sessions with rest timers and set logging</li>
-                <li>Arete, your AI coach, in your 30 day trial and Metron Elite</li>
-                <li>Connect Apple Health</li>
-            </ul>
-
-            <form class="reserve reveal reveal-delay-3" id="reserve-form" novalidate>
-                <h3 class="reserve__title">Reserve your spot</h3>
-                <div id="reserve-step-contact">
-                    <label class="reserve__label" for="reserve-contact">US phone number or email</label>
-                    <div class="beta-form">
-                        <input class="beta-form__input" id="reserve-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="US phone number or email" maxlength="320">
-                        <button type="submit" class="btn btn-primary beta-form__btn" id="reserve-send">Send code</button>
+                        <label class="reserve__consent" data-r="consent-wrap" hidden>
+                            <input type="checkbox" data-r="consent">
+                            <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                        </label>
+                        <p class="reserve__note" data-r="note">We'll email you once when Metron launches.</p>
                     </div>
-                    <label class="reserve__consent" id="reserve-consent-wrap" hidden>
-                        <input type="checkbox" id="reserve-consent">
-                        <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
-                    </label>
-                    <p class="reserve__fine" id="reserve-note">We'll email you once when Metron launches.</p>
-                </div>
-                <div id="reserve-step-code" hidden>
-                    <label class="reserve__label" for="reserve-code">Enter the 6-digit code we sent to <span id="reserve-sent-to"></span></label>
-                    <div class="beta-form">
-                        <input class="beta-form__input" id="reserve-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
-                        <button type="submit" class="btn btn-primary beta-form__btn" id="reserve-verify">Confirm</button>
+                    <div data-r="step-code" hidden>
+                        <label class="reserve__label" for="reserve-code-1">Enter the 6-digit code we sent to <span data-r="sent-to"></span></label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-code-1" data-r="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                            <button type="submit" class="reserve__btn" data-r="verify">Confirm</button>
+                        </div>
+                        <p class="reserve__links"><button type="button" data-r="resend">Send a new code</button><button type="button" data-r="back">Use a different number or email</button></p>
                     </div>
-                    <p class="reserve__links"><button type="button" id="reserve-resend">Send a new code</button><button type="button" id="reserve-back">Use a different number or email</button></p>
-                </div>
-                <p class="reserve__error" id="reserve-error" role="alert" hidden></p>
-                <p class="reserve__done" id="reserve-done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
-            </form>
-
-            <div class="reveal reveal-delay-3" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;">
-                <a href="#" style="display: inline-block; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height: 54px;">
-                </a>
-                <span style="font-family: 'Cardo', serif; font-size: 0.95rem; font-weight: 400; font-style: italic; color: rgba(255,255,255,0.5); letter-spacing: 0.03em;">iPhone only. United States only. Ages 18 and over.</span>
-            </div>
+                    <p class="reserve__error" data-r="error" role="alert" hidden></p>
+                    <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+                </form>
         </div>
-    </section>
+    </div>
+</section>
 
+<section class="band band--marble" id="plan">
+    <div class="wrap plan">
+        <div>
+            <span class="eyebrow rv">Your plan</span>
+            <h2 class="h2 rv">A plan built around you.</h2>
+            <p class="lead rv">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead.</p>
+        </div>
+        <div class="screens rv">
+            <figure class="screen"><img src="images/app/app-goal.jpg" alt="Metron onboarding screen: what matters most to you right now" loading="lazy"><figcaption>Your goal</figcaption></figure>
+            <figure class="screen"><img src="images/app/app-depth.jpg" alt="Metron onboarding screen: how deep to start" loading="lazy"><figcaption>How deep</figcaption></figure>
+            <figure class="screen"><img src="images/app/app-limits.jpg" alt="Metron onboarding screen: injuries or limitations" loading="lazy"><figcaption>What to work around</figcaption></figure>
+        </div>
+    </div>
+</section>
 
-    <!-- ==========================================
-         FAQ
-    ========================================== -->
-    <section class="section section--alt" id="faq">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 style="font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.0;">FAQs</h2>
-            </div>
-            <div class="faq-list" id="faq-list">
+<section class="band" id="how">
+    <div class="wrap">
+        <span class="eyebrow rv">What you get</span>
+        <h2 class="h2 rv">Three things. Nothing else.</h2>
+        <div class="three">
+            <div class="three__item rv"><span class="three__n">01</span><h3 class="three__h">Your plan</h3><p class="three__p">Built around your goal, your schedule and your gear.</p></div>
+            <div class="three__item rv"><span class="three__n">02</span><h3 class="three__h">Train with a guide</h3><p class="three__p">Rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.</p></div>
+            <div class="three__item rv"><span class="three__n">03</span><h3 class="three__h">Ask Arete</h3><p class="three__p">Your AI coach. Ask it about your plan and your training. It is a coaching assistant, not a doctor.</p></div>
+        </div>
+    </div>
+</section>
 
-                <div class="faq-item reveal">
+<section class="band signup" id="reserve-mid">
+    <div class="signup__inner">
+        <p class="signup__line rv">Be there on launch day.</p>
+        <div class="rv"><form class="reserve" data-reserve novalidate>
+                    <div data-r="step-contact">
+                        <label class="reserve__label" for="reserve-contact-2">US phone number or email</label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-contact-2" data-r="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="(555) 555-0123 or you@email.com" maxlength="320">
+                            <button type="submit" class="reserve__btn" data-r="send">Send code</button>
+                        </div>
+                        <label class="reserve__consent" data-r="consent-wrap" hidden>
+                            <input type="checkbox" data-r="consent">
+                            <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                        </label>
+                        <p class="reserve__note" data-r="note">We'll email you once when Metron launches.</p>
+                    </div>
+                    <div data-r="step-code" hidden>
+                        <label class="reserve__label" for="reserve-code-2">Enter the 6-digit code we sent to <span data-r="sent-to"></span></label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-code-2" data-r="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                            <button type="submit" class="reserve__btn" data-r="verify">Confirm</button>
+                        </div>
+                        <p class="reserve__links"><button type="button" data-r="resend">Send a new code</button><button type="button" data-r="back">Use a different number or email</button></p>
+                    </div>
+                    <p class="reserve__error" data-r="error" role="alert" hidden></p>
+                    <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+                </form></div>
+    </div>
+</section>
+
+<section class="band band--marble" id="price">
+    <div class="wrap">
+        <span class="eyebrow rv">Price</span>
+        <h2 class="h2 rv">30 days free. No card.</h2>
+        <div class="price">
+            <div class="price__item rv"><span class="price__k">Metron Elite</span><div class="price__v">$14.99 a month</div><p class="price__s">or $99.99 a year. Coach included.</p></div>
+            <div class="price__item rv"><span class="price__k">After 30 days</span><div class="price__v">A free plan</div><p class="price__s">It tracks your training and does not include the coach. You are never charged unless you choose a paid plan.</p></div>
+            <div class="price__item rv"><span class="price__k">Founding price</span><div class="price__v">$79.99 a year</div><p class="price__s">For the first 1,000 buyers or until January 31, 2027.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="band band--marble" id="faq">
+    <div class="wrap">
+        <h2 class="h2 rv" style="text-align:center">Questions</h2>
+        <div class="faq-list" id="faq-list">
+
+                <div class="faq-item rv">
                     <button class="faq-question" aria-expanded="false">
                         How is this different from standard AI models?
                         <span class="faq-icon">+</span>
@@ -3337,7 +286,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item reveal">
+                <div class="faq-item rv">
                     <button class="faq-question" aria-expanded="false">
                         How much does Metron cost?
                         <span class="faq-icon">+</span>
@@ -3347,7 +296,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item reveal">
+                <div class="faq-item rv">
                     <button class="faq-question" aria-expanded="false">
                         Which devices work?
                         <span class="faq-icon">+</span>
@@ -3357,7 +306,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item reveal">
+                <div class="faq-item rv">
                     <button class="faq-question" aria-expanded="false">
                         Who is Metron for?
                         <span class="faq-icon">+</span>
@@ -3367,7 +316,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item reveal">
+                <div class="faq-item rv">
                     <button class="faq-question" aria-expanded="false">
                         Is my health data private?
                         <span class="faq-icon">+</span>
@@ -3377,7 +326,7 @@
                     </div>
                 </div>
 
-                <div class="faq-item reveal">
+                <div class="faq-item rv">
                     <button class="faq-question" aria-expanded="false">
                         What if Metron gives me bad advice?
                         <span class="faq-icon">+</span>
@@ -3388,354 +337,74 @@
                 </div>
 
             </div>
-        </div>
-    </section>
+        
+    </div>
+</section>
 
+<section class="band signup" id="beta">
+    <div class="signup__inner">
+        <span class="signup__eyebrow rv">30 days free, no card</span>
+        <h2 class="signup__h rv">Stop guessing.<br>Start winning.</h2>
+        <p class="signup__price rv">Founding price: $79.99 a year for the first 1,000 buyers or until January 31, 2027.</p>
+        <div class="rv"><form class="reserve" data-reserve novalidate>
+                    <div data-r="step-contact">
+                        <label class="reserve__label" for="reserve-contact-3">US phone number or email</label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-contact-3" data-r="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="(555) 555-0123 or you@email.com" maxlength="320">
+                            <button type="submit" class="reserve__btn" data-r="send">Send code</button>
+                        </div>
+                        <label class="reserve__consent" data-r="consent-wrap" hidden>
+                            <input type="checkbox" data-r="consent">
+                            <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                        </label>
+                        <p class="reserve__note" data-r="note">We'll email you once when Metron launches.</p>
+                    </div>
+                    <div data-r="step-code" hidden>
+                        <label class="reserve__label" for="reserve-code-3">Enter the 6-digit code we sent to <span data-r="sent-to"></span></label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-code-3" data-r="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                            <button type="submit" class="reserve__btn" data-r="verify">Confirm</button>
+                        </div>
+                        <p class="reserve__links"><button type="button" data-r="resend">Send a new code</button><button type="button" data-r="back">Use a different number or email</button></p>
+                    </div>
+                    <p class="reserve__error" data-r="error" role="alert" hidden></p>
+                    <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+                </form></div>
+        <p class="signup__store">Coming to the App Store January 1.</p>
+        <p class="signup__fine">iPhone only. United States only. 18+.</p>
+    </div>
+</section>
+</main>
 
+<footer class="footer">
+    <span>&copy; 2026 Metron Health AI, Inc.</span>
+    <nav class="footer__links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/health-data-privacy.html">Consumer Health Data Privacy</a><a href="/support.html">Support</a><a href="https://instagram.com/metron.ai" target="_blank" rel="noopener">Instagram</a></nav>
+</footer>
 
-    <!-- ==========================================
-         CLOSING QUOTE
-    ========================================== -->
-    <section class="closing-quote reveal">
-        <p class="closing-quote__text">"We are what we repeatedly do. Excellence, then, is not an act, but a habit."</p>
-        <span class="closing-quote__attribution">Aristotle</span>
-    </section>
-
-    <!-- ==========================================
-         FOOTER
-    ========================================== -->
-    <footer>
-        <div class="footer-content">
-            <a href="/" class="footer-logo" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">
-                <svg width="42" height="34" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <pattern id="footerMarble" patternUnits="userSpaceOnUse" width="56" height="44">
-                            <image href="images/marble.png" width="56" height="44" preserveAspectRatio="xMidYMid slice"/>
-                        </pattern>
-                        <mask id="footer-dot-mask"><rect width="56" height="44" fill="white"/><circle cx="28" cy="22" r="4" fill="black"/></mask>
-                    </defs>
-                    <g mask="url(#footer-dot-mask)"><path d="M0 44L14 0L28 22L14 44H0Z" fill="url(#footerMarble)"/><path d="M28 22L42 0L56 44H42L28 22Z" fill="url(#footerMarble)"/></g>
-                </svg>
-                <span style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:url('images/marble.png') center/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Metron</span>
-            </a>
-            <div class="footer-links">
-                <a href="/privacy.html">Privacy</a>
-                <a href="/terms.html">Terms</a>
-                <a href="/health-data-privacy.html">Consumer Health Data Privacy</a>
-                <a href="https://instagram.com/metron.ai" target="_blank" rel="noopener">Instagram</a>
-            </div>
-            <span class="footer-copy">&copy; 2026 Metron Health AI, Inc.</span>
-        </div>
-    </footer>
-
-
-    <!-- ==========================================
-         JAVASCRIPT
-    ========================================== -->
-    <script>
+<script>
+(function(){
+  // scroll reveal
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  } else { els.forEach(function(e){e.classList.add('in')}) }
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var b=item.querySelector('.faq-question');
+    b.addEventListener('click',function(){var o=item.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+  });
+})();
         // ==========================================
-        // 0. SKIP INTRO ON REPEAT VISITS
-        // ==========================================
-        if (sessionStorage.getItem('metron_hero_seen')) {
-            document.body.classList.add('hero-skip-intro');
-        } else {
-            sessionStorage.setItem('metron_hero_seen', '1');
-        }
-
-
-        // ==========================================
-        // 0b. TYPEWRITER QUOTE + PARTICLES
-        // ==========================================
-        (function() {
-            // Marble dust particles
-            const particleContainer = document.getElementById('quote-particles');
-            if (particleContainer) {
-                for (let i = 0; i < 30; i++) {
-                    const p = document.createElement('div');
-                    p.className = 'quote-hero__particle';
-                    p.style.left = Math.random() * 100 + '%';
-                    p.style.bottom = '-10px';
-                    p.style.animationDuration = (8 + Math.random() * 12) + 's';
-                    p.style.animationDelay = (Math.random() * 10) + 's';
-                    p.style.width = (1 + Math.random() * 2) + 'px';
-                    p.style.height = p.style.width;
-                    particleContainer.appendChild(p);
-                }
-            }
-        })();
-
-
-        // ==========================================
-        // 1. NAV SCROLL STATE
-        // ==========================================
-        const nav = document.getElementById('nav');
-        const videoBanner = document.querySelector('.video-banner');
-        function updateNav() {
-            const scrollY = window.scrollY;
-            const bannerHalf = videoBanner ? videoBanner.offsetHeight * 0.4 : 0;
-            const bannerBottom = videoBanner ? videoBanner.offsetHeight - 80 : 0;
-
-            // Reveal nav links once user scrolls past halfway through video
-            nav.classList.toggle('nav--reveal-nav', scrollY > bannerHalf);
-
-            // Switch nav style when past video banner
-            nav.classList.toggle('scrolled', scrollY > bannerBottom);
-            nav.classList.toggle('nav--over-video', scrollY <= bannerBottom);
-        }
-        window.addEventListener('scroll', updateNav, { passive: true });
-        updateNav();
-
-
-        // ==========================================
-        // 1b. PARALLAX VIDEO
-        const videoEl = document.querySelector('.video-banner__video');
-        if (videoEl) {
-            window.addEventListener('scroll', () => {
-                const bannerTop = document.querySelector('.video-banner')?.offsetTop || 0;
-                const scrolled = window.scrollY - bannerTop;
-                if (scrolled > -window.innerHeight && scrolled < window.innerHeight * 2) {
-                    videoEl.style.transform = `translate(-50%, -50%) translateY(${scrolled * 0.15}px)`;
-                }
-            }, { passive: true });
-        }
-
-
-        // 2. MEGA MENU + MOBILE MENU
-        // ==========================================
-        const hamburger = document.getElementById('hamburger');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        hamburger.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            closeAllMegaPanels();
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-            });
-        });
-
-        // Mobile accordions
-        document.querySelectorAll('.mobile-menu__accordion-title').forEach(title => {
-            title.addEventListener('click', () => {
-                const bodyId = title.getAttribute('data-accordion');
-                const body = document.getElementById(bodyId);
-                const isOpen = body.classList.contains('open');
-                // Close all
-                document.querySelectorAll('.mobile-menu__accordion-body').forEach(b => b.classList.remove('open'));
-                document.querySelectorAll('.mobile-menu__accordion-title span').forEach(s => s.textContent = '+');
-                if (!isOpen) {
-                    body.classList.add('open');
-                    title.querySelector('span').textContent = '−';
-                }
-            });
-        });
-
-        // Mega menu — desktop
-        const megaTriggers = document.querySelectorAll('.nav__mega-trigger');
-        const megaPanels = document.querySelectorAll('.mega-panel');
-        let megaCloseTimeout = null;
-
-        function closeAllMegaPanels() {
-            megaPanels.forEach(p => p.classList.remove('open'));
-            megaTriggers.forEach(t => t.classList.remove('active'));
-        }
-
-        function openPanel(panelName) {
-            clearTimeout(megaCloseTimeout);
-            closeAllMegaPanels();
-            const panel = document.getElementById('mega-' + panelName);
-            const trigger = document.querySelector('[data-panel="' + panelName + '"]');
-            if (panel && trigger) {
-                // Force reflow for animation
-                panel.style.display = 'flex';
-                panel.offsetHeight;
-                panel.classList.add('open');
-                trigger.classList.add('active');
-            }
-        }
-
-        megaTriggers.forEach(trigger => {
-            const panelName = trigger.getAttribute('data-panel');
-
-            trigger.addEventListener('mouseenter', () => {
-                openPanel(panelName);
-            });
-
-            trigger.addEventListener('click', (e) => {
-                e.preventDefault();
-                const panel = document.getElementById('mega-' + panelName);
-                if (panel.classList.contains('open')) {
-                    closeAllMegaPanels();
-                } else {
-                    openPanel(panelName);
-                }
-            });
-        });
-
-        megaPanels.forEach(panel => {
-            panel.addEventListener('mouseenter', () => {
-                clearTimeout(megaCloseTimeout);
-            });
-
-            panel.addEventListener('mouseleave', () => {
-                megaCloseTimeout = setTimeout(closeAllMegaPanels, 150);
-            });
-
-            // Close when clicking a link inside
-            panel.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    closeAllMegaPanels();
-                });
-            });
-        });
-
-        // Close on mouseleave from trigger (with delay)
-        document.querySelector('.nav__links')?.addEventListener('mouseleave', () => {
-            megaCloseTimeout = setTimeout(closeAllMegaPanels, 150);
-        });
-
-        document.querySelector('.nav__links')?.addEventListener('mouseenter', () => {
-            clearTimeout(megaCloseTimeout);
-        });
-
-        // ESC closes
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeAllMegaPanels();
-        });
-
-        // Click outside closes
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.nav__mega-trigger') && !e.target.closest('.mega-panel')) {
-                closeAllMegaPanels();
-            }
-        });
-
-
-        // ==========================================
-        // 3. SCROLL REVEAL (IntersectionObserver)
-        // ==========================================
-        const revealEls = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-        revealEls.forEach(el => observer.observe(el));
-
-
-        // ==========================================
-        // 4. ANIMATED STAT COUNTERS
-        // ==========================================
-        const counters = document.querySelectorAll('.stats-bar__number');
-
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.dataset.target, 10);
-                    const suffix = el.dataset.suffix || '';
-                    const duration = 1200;
-                    const startTime = performance.now();
-
-                    function update(currentTime) {
-                        const elapsed = currentTime - startTime;
-                        const progress = Math.min(elapsed / duration, 1);
-                        // Ease out quad
-                        const eased = 1 - (1 - progress) * (1 - progress);
-                        const current = Math.floor(eased * target);
-                        el.textContent = current + suffix;
-
-                        if (progress < 1) {
-                            requestAnimationFrame(update);
-                        } else {
-                            el.textContent = target + suffix;
-                        }
-                    }
-
-                    requestAnimationFrame(update);
-                    counterObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        counters.forEach(el => counterObserver.observe(el));
-
-
-        // ==========================================
-        // 5. FAQ ACCORDION
-        // ==========================================
-        const faqItems = document.querySelectorAll('.faq-item');
-
-        function openAnswer(el) {
-            el.classList.add('open');
-            el.style.maxHeight = el.scrollHeight + 'px';
-        }
-
-        function closeAnswer(el) {
-            el.style.maxHeight = el.scrollHeight + 'px';
-            el.getBoundingClientRect();
-            el.classList.remove('open');
-            el.style.maxHeight = '0';
-        }
-
-        faqItems.forEach(item => {
-            const btn = item.querySelector('.faq-question');
-            const answer = item.querySelector('.faq-answer');
-
-            btn.addEventListener('click', () => {
-                const isOpen = btn.getAttribute('aria-expanded') === 'true';
-
-                // Close all others
-                faqItems.forEach(other => {
-                    if (other !== item) {
-                        const otherBtn = other.querySelector('.faq-question');
-                        const otherAnswer = other.querySelector('.faq-answer');
-                        if (otherBtn.getAttribute('aria-expanded') === 'true') {
-                            otherBtn.setAttribute('aria-expanded', 'false');
-                            closeAnswer(otherAnswer);
-                        }
-                    }
-                });
-
-                // Toggle current
-                btn.setAttribute('aria-expanded', String(!isOpen));
-                if (!isOpen) {
-                    openAnswer(answer);
-                } else {
-                    closeAnswer(answer);
-                }
-            });
-        });
-
-
-        // ==========================================
-        // 6. LAUNCH RESERVATION FORM (phone or email, verified by code)
+        // 6. LAUNCH RESERVATION FORMS (phone or email, verified by code). One script, every .reserve module.
         // ==========================================
         (function () {
             const API = 'https://api.metron.live/launch/reservations';
-            const form = document.getElementById('reserve-form');
-            if (!form) return;
-            const $ = (id) => document.getElementById(id);
-            const contactEl = $('reserve-contact'), codeEl = $('reserve-code');
-            const consentWrap = $('reserve-consent-wrap'), consentEl = $('reserve-consent');
-            const noteEl = $('reserve-note'), errEl = $('reserve-error');
-            const stepContact = $('reserve-step-contact'), stepCode = $('reserve-step-code');
-            const sendBtn = $('reserve-send'), verifyBtn = $('reserve-verify');
-            let step = 'contact';
-            let sentContact = '';
-            let sentIsPhone = false;
             let ref = null;
             try {
                 const r = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
                 if (/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{7}$/.test(r)) ref = r;
             } catch (e) {}
-
             function kind(v) {
                 v = v.trim();
                 if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'email' : 'bad';
@@ -3743,23 +412,8 @@
                 if (d.length === 10 || (d.length === 11 && d.charAt(0) === '1')) return 'phone';
                 return 'bad';
             }
-            function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
-            function syncHints() {
-                const v = contactEl.value.trim();
-                const isPhone = v !== '' && v.indexOf('@') === -1 && /\d/.test(v);
-                consentWrap.hidden = !isPhone;
-                if (!isPhone) consentEl.checked = false;
-                noteEl.textContent = isPhone
-                    ? "We'll text your code, then one text when Metron launches."
-                    : "We'll email you once when Metron launches.";
-            }
-            function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
             async function post(path, body) {
-                const res = await fetch(API + path, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(body)
-                });
+                const res = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
                 if (res.ok) return;
                 let msg = 'Something went wrong. Please try again.';
                 if (res.status === 429) msg = 'Too many tries. Please wait a while and try again.';
@@ -3768,204 +422,61 @@
                 else if (res.status === 400) msg = 'That code did not work. Check it and try again.';
                 throw new Error(msg);
             }
-            async function sendCode() {
-                showError('');
-                const v = contactEl.value.trim();
-                const k = kind(v);
-                if (k === 'bad') { showError('Enter a US phone number or an email.'); return false; }
-                busy(sendBtn, true, 'Sending');
-                try {
-                    const body = { contact: v };
-                    if (ref) body.ref = ref;
-                    await post('/start', body);
-                    sentContact = v; sentIsPhone = (k === 'phone');
-                    $('reserve-sent-to').textContent = v;
-                    stepContact.hidden = true; stepCode.hidden = false; step = 'code';
-                    codeEl.value = ''; codeEl.focus();
-                    return true;
-                } catch (e) {
-                    showError(e.message || 'Something went wrong. Please try again.');
-                    return false;
-                } finally { busy(sendBtn, false, 'Send code'); }
-            }
-            async function checkCode() {
-                showError('');
-                const code = codeEl.value.trim();
-                if (!/^\d{6}$/.test(code)) { showError('Enter the 6-digit code.'); return; }
-                busy(verifyBtn, true, 'Checking');
-                try {
-                    const body = { contact: sentContact, code: code, consent_marketing: sentIsPhone && consentEl.checked };
-                    if (ref) body.ref = ref;
-                    await post('/check', body);
-                    form.querySelectorAll('#reserve-step-contact, #reserve-step-code').forEach((n) => { n.hidden = true; });
-                    $('reserve-done').hidden = false;
-                } catch (e) {
-                    showError(e.message || 'Something went wrong. Please try again.');
-                } finally { busy(verifyBtn, false, 'Confirm'); }
-            }
-            contactEl.addEventListener('input', syncHints);
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                if (step === 'contact') sendCode(); else checkCode();
+            document.querySelectorAll('[data-reserve]').forEach(function (form) {
+                const q = (k) => form.querySelector('[data-r="' + k + '"]');
+                const contactEl = q('contact'), codeEl = q('code'), consentWrap = q('consent-wrap'), consentEl = q('consent');
+                const noteEl = q('note'), errEl = q('error'), stepContact = q('step-contact'), stepCode = q('step-code');
+                const sendBtn = q('send'), verifyBtn = q('verify');
+                let step = 'contact', sentContact = '', sentIsPhone = false;
+                function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
+                function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+                function syncHints() {
+                    const v = contactEl.value.trim();
+                    const isPhone = v !== '' && v.indexOf('@') === -1 && /\d/.test(v);
+                    consentWrap.hidden = !isPhone;
+                    if (!isPhone) consentEl.checked = false;
+                    noteEl.textContent = isPhone ? "We'll text your code, then one text when Metron launches." : "We'll email you once when Metron launches.";
+                }
+                async function sendCode() {
+                    showError('');
+                    const v = contactEl.value.trim(), k = kind(v);
+                    if (k === 'bad') { showError('Enter a US phone number or an email.'); return; }
+                    busy(sendBtn, true, 'Sending');
+                    try {
+                        const body = { contact: v }; if (ref) body.ref = ref;
+                        await post('/start', body);
+                        sentContact = v; sentIsPhone = (k === 'phone');
+                        q('sent-to').textContent = v;
+                        stepContact.hidden = true; stepCode.hidden = false; step = 'code';
+                        codeEl.value = ''; codeEl.focus();
+                    } catch (e) { showError(e.message || 'Something went wrong. Please try again.'); }
+                    finally { busy(sendBtn, false, 'Send code'); }
+                }
+                async function checkCode() {
+                    showError('');
+                    const code = codeEl.value.trim();
+                    if (!/^\d{6}$/.test(code)) { showError('Enter the 6-digit code.'); return; }
+                    busy(verifyBtn, true, 'Checking');
+                    try {
+                        const body = { contact: sentContact, code: code, consent_marketing: sentIsPhone && consentEl.checked }; if (ref) body.ref = ref;
+                        await post('/check', body);
+                        stepContact.hidden = true; stepCode.hidden = true; q('done').hidden = false;
+                    } catch (e) { showError(e.message || 'Something went wrong. Please try again.'); }
+                    finally { busy(verifyBtn, false, 'Confirm'); }
+                }
+                contactEl.addEventListener('input', syncHints);
+                form.addEventListener('submit', function (e) { e.preventDefault(); if (step === 'contact') sendCode(); else checkCode(); });
+                q('resend').addEventListener('click', async function () {
+                    showError('');
+                    try { const b = { contact: sentContact }; if (ref) b.ref = ref; await post('/start', b); showError('A new code is on its way.'); }
+                    catch (e) { showError(e.message); }
+                });
+                q('back').addEventListener('click', function () { showError(''); stepCode.hidden = true; stepContact.hidden = false; step = 'contact'; contactEl.focus(); });
+                syncHints();
             });
-            $('reserve-resend').addEventListener('click', async () => {
-                showError('');
-                try { await post('/start', ref ? { contact: sentContact, ref: ref } : { contact: sentContact }); showError('A new code is on its way.'); }
-                catch (e) { showError(e.message); }
-            });
-            $('reserve-back').addEventListener('click', () => {
-                showError(''); stepCode.hidden = true; stepContact.hidden = false; step = 'contact'; contactEl.focus();
-            });
-            syncHints();
         })();
 
-        // ==========================================
-        // Problem scroll — reveal left immediately, right on scroll
-        // ==========================================
-        const problemScroll   = document.querySelector('.problem-scroll');
-        const problemLeft     = document.getElementById('problem-left');
-        const problemSolution = document.getElementById('problem-solution');
-        const problemWall     = document.getElementById('problem-wall');
-        if (problemScroll && problemLeft && problemSolution) {
-            function updateProblem() {
-                const rect     = problemScroll.getBoundingClientRect();
-                const total    = rect.height - window.innerHeight;
 
-                // Left: reveal when it enters the viewport
-                if (problemLeft.getBoundingClientRect().top < window.innerHeight * 0.88) {
-                    problemLeft.classList.add('visible');
-                }
-
-                if (total <= 0) {
-                    // Mobile / condensed: each card triggers on its own viewport position
-                    const solRect = problemSolution.getBoundingClientRect();
-                    const show    = solRect.top < window.innerHeight * 0.88;
-                    if (problemWall) problemWall.classList.toggle('visible', show);
-                    problemSolution.classList.toggle('visible', show);
-                    return;
-                }
-
-                // Desktop: scroll-progress driven
-                const scrolled = -rect.top;
-                const progress = Math.max(0, Math.min(1, scrolled / total));
-                const show = progress >= 0.22;
-                if (problemWall) problemWall.classList.toggle('visible', show);
-                problemSolution.classList.toggle('visible', show);
-            }
-
-            window.addEventListener('scroll', updateProblem, { passive: true });
-            updateProblem();
-        }
-
-        // ==========================================
-        // Features sticky scroll switcher
-        // ==========================================
-        const featuresScroll = document.querySelector('.features-scroll');
-        if (featuresScroll) {
-            const cards        = featuresScroll.querySelectorAll('.feature-card[data-idx]');
-            const progressDots = document.querySelectorAll('.features-progress__dot');
-            const faNum        = document.getElementById('fa-num');
-            const faName       = document.getElementById('fa-name');
-            const faDesc       = document.getElementById('fa-desc');
-            const faBullets    = document.getElementById('fa-bullets');
-            let current        = 0;
-
-            const featureData = [
-                {
-                    num: '01', name: 'Your Plan',
-                    desc: 'Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead.',
-                    bullets: ['Built around your goal', 'Built around your schedule', 'Built around your gear']
-                },
-                {
-                    num: '02', name: 'Train With a Guide',
-                    desc: 'Follow a guided session with rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.',
-                    bullets: ['Rest timers', 'Set logging', 'Weights go up when you lift more than planned']
-                },
-                {
-                    num: '03', name: 'Arete AI Coach',
-                    desc: 'Arete is your AI coach. Ask it about your plan and your training. Arete is part of your 30 day trial and Metron Elite. Arete is a coaching assistant, not a doctor, and it does not give medical advice.',
-                    bullets: ['Ask about your plan', 'Ask about your training', 'In your 30 day trial and Metron Elite']
-                }
-            ];
-
-            const leftEls = [faNum, faName, faDesc, faBullets].filter(Boolean);
-
-            function setFeature(idx) {
-                if (idx === current) return;
-                const prev = current;
-                current = idx;
-
-                progressDots.forEach((el, i) => el.classList.toggle('active', i === idx));
-
-                // Fade out left text AND outgoing card simultaneously at t=0
-                leftEls.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(-8px)'; });
-                const prevCard = cards[prev];
-                if (prevCard) {
-                    prevCard.style.opacity = '0';
-                    prevCard.style.transform = 'translateY(-8px)';
-                }
-
-                // At t=200ms: swap cards, update text, fade both sides back in together
-                setTimeout(() => {
-                    cards.forEach((el, i) => {
-                        el.classList.toggle('active', i === idx);
-                        el.style.opacity = '';
-                        el.style.transform = '';
-                    });
-                    if (faNum)     faNum.textContent   = featureData[idx].num;
-                    if (faName)    faName.textContent  = featureData[idx].name;
-                    if (faDesc)    faDesc.textContent  = featureData[idx].desc;
-                    if (faBullets) faBullets.innerHTML = featureData[idx].bullets.map(b => `<li>${b}</li>`).join('');
-                    leftEls.forEach(el => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; });
-                }, 200);
-            }
-
-            window.addEventListener('scroll', () => {
-                const rect     = featuresScroll.getBoundingClientRect();
-                const scrolled = -rect.top;
-                const total    = rect.height - window.innerHeight;
-                if (total <= 0) return;
-                const progress = Math.max(0, Math.min(1, scrolled / total));
-                setFeature(Math.min(2, Math.floor(progress * 3)));
-            }, { passive: true });
-        }
-
-
-
-        // ==========================================
-        // 7. TESTIMONIAL ROTATOR
-        // ==========================================
-        const testimonials = [];
-        let testimonialIndex = 0;
-        const quoteEl = document.getElementById('testimonialQuote');
-        const authorEl = document.getElementById('testimonialAuthor');
-        if (quoteEl && authorEl) {
-            setInterval(() => {
-                quoteEl.classList.add('t-fade');
-                authorEl.classList.add('t-fade');
-                setTimeout(() => {
-                    let next;
-                    do { next = Math.floor(Math.random() * testimonials.length); } while (next === testimonialIndex);
-                    testimonialIndex = next;
-                    quoteEl.textContent = testimonials[testimonialIndex].quote;
-                    authorEl.textContent = testimonials[testimonialIndex].author;
-                    quoteEl.classList.remove('t-fade');
-                    authorEl.classList.remove('t-fade');
-                }, 300);
-            }, 4000);
-        }
-
-
-        // ==========================================
-        // 8. PAUSE CAROUSEL ON REDUCED MOTION
-        // ==========================================
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const track = document.querySelector('.integrations-track');
-            if (track) track.style.animationPlayState = 'paused';
-        }
-
-
-    </script>
-
+</script>
 </body>
 </html>
