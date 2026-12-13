@@ -2472,6 +2472,22 @@
             margin-bottom: 0.75rem;
         }
 
+
+        /* Reserve form (launch reservations) */
+        .reserve { margin: 0 auto 2rem; text-align: left; }
+        .reserve__title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-align: center; margin-bottom: 1rem; }
+        .reserve__label { display: block; font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 0.5rem; }
+        .reserve__consent { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.25rem 0 0.75rem; font-size: 0.78rem; line-height: 1.45; color: rgba(255,255,255,0.85); }
+        .reserve__consent input { margin-top: 0.2rem; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+        .reserve__consent a, .reserve__links a, .reserve__fine a { color: #fff; text-decoration: underline; }
+        .reserve__fine { font-size: 0.78rem; color: rgba(255,255,255,0.75); margin-bottom: 0.5rem; }
+        .reserve__error { font-size: 0.85rem; font-weight: 600; color: #fff; background: rgba(160,20,20,0.75); border-radius: 8px; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
+        .reserve__links { font-size: 0.8rem; color: rgba(255,255,255,0.85); display: flex; gap: 1rem; flex-wrap: wrap; }
+        .reserve__links button { background: none; border: 0; padding: 0; font: inherit; color: #fff; text-decoration: underline; cursor: pointer; }
+        .reserve__done { text-align: center; font-size: 1.15rem; font-weight: 700; color: #fff; padding: 1rem 0; }
+        .reserve [hidden] { display: none !important; }
+        .reserve__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
         /* ==========================================
            FAQ
         ========================================== */
@@ -3265,6 +3281,32 @@
                 <li>Connect Apple Health</li>
             </ul>
 
+            <form class="reserve reveal reveal-delay-3" id="reserve-form" novalidate>
+                <h3 class="reserve__title">Reserve your spot</h3>
+                <div id="reserve-step-contact">
+                    <label class="reserve__label" for="reserve-contact">US phone number or email</label>
+                    <div class="beta-form">
+                        <input class="beta-form__input" id="reserve-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="US phone number or email" maxlength="320">
+                        <button type="submit" class="btn btn-primary beta-form__btn" id="reserve-send">Send code</button>
+                    </div>
+                    <label class="reserve__consent" id="reserve-consent-wrap" hidden>
+                        <input type="checkbox" id="reserve-consent">
+                        <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                    </label>
+                    <p class="reserve__fine" id="reserve-note">We'll email you once when Metron launches.</p>
+                </div>
+                <div id="reserve-step-code" hidden>
+                    <label class="reserve__label" for="reserve-code">Enter the 6-digit code we sent to <span id="reserve-sent-to"></span></label>
+                    <div class="beta-form">
+                        <input class="beta-form__input" id="reserve-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                        <button type="submit" class="btn btn-primary beta-form__btn" id="reserve-verify">Confirm</button>
+                    </div>
+                    <p class="reserve__links"><button type="button" id="reserve-resend">Send a new code</button><button type="button" id="reserve-back">Use a different number or email</button></p>
+                </div>
+                <p class="reserve__error" id="reserve-error" role="alert" hidden></p>
+                <p class="reserve__done" id="reserve-done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+            </form>
+
             <div class="reveal reveal-delay-3" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;">
                 <a href="#" style="display: inline-block; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
                     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height: 54px;">
@@ -3673,55 +3715,109 @@
 
 
         // ==========================================
-        // 6. BETA SIGNUP SHARED HANDLER
+        // 6. LAUNCH RESERVATION FORM (phone or email, verified by code)
         // ==========================================
-        async function submitBetaForm(email, formEl, successEl, errorEl, submitBtn) {
-            const btnText = submitBtn.querySelector('.btn-text');
-            const btnLoading = submitBtn.querySelector('.btn-loading');
-
-            submitBtn.disabled = true;
-            if (btnText) btnText.style.display = 'none';
-            if (btnLoading) btnLoading.style.display = 'inline';
-            if (errorEl) errorEl.style.display = 'none';
-
+        (function () {
+            const API = 'https://api.metron.live/launch/reservations';
+            const form = document.getElementById('reserve-form');
+            if (!form) return;
+            const $ = (id) => document.getElementById(id);
+            const contactEl = $('reserve-contact'), codeEl = $('reserve-code');
+            const consentWrap = $('reserve-consent-wrap'), consentEl = $('reserve-consent');
+            const noteEl = $('reserve-note'), errEl = $('reserve-error');
+            const stepContact = $('reserve-step-contact'), stepCode = $('reserve-step-code');
+            const sendBtn = $('reserve-send'), verifyBtn = $('reserve-verify');
+            let step = 'contact';
+            let sentContact = '';
+            let sentIsPhone = false;
+            let ref = null;
             try {
-                const response = await fetch('/.netlify/functions/beta-signup', {
+                const r = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+                if (/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{7}$/.test(r)) ref = r;
+            } catch (e) {}
+
+            function kind(v) {
+                v = v.trim();
+                if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'email' : 'bad';
+                const d = v.replace(/\D/g, '');
+                if (d.length === 10 || (d.length === 11 && d.charAt(0) === '1')) return 'phone';
+                return 'bad';
+            }
+            function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
+            function syncHints() {
+                const v = contactEl.value.trim();
+                const isPhone = v !== '' && v.indexOf('@') === -1 && /\d/.test(v);
+                consentWrap.hidden = !isPhone;
+                if (!isPhone) consentEl.checked = false;
+                noteEl.textContent = isPhone
+                    ? "We'll text your code, then one text when Metron launches."
+                    : "We'll email you once when Metron launches.";
+            }
+            function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+            async function post(path, body) {
+                const res = await fetch(API + path, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ type: 'email', value: email })
+                    body: JSON.stringify(body)
                 });
-
-                const data = await response.json();
-
-                if (response.ok && data.success) {
-                    if (formEl) formEl.style.display = 'none';
-                    if (successEl) successEl.style.display = 'block';
-                } else {
-                    throw new Error(data.error || 'Something went wrong');
-                }
-            } catch (err) {
-                console.error('Beta signup error:', err);
-                if (errorEl) errorEl.style.display = 'block';
-                submitBtn.disabled = false;
-                if (btnText) btnText.style.display = 'inline';
-                if (btnLoading) btnLoading.style.display = 'none';
+                if (res.ok) return;
+                let msg = 'Something went wrong. Please try again.';
+                if (res.status === 429) msg = 'Too many tries. Please wait a while and try again.';
+                else if (res.status === 503) msg = 'Sign-up is unavailable right now. Please try again later.';
+                else if (res.status === 400 && path === '/start') msg = 'Check your US phone number or email and try again.';
+                else if (res.status === 400) msg = 'That code did not work. Check it and try again.';
+                throw new Error(msg);
             }
-        }
-
-        // Hero form
-        const heroForm = document.getElementById('hero-form');
-        if (heroForm) {
-            heroForm.addEventListener('submit', (e) => {
+            async function sendCode() {
+                showError('');
+                const v = contactEl.value.trim();
+                const k = kind(v);
+                if (k === 'bad') { showError('Enter a US phone number or an email.'); return false; }
+                busy(sendBtn, true, 'Sending');
+                try {
+                    const body = { contact: v };
+                    if (ref) body.ref = ref;
+                    await post('/start', body);
+                    sentContact = v; sentIsPhone = (k === 'phone');
+                    $('reserve-sent-to').textContent = v;
+                    stepContact.hidden = true; stepCode.hidden = false; step = 'code';
+                    codeEl.value = ''; codeEl.focus();
+                    return true;
+                } catch (e) {
+                    showError(e.message || 'Something went wrong. Please try again.');
+                    return false;
+                } finally { busy(sendBtn, false, 'Send code'); }
+            }
+            async function checkCode() {
+                showError('');
+                const code = codeEl.value.trim();
+                if (!/^\d{6}$/.test(code)) { showError('Enter the 6-digit code.'); return; }
+                busy(verifyBtn, true, 'Checking');
+                try {
+                    const body = { contact: sentContact, code: code, consent_marketing: sentIsPhone && consentEl.checked };
+                    if (ref) body.ref = ref;
+                    await post('/check', body);
+                    form.querySelectorAll('#reserve-step-contact, #reserve-step-code').forEach((n) => { n.hidden = true; });
+                    $('reserve-done').hidden = false;
+                } catch (e) {
+                    showError(e.message || 'Something went wrong. Please try again.');
+                } finally { busy(verifyBtn, false, 'Confirm'); }
+            }
+            contactEl.addEventListener('input', syncHints);
+            form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                submitBetaForm(
-                    heroForm.querySelector('input[type="email"]').value,
-                    heroForm,
-                    document.getElementById('hero-success'),
-                    document.getElementById('hero-error'),
-                    document.getElementById('hero-submit')
-                );
+                if (step === 'contact') sendCode(); else checkCode();
             });
-        }
+            $('reserve-resend').addEventListener('click', async () => {
+                showError('');
+                try { await post('/start', ref ? { contact: sentContact, ref: ref } : { contact: sentContact }); showError('A new code is on its way.'); }
+                catch (e) { showError(e.message); }
+            });
+            $('reserve-back').addEventListener('click', () => {
+                showError(''); stepCode.hidden = true; stepContact.hidden = false; step = 'contact'; contactEl.focus();
+            });
+            syncHints();
+        })();
 
         // ==========================================
         // Problem scroll — reveal left immediately, right on scroll
@@ -3834,20 +3930,6 @@
             }, { passive: true });
         }
 
-        // Beta section form
-        const betaForm = document.getElementById('beta-form');
-        if (betaForm) {
-            betaForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                submitBetaForm(
-                    document.getElementById('beta-email').value,
-                    betaForm,
-                    document.getElementById('beta-success'),
-                    document.getElementById('beta-error'),
-                    document.getElementById('beta-submit')
-                );
-            });
-        }
 
 
         // ==========================================
