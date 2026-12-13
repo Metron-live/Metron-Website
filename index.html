@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-signup="a" data-grade="g1">
 
 <head>
 <meta charset="UTF-8">
@@ -69,7 +69,7 @@
             --shadow-phone: 0 40px 100px rgba(0,0,0,0.22), 0 10px 30px rgba(0,0,0,0.10);
             --radius-card: 20px;
             --nav-height: 80px;
-            --section-v: clamp(4rem, 8vw, 7rem);
+            --section-v: clamp(5rem, 11vw, 9rem);
             --max-w: 1100px;
             --max-w-narrow: 720px;
             --ease: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -2321,155 +2321,91 @@
             opacity: 0;
         }
 
+
         /* ==========================================
-           BETA CTA
+           PLAN SCREENS + REPEATED CALL TO ACTION
         ========================================== */
-        .beta-section {
-            position: relative;
-            padding: var(--section-v) 1.5rem;
-            text-align: center;
-            overflow: hidden;
-        }
-        .beta-section::before {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            background: url('/images/metron_background.png') center center / cover no-repeat;
-            filter: blur(2px) saturate(1.15);
-            z-index: 0;
-        }
-        .beta-section::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.06);
-            z-index: 0;
-        }
-        .beta-section__inner {
-            position: relative;
-            z-index: 1;
-            max-width: 520px;
-            margin: 0 auto;
-        }
+        .plan-screens { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+        .plan-screens__h { font-family: 'Cardo', serif; font-weight: 400; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 1.02; letter-spacing: -0.025em; color: var(--text-primary); }
+        .plan-screens__p { font-family: 'Cardo', serif; font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.45; color: var(--text-secondary); margin: 1.5rem 0 2rem; max-width: 30ch; }
+        .plan-screens__row { display: flex; gap: clamp(.6rem, 1.6vw, 1.2rem); align-items: flex-start; }
+        .plan-screens__row figure { flex: 1; min-width: 0; text-align: center; }
+        .plan-screens__row figure:nth-child(2) { margin-top: clamp(1.5rem, 5vw, 4rem); }
+        .plan-screens__row img { width: 100%; height: auto; display: block; border-radius: clamp(18px, 2.6vw, 30px); box-shadow: 0 24px 60px rgba(0,0,0,.30); }
+        .plan-screens__row figcaption { font: 500 .78rem 'Inter', sans-serif; letter-spacing: .04em; color: var(--text-secondary); margin-top: .9rem; }
+        .cta-link { display: inline-block; font: 600 .8rem 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: .85rem 1.6rem; }
+        .plan-screens .cta-link, .cta-link--dark { color: #0a0a0a; border-color: rgba(10,10,10,.6); }
+        @media (max-width: 860px) { .plan-screens { grid-template-columns: 1fr; } .plan-screens__p { max-width: none; } }
 
-        .beta-section__eyebrow {
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.75);
-            display: block;
-            margin-bottom: 1rem;
-        }
+        /* ==========================================
+           METRON GRADE on the hero montage. html[data-grade] = g1 | g2
+           One look over every clip: lifted charcoal blacks, slight desaturation,
+           warm highlights, fine film grain, soft vignette. CSS only, no re-encode.
+        ========================================== */
+        .grade { display: contents; }
+        .grade__layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+        .grade__lift { background: #1a1511; mix-blend-mode: lighten; }
+        .grade__warm { background: linear-gradient(160deg, #ffb35a 0%, #ff9a3c 100%); mix-blend-mode: soft-light; }
+        .grade__grain { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); mix-blend-mode: overlay; animation: gradeGrain 1.1s steps(6) infinite; }
+        .grade__vig { background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(0,0,0,.55) 100%); }
+        @keyframes gradeGrain { 0% { background-position: 0 0; } 20% { background-position: -40px 25px; } 40% { background-position: 30px -35px; } 60% { background-position: -20px -10px; } 80% { background-position: 45px 20px; } 100% { background-position: 0 0; } }
+        @media (prefers-reduced-motion: reduce) { .grade__grain { animation: none; } }
+        html[data-grade="g1"] .video-banner__video { filter: saturate(.74) contrast(1.06) brightness(.93) sepia(.10); }
+        html[data-grade="g1"] .grade__lift { opacity: .85; }
+        html[data-grade="g1"] .grade__warm { opacity: .38; }
+        html[data-grade="g1"] .grade__grain { opacity: .16; }
+        html[data-grade="g1"] .grade__vig { opacity: .70; }
+        html[data-grade="g2"] .video-banner__video { filter: saturate(.42) contrast(1.16) brightness(.82) sepia(.26); }
+        html[data-grade="g2"] .grade__lift { opacity: 1; }
+        html[data-grade="g2"] .grade__warm { opacity: .70; }
+        html[data-grade="g2"] .grade__grain { opacity: .30; }
+        html[data-grade="g2"] .grade__vig { opacity: 1; }
+        html:not([data-grade]) .grade { display: none; }
 
-        .beta-section__headline {
-            font-size: clamp(2.4rem, 5vw, 3.6rem);
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 1.05;
-            color: #fff;
-            margin-bottom: 1.25rem;
-        }
+        /* ==========================================
+           SIGN-UP MODULE (three placements). html[data-signup] = a | b
+           a: bare on black, hairline input. b: marble panel, black text.
+        ========================================== */
+        .signup-strip, .signup-final { background: #0a0a0a; color: #fff; text-align: center; }
+        .signup-strip { padding: clamp(2.5rem, 5vw, 4rem) 1.5rem; }
+        .signup-strip__inner, .signup-mid, .signup-final__inner { max-width: 560px; margin: 0 auto; }
+        .signup-strip__line { text-wrap: balance; font-family: 'Cardo', serif; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.25; color: #fff; margin-bottom: 1.5rem; }
+        .signup-mid { padding: 0 1.5rem 3.5rem; }
+        .signup-final { padding: clamp(5rem, 10vw, 9rem) 1.5rem; }
+        .signup-final__eyebrow { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.8); display: block; margin-bottom: 1.5rem; }
+        .signup-final__headline { font-family: 'Cardo', serif; font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: 1.05; letter-spacing: -0.02em; color: #fff; margin-bottom: 1.5rem; }
+        .signup-final__price { font-family: 'Cardo', serif; font-size: 1.15rem; line-height: 1.5; color: rgba(255,255,255,0.85); margin-bottom: 3rem; }
+        .signup-final__store { font-family: 'Cardo', serif; font-size: 1.15rem; color: #fff; margin: 2.5rem 0 0.5rem; }
+        .signup-final__fine { font-family: 'Inter', sans-serif; font-size: 0.9rem; color: rgba(255,255,255,0.8); }
 
-        .beta-section__sub {
-            color: rgba(255,255,255,0.85);
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-        }
+        .reserve { --r-fg: #fff; --r-muted: rgba(255,255,255,0.78); --r-line: rgba(255,255,255,0.55); --r-input-bg: transparent; --r-btn-bg: #fff; --r-btn-fg: #0a0a0a; --r-err: #ffb4b4; text-align: left; font-family: 'Inter', sans-serif; color: var(--r-fg); }
+        .reserve__label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--r-muted); margin-bottom: 0.6rem; }
+        .reserve__row { display: flex; gap: 0.75rem; align-items: stretch; }
+        .reserve__input { flex: 1; min-width: 0; font: 400 1rem 'Inter', sans-serif; color: var(--r-fg); background: var(--r-input-bg); border: 0; border-bottom: 1px solid var(--r-line); border-radius: 0; padding: 0.85rem 0.1rem; }
+        .reserve__input::placeholder { color: var(--r-muted); opacity: 0.8; }
+        .reserve__input:focus { outline: none; border-bottom-color: var(--r-fg); }
+        .reserve__btn { flex-shrink: 0; font: 600 0.95rem 'Inter', sans-serif; background: var(--r-btn-bg); color: var(--r-btn-fg); border: 0; border-radius: 999px; padding: 0.85rem 1.6rem; cursor: pointer; }
+        .reserve__btn:disabled { opacity: 0.6; cursor: default; }
+        .reserve__consent { display: flex; gap: 0.7rem; align-items: flex-start; margin: 1.1rem 0 0.5rem; font-size: 0.8rem; line-height: 1.5; color: var(--r-muted); }
+        .reserve__consent input { margin-top: 0.15rem; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--r-fg); }
+        .reserve a { color: var(--r-fg); text-decoration: underline; }
+        .reserve__note { font-size: 0.85rem; color: var(--r-muted); margin-top: 0.9rem; }
+        .reserve__error { font-size: 0.9rem; font-weight: 600; color: var(--r-err); margin-top: 0.9rem; }
+        .reserve__links { font-size: 0.85rem; display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.9rem; }
+        .reserve__links button { background: none; border: 0; padding: 0; font: inherit; color: var(--r-fg); text-decoration: underline; cursor: pointer; }
+        .reserve__done { font-family: 'Cardo', serif; font-size: 1.35rem; line-height: 1.4; color: var(--r-fg); padding: 0.5rem 0; }
+        .reserve [hidden] { display: none !important; }
 
-        .beta-section__value {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-            margin-bottom: 2rem;
-            align-items: center;
-        }
+        /* Option B: the module becomes a marble panel with black text */
+        html[data-signup="b"] .reserve { --r-fg: #1a1a1a; --r-muted: #4a4a4a; --r-line: rgba(26,26,26,0.45); --r-input-bg: rgba(255,255,255,0.55); --r-btn-bg: #0a0a0a; --r-btn-fg: #fff; --r-err: #9b1c1c; background: url('images/marble.png') center/cover; border-radius: 20px; padding: 1.75rem; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+        html[data-signup="b"] .reserve__input { padding: 0.85rem 0.9rem; border: 1px solid var(--r-line); border-radius: 10px; }
+        html[data-signup="b"] .reserve__input:focus { border-color: var(--r-fg); }
 
-        .beta-section__value li {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: rgba(255,255,255,0.8);
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .beta-section__value li::before {
-            content: '';
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.8);
-            flex-shrink: 0;
-        }
-
-        .beta-form {
-            display: flex;
-            gap: 0.625rem;
-            margin-bottom: 1rem;
-        }
-
-        .beta-form__input {
-            flex: 1;
-            padding: 0.85rem 1rem;
-            border: 1.5px solid var(--border-dark);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-family: 'Inter', sans-serif;
-            background: url('images/marble.png') center/cover;
-            color: var(--text-primary);
-            min-width: 0;
-            transition: border-color var(--ease);
-        }
-
-        .beta-form__input::placeholder { color: var(--text-muted); }
-
-        .beta-form__input:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .beta-form__btn {
-            flex-shrink: 0;
-            border: 2px solid rgba(255,255,255,0.55);
-            animation: none;
-        }
-
-        .beta-disclaimer {
-            font-size: 0.78rem;
-            color: rgba(255,255,255,0.6);
-        }
-
-        .beta-success {
-            display: none;
-            text-align: center;
-            padding: 1.5rem;
-        }
-
-        .beta-success__icon {
-            width: 52px;
-            height: 52px;
-            background: var(--green);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin: 0 auto 1rem;
-        }
-
-        .beta-success__title { font-size: 1.2rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem; }
-        .beta-success__sub   { font-size: 0.9rem; color: var(--text-secondary); }
-
-        .beta-error {
-            display: none;
-            font-size: 0.85rem;
-            color: #dc2626;
-            margin-bottom: 0.75rem;
+        @media (max-width: 600px) {
+            .reserve__row { flex-direction: column; gap: 1rem; }
+            .reserve__input { font-size: 16px; }
+            .reserve__btn { width: 100%; }
+            html[data-signup="b"] .reserve { padding: 1.25rem; }
         }
 
         /* ==========================================
@@ -2761,7 +2697,6 @@
             .hero__form { max-width: 100%; flex-direction: column; }
             /* Prevent iOS auto-zoom on input focus */
             .hero__form-input,
-            .beta-form__input { font-size: 16px; }
 
             .stats-bar__divider { display: none; }
             .stats-bar__inner {
@@ -2770,8 +2705,6 @@
                 gap: 1.5rem 0.5rem;
             }
             .stats-bar__item { padding: 0; }
-
-            .beta-form { flex-direction: column; }
 
             .footer-content { flex-direction: column; text-align: center; }
             .footer-links { justify-content: center; }
@@ -2931,6 +2864,7 @@
         <video class="video-banner__video" autoplay muted loop playsinline>
             <source src="videos/montage-web.mp4" type="video/mp4">
         </video>
+        <div class="grade" aria-hidden="true"><div class="grade__lift grade__layer"></div><div class="grade__warm grade__layer"></div><div class="grade__grain grade__layer"></div><div class="grade__vig grade__layer"></div></div>
         <div class="video-banner__overlay"></div>
         <div class="video-banner__vignette"></div>
         <div class="quote-hero__particles" id="quote-particles"></div>
@@ -2961,6 +2895,38 @@
         </div>
     </section>
 
+    <section class="signup-strip" id="reserve-top">
+        <div class="signup-strip__inner">
+            <p class="signup-strip__line reveal">Get the download link on launch day.</p>
+            <div class="reveal reveal-delay-1">
+                <form class="reserve" data-reserve novalidate>
+                    <div data-r="step-contact">
+                        <label class="reserve__label" for="reserve-contact-1">US phone number or email</label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-contact-1" data-r="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="(555) 555-0123 or you@email.com" maxlength="320">
+                            <button type="submit" class="reserve__btn" data-r="send">Send code</button>
+                        </div>
+                        <label class="reserve__consent" data-r="consent-wrap" hidden>
+                            <input type="checkbox" data-r="consent">
+                            <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                        </label>
+                        <p class="reserve__note" data-r="note">We'll email you once when Metron launches.</p>
+                    </div>
+                    <div data-r="step-code" hidden>
+                        <label class="reserve__label" for="reserve-code-1">Enter the 6-digit code we sent to <span data-r="sent-to"></span></label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-code-1" data-r="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                            <button type="submit" class="reserve__btn" data-r="verify">Confirm</button>
+                        </div>
+                        <p class="reserve__links"><button type="button" data-r="resend">Send a new code</button><button type="button" data-r="back">Use a different number or email</button></p>
+                    </div>
+                    <p class="reserve__error" data-r="error" role="alert" hidden></p>
+                    <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
 
     <!-- ==========================================
          PROBLEM
@@ -2968,12 +2934,8 @@
     <section class="section section--dark" id="problem" style="padding: var(--section-v) 0;">
         <div class="container" style="max-width: 800px;">
             <span class="t-label reveal" style="font-family: 'Cardo', serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 1.5rem;">The problem</span>
-            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 2rem;">You're tracking everything. Nothing's talking.</h2>
-            <div class="reveal reveal-delay-2" style="font-family: 'Cardo', serif; font-size: 1.15rem; line-height: 1.75; color: rgba(255,255,255,0.8);">
-                <p style="margin-bottom: 1.5rem;">You slept four hours. You ran ten miles yesterday. This morning your training app wants intervals. Your nutrition app has no idea you trained fasted. Your recovery score is red. Your coach app tells you to push.</p>
-                <p style="margin-bottom: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.95);">Five apps. Five answers. Zero coordination.</p>
-                <p>The data exists. Nothing reads all of it.</p>
-            </div>
+            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 2rem;">You're tracking everything. Nothing's talking.</h2>
+            <p class="reveal reveal-delay-2" style="font-family: 'Cardo', serif; font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.4; color: rgba(255,255,255,0.85);">Five apps. Five answers. Zero coordination.</p>
         </div>
     </section>
 
@@ -2994,8 +2956,34 @@
         <!-- Introducing Metron -->
         <div style="text-align: center; padding: 0 2rem 3rem; max-width: 800px; margin: 0 auto;">
             <span class="reveal" style="font-family: 'Cardo', serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 1.5rem;">The solution</span>
-            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem;">Your unfair advantage.</h2>
-            <p class="reveal reveal-delay-2" style="font-family: 'Cardo', serif; font-size: 1.1rem; color: rgba(255,255,255,0.75); line-height: 1.65; max-width: 650px; margin: 0 auto 2.5rem;">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead. Follow guided sessions, connect Apple Health and ask Arete, the AI coach that knows your training.</p>
+            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 400; color: #fff; line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 1.5rem;">Your unfair advantage.</h2>
+            <p class="reveal reveal-delay-2" style="font-family: 'Cardo', serif; font-size: clamp(1.15rem, 2vw, 1.5rem); color: rgba(255,255,255,0.8); line-height: 1.45; max-width: 560px; margin: 0 auto 2.5rem;">A plan built around your goal, your days and your gear.</p>
+        </div>
+        <div class="signup-mid reveal">
+            <form class="reserve" data-reserve novalidate>
+                    <div data-r="step-contact">
+                        <label class="reserve__label" for="reserve-contact-2">US phone number or email</label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-contact-2" data-r="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="(555) 555-0123 or you@email.com" maxlength="320">
+                            <button type="submit" class="reserve__btn" data-r="send">Send code</button>
+                        </div>
+                        <label class="reserve__consent" data-r="consent-wrap" hidden>
+                            <input type="checkbox" data-r="consent">
+                            <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                        </label>
+                        <p class="reserve__note" data-r="note">We'll email you once when Metron launches.</p>
+                    </div>
+                    <div data-r="step-code" hidden>
+                        <label class="reserve__label" for="reserve-code-2">Enter the 6-digit code we sent to <span data-r="sent-to"></span></label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-code-2" data-r="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                            <button type="submit" class="reserve__btn" data-r="verify">Confirm</button>
+                        </div>
+                        <p class="reserve__links"><button type="button" data-r="resend">Send a new code</button><button type="button" data-r="back">Use a different number or email</button></p>
+                    </div>
+                    <p class="reserve__error" data-r="error" role="alert" hidden></p>
+                    <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+                </form>
         </div>
         <p class="integrations__headline" style="margin-bottom: 2rem; padding: 0 16px;">Connects with Apple Health</p>
         <div class="integrations-track" style="animation:none;width:auto;justify-content:center;">
@@ -3012,7 +3000,7 @@
     <section class="section section--dark" id="magic-moment" style="padding: var(--section-v) 0;">
         <div class="container" style="max-width: 800px;">
             <span class="reveal" style="font-family: 'Cardo', serif; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 1.5rem; text-align: center;">Your week</span>
-            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 3rem; text-align: center;">Built around you.</h2>
+            <h2 class="reveal reveal-delay-1" style="font-family: 'Cardo', serif; font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 3rem; text-align: center;">Built around you.</h2>
             <div class="reveal reveal-delay-2" style="font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 2.2; color: rgba(255,255,255,0.7);">
                 <div style="display: flex; gap: 1.2rem; align-items: baseline; margin-bottom: 1rem;">
                     <span style="font-family: 'Inter', sans-serif; font-weight: 700; color: var(--accent); white-space: nowrap; min-width: 90px;">Goal</span>
@@ -3037,76 +3025,21 @@
     <!-- ==========================================
          FEATURES
     ========================================== -->
-    <section class="section--alt" id="features" style="padding-top: var(--section-v);">
-        <div class="features-scroll">
-            <div class="features-sticky">
-                <div class="container">
-                    <div class="features-sticky__inner">
-                        <h2 class="features-headline">One plan. One coach.</h2>
-
-                        <!-- Left: active display -->
-                        <div class="features-left">
-                            <div class="features-active">
-                                <span class="features-active__num" id="fa-num">01</span>
-                                <span class="features-active__name" id="fa-name">Your Plan</span>
-                            </div>
-                            <p class="features-active__desc" id="fa-desc">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead.</p>
-                            <ul class="features-active__bullets" id="fa-bullets">
-                                <li>Built around your goal</li>
-                                <li>Built around your schedule</li>
-                                <li>Built around your gear</li>
-                            </ul>
-                            <div class="features-progress">
-                                <span class="features-progress__dot active" data-idx="0"></span>
-                                <span class="features-progress__dot" data-idx="1"></span>
-                                <span class="features-progress__dot" data-idx="2"></span>
-                            </div>
-                        </div>
-
-                        <!-- Right panel -->
-                    <div class="features-panel">
-
-                        <!-- Card 1: Plan Engine -->
-                        <div class="feature-card active" data-idx="0">
-                            <div class="feature-card__mockup">
-                                <div class="mini-phone">
-                                    <div class="mini-phone-inner">
-                                        <div class="mini-notch"></div>
-                                        <img src="images/screen-plan-progress.png" alt="Training plan progress" class="mini-screen-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2: Adaptation Engine -->
-                        <div class="feature-card" data-idx="1">
-                            <div class="feature-card__mockup">
-                                <div class="mini-phone">
-                                    <div class="mini-phone-inner">
-                                        <div class="mini-notch"></div>
-                                        <img src="images/screen-arete-recommendation.png" alt="Arete AI recommendation" class="mini-screen-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 3: Arete Coach -->
-                        <div class="feature-card" data-idx="2">
-                            <div class="feature-card__mockup">
-                                <div class="mini-phone">
-                                    <div class="mini-phone-inner">
-                                        <div class="mini-notch"></div>
-                                        <img src="images/screen-ai-chat.png" alt="AI coach chat" class="mini-screen-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        </div><!-- /features-panel -->
-                    </div><!-- /features-sticky__inner -->
-                </div><!-- /container -->
-            </div><!-- /features-sticky -->
-        </div><!-- /features-scroll -->
+    <section class="section--alt" id="features" style="padding: var(--section-v) 0;">
+        <div class="container">
+            <div class="plan-screens">
+                <div class="plan-screens__copy">
+                    <h2 class="plan-screens__h reveal">One plan.<br>One coach.</h2>
+                    <p class="plan-screens__p reveal reveal-delay-1">Tell Metron your goal, how deep to go, and what to work around. Arete, your AI coach, is a coaching assistant, not a doctor.</p>
+                    <a class="cta-link reveal reveal-delay-2" href="#reserve-top">Get the launch-day link</a>
+                </div>
+                <div class="plan-screens__row reveal reveal-delay-1">
+                    <figure><img src="images/app/app-goal.jpg" alt="Metron onboarding screen: what matters most to you right now" loading="lazy"><figcaption>Your goal</figcaption></figure>
+                    <figure><img src="images/app/app-depth.jpg" alt="Metron onboarding screen: how deep to start" loading="lazy"><figcaption>How deep</figcaption></figure>
+                    <figure><img src="images/app/app-limits.jpg" alt="Metron onboarding screen: injuries or limitations" loading="lazy"><figcaption>What to work around</figcaption></figure>
+                </div>
+            </div>
+        </div>
     </section>
 
 
@@ -3116,7 +3049,7 @@
     <section class="section" id="how-it-works">
         <div class="container">
             <div class="section-header reveal">
-                <h2 style="font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.0;">From zero to your plan.</h2>
+                <h2 style="font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 400; font-family: 'Cardo', serif; letter-spacing: -0.025em; line-height: 1.02;">From zero to your plan.</h2>
             </div>
             <div class="steps-grid">
                 <div class="step reveal">
@@ -3135,9 +3068,10 @@
                     <div class="step__number">03</div>
                     <div class="step__time">Every session</div>
                     <h3 class="step__title">Train with a guide</h3>
-                    <p class="step__desc">Follow a guided session with rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.</p>
+                    <p class="step__desc">Rest timers and set logging. Lift more than planned and your next weights go up.</p>
                 </div>
             </div>
+            <p style="text-align:center;margin-top:3rem"><a class="cta-link cta-link--dark" href="#reserve-top">Get the launch-day link</a></p>
         </div>
     </section>
 
@@ -3153,7 +3087,7 @@
     <section class="section section--alt" id="compare">
         <div class="container">
             <div class="section-header reveal">
-                <h2 style="font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.0;">The Metron Advantage</h2>
+                <h2 style="font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 400; font-family: 'Cardo', serif; letter-spacing: -0.025em; line-height: 1.02;">The Metron Advantage</h2>
             </div>
             <div class="compare-wrapper reveal reveal-delay-1">
                 <table class="compare-table">
@@ -3224,53 +3158,45 @@
     <!-- ==========================================
          TESTIMONIALS
     ========================================== -->
-    <section class="testimonial-feature" id="testimonials">
-        <div class="testimonial-feature__inner">
-            <h2 class="testimonial-feature__heading reveal">Built for athletes who win.</h2>
 
-            <div class="testimonial-feature__quote-wrap reveal reveal-delay-1" style="margin-bottom: 3rem;">
-                <p class="testimonial-feature__quote">Tell Metron your goal, your days and your gear. You get a plan built for you, with every session laid out for the week ahead.</p>
-                <span class="testimonial-feature__author">Your plan</span>
-            </div>
-
-            <div class="testimonial-feature__quote-wrap reveal reveal-delay-2" style="margin-bottom: 3rem;">
-                <p class="testimonial-feature__quote">Follow a guided session with rest timers and set logging. When you lift more than planned, the weights in your next sessions go up.</p>
-                <span class="testimonial-feature__author">Train with a guide</span>
-            </div>
-
-            <div class="testimonial-feature__quote-wrap reveal reveal-delay-3">
-                <p class="testimonial-feature__quote">Arete is your AI coach. Ask it about your plan and your training. Arete is a coaching assistant, not a doctor, and it does not give medical advice.</p>
-                <span class="testimonial-feature__author">Ask Arete</span>
-            </div>
-        </div>
-    </section>
 
 
     <!-- ==========================================
          BETA CTA
     ========================================== -->
-    <section class="beta-section" id="beta">
-        <div class="beta-section__inner">
-            <span class="beta-section__eyebrow reveal">30 days free, no card</span>
-            <h2 class="beta-section__headline reveal reveal-delay-1">
-                Stop Guessing.<br>Start Winning.
-            </h2>
-            <p class="beta-section__sub reveal reveal-delay-2">
-                Launching on the App Store. Founding price: $79.99 a year for the first 1,000 buyers or until January 31, 2027.
-            </p>
-            <ul class="beta-section__value reveal reveal-delay-2">
-                <li>A plan built around your goal, schedule and gear</li>
-                <li>Guided sessions with rest timers and set logging</li>
-                <li>Arete, your AI coach, in your 30 day trial and Metron Elite</li>
-                <li>Connect Apple Health</li>
-            </ul>
-
-            <div class="reveal reveal-delay-3" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;">
-                <a href="#" style="display: inline-block; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height: 54px;">
-                </a>
-                <span style="font-family: 'Cardo', serif; font-size: 0.95rem; font-weight: 400; font-style: italic; color: rgba(255,255,255,0.5); letter-spacing: 0.03em;">iPhone only. United States only. Ages 18 and over.</span>
+    <section class="signup-final" id="beta">
+        <div class="signup-final__inner">
+            <span class="signup-final__eyebrow reveal">30 days free, no card</span>
+            <h2 class="signup-final__headline reveal reveal-delay-1">Stop guessing.<br>Start winning.</h2>
+            <p class="signup-final__price reveal reveal-delay-2">Founding price: $79.99 a year for the first 1,000 buyers or until January 31, 2027.</p>
+            <div class="reveal reveal-delay-2">
+                <form class="reserve" data-reserve novalidate>
+                    <div data-r="step-contact">
+                        <label class="reserve__label" for="reserve-contact-3">US phone number or email</label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-contact-3" data-r="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="(555) 555-0123 or you@email.com" maxlength="320">
+                            <button type="submit" class="reserve__btn" data-r="send">Send code</button>
+                        </div>
+                        <label class="reserve__consent" data-r="consent-wrap" hidden>
+                            <input type="checkbox" data-r="consent">
+                            <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                        </label>
+                        <p class="reserve__note" data-r="note">We'll email you once when Metron launches.</p>
+                    </div>
+                    <div data-r="step-code" hidden>
+                        <label class="reserve__label" for="reserve-code-3">Enter the 6-digit code we sent to <span data-r="sent-to"></span></label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-code-3" data-r="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                            <button type="submit" class="reserve__btn" data-r="verify">Confirm</button>
+                        </div>
+                        <p class="reserve__links"><button type="button" data-r="resend">Send a new code</button><button type="button" data-r="back">Use a different number or email</button></p>
+                    </div>
+                    <p class="reserve__error" data-r="error" role="alert" hidden></p>
+                    <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+                </form>
             </div>
+            <p class="signup-final__store">Coming to the App Store January 1.</p>
+            <p class="signup-final__fine">iPhone only. United States only. 18+.</p>
         </div>
     </section>
 
@@ -3281,7 +3207,7 @@
     <section class="section section--alt" id="faq">
         <div class="container">
             <div class="section-header reveal">
-                <h2 style="font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1.0;">FAQs</h2>
+                <h2 style="font-size: clamp(2.8rem, 7vw, 5.6rem); font-weight: 400; font-family: 'Cardo', serif; letter-spacing: -0.025em; line-height: 1.02;">FAQs</h2>
             </div>
             <div class="faq-list" id="faq-list">
 
@@ -3673,55 +3599,85 @@
 
 
         // ==========================================
-        // 6. BETA SIGNUP SHARED HANDLER
+        // 6. LAUNCH RESERVATION FORMS (phone or email, verified by code). One script, every .reserve module.
         // ==========================================
-        async function submitBetaForm(email, formEl, successEl, errorEl, submitBtn) {
-            const btnText = submitBtn.querySelector('.btn-text');
-            const btnLoading = submitBtn.querySelector('.btn-loading');
-
-            submitBtn.disabled = true;
-            if (btnText) btnText.style.display = 'none';
-            if (btnLoading) btnLoading.style.display = 'inline';
-            if (errorEl) errorEl.style.display = 'none';
-
+        (function () {
+            const API = 'https://api.metron.live/launch/reservations';
+            let ref = null;
             try {
-                const response = await fetch('/.netlify/functions/beta-signup', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ type: 'email', value: email })
-                });
-
-                const data = await response.json();
-
-                if (response.ok && data.success) {
-                    if (formEl) formEl.style.display = 'none';
-                    if (successEl) successEl.style.display = 'block';
-                } else {
-                    throw new Error(data.error || 'Something went wrong');
-                }
-            } catch (err) {
-                console.error('Beta signup error:', err);
-                if (errorEl) errorEl.style.display = 'block';
-                submitBtn.disabled = false;
-                if (btnText) btnText.style.display = 'inline';
-                if (btnLoading) btnLoading.style.display = 'none';
+                const r = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+                if (/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{7}$/.test(r)) ref = r;
+            } catch (e) {}
+            function kind(v) {
+                v = v.trim();
+                if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'email' : 'bad';
+                const d = v.replace(/\D/g, '');
+                if (d.length === 10 || (d.length === 11 && d.charAt(0) === '1')) return 'phone';
+                return 'bad';
             }
-        }
-
-        // Hero form
-        const heroForm = document.getElementById('hero-form');
-        if (heroForm) {
-            heroForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                submitBetaForm(
-                    heroForm.querySelector('input[type="email"]').value,
-                    heroForm,
-                    document.getElementById('hero-success'),
-                    document.getElementById('hero-error'),
-                    document.getElementById('hero-submit')
-                );
+            async function post(path, body) {
+                const res = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                if (res.ok) return;
+                let msg = 'Something went wrong. Please try again.';
+                if (res.status === 429) msg = 'Too many tries. Please wait a while and try again.';
+                else if (res.status === 503) msg = 'Sign-up is unavailable right now. Please try again later.';
+                else if (res.status === 400 && path === '/start') msg = 'Check your US phone number or email and try again.';
+                else if (res.status === 400) msg = 'That code did not work. Check it and try again.';
+                throw new Error(msg);
+            }
+            document.querySelectorAll('[data-reserve]').forEach(function (form) {
+                const q = (k) => form.querySelector('[data-r="' + k + '"]');
+                const contactEl = q('contact'), codeEl = q('code'), consentWrap = q('consent-wrap'), consentEl = q('consent');
+                const noteEl = q('note'), errEl = q('error'), stepContact = q('step-contact'), stepCode = q('step-code');
+                const sendBtn = q('send'), verifyBtn = q('verify');
+                let step = 'contact', sentContact = '', sentIsPhone = false;
+                function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
+                function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+                function syncHints() {
+                    const v = contactEl.value.trim();
+                    const isPhone = v !== '' && v.indexOf('@') === -1 && /\d/.test(v);
+                    consentWrap.hidden = !isPhone;
+                    if (!isPhone) consentEl.checked = false;
+                    noteEl.textContent = isPhone ? "We'll text your code, then one text when Metron launches." : "We'll email you once when Metron launches.";
+                }
+                async function sendCode() {
+                    showError('');
+                    const v = contactEl.value.trim(), k = kind(v);
+                    if (k === 'bad') { showError('Enter a US phone number or an email.'); return; }
+                    busy(sendBtn, true, 'Sending');
+                    try {
+                        const body = { contact: v }; if (ref) body.ref = ref;
+                        await post('/start', body);
+                        sentContact = v; sentIsPhone = (k === 'phone');
+                        q('sent-to').textContent = v;
+                        stepContact.hidden = true; stepCode.hidden = false; step = 'code';
+                        codeEl.value = ''; codeEl.focus();
+                    } catch (e) { showError(e.message || 'Something went wrong. Please try again.'); }
+                    finally { busy(sendBtn, false, 'Send code'); }
+                }
+                async function checkCode() {
+                    showError('');
+                    const code = codeEl.value.trim();
+                    if (!/^\d{6}$/.test(code)) { showError('Enter the 6-digit code.'); return; }
+                    busy(verifyBtn, true, 'Checking');
+                    try {
+                        const body = { contact: sentContact, code: code, consent_marketing: sentIsPhone && consentEl.checked }; if (ref) body.ref = ref;
+                        await post('/check', body);
+                        stepContact.hidden = true; stepCode.hidden = true; q('done').hidden = false;
+                    } catch (e) { showError(e.message || 'Something went wrong. Please try again.'); }
+                    finally { busy(verifyBtn, false, 'Confirm'); }
+                }
+                contactEl.addEventListener('input', syncHints);
+                form.addEventListener('submit', function (e) { e.preventDefault(); if (step === 'contact') sendCode(); else checkCode(); });
+                q('resend').addEventListener('click', async function () {
+                    showError('');
+                    try { const b = { contact: sentContact }; if (ref) b.ref = ref; await post('/start', b); showError('A new code is on its way.'); }
+                    catch (e) { showError(e.message); }
+                });
+                q('back').addEventListener('click', function () { showError(''); stepCode.hidden = true; stepContact.hidden = false; step = 'contact'; contactEl.focus(); });
+                syncHints();
             });
-        }
+        })();
 
         // ==========================================
         // Problem scroll — reveal left immediately, right on scroll
@@ -3834,20 +3790,6 @@
             }, { passive: true });
         }
 
-        // Beta section form
-        const betaForm = document.getElementById('beta-form');
-        if (betaForm) {
-            betaForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                submitBetaForm(
-                    document.getElementById('beta-email').value,
-                    betaForm,
-                    document.getElementById('beta-success'),
-                    document.getElementById('beta-error'),
-                    document.getElementById('beta-submit')
-                );
-            });
-        }
 
 
         // ==========================================
