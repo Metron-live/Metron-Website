@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-signup="a" data-grade="g1">
+<html lang="en" data-signup="a" data-grade="g2">
 
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metron: Your Unfair Advantage | The AI for athletes who win</title>
+    <title>Metron: Your Unfair Advantage | Performance, democratized</title>
 
     <meta property="og:title" content="Metron: Your Unfair Advantage">
     <meta property="og:description" content="Performance, democratized. A training plan built around your goal, your schedule and your gear, with Arete, your AI coach.">
@@ -20,7 +20,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Metron: Your Unfair Advantage">
-    <meta name="twitter:description" content="The AI for athletes who win. Performance, democratized.">
+    <meta name="twitter:description" content="Performance, democratized.">
     <meta name="description" content="Performance, democratized. A training plan built around your goal, your schedule and your gear, with Arete, your AI coach.">
 
     <script defer data-domain="metron.live" src="https://plausible.io/js/script.js"></script>
@@ -2362,6 +2362,33 @@
         html[data-grade="g2"] .grade__vig { opacity: 1; }
         html:not([data-grade]) .grade { display: none; }
 
+        /* ---- Sign-up section, old-site feel: live montage behind, brand amber, Works-with strip ---- */
+        .signup-final { position: relative; overflow: hidden; isolation: isolate; background: #0a0a0a; }
+        .signup-final__video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); object-fit: cover; z-index: 0; }
+        html[data-grade="g2"] .signup-final__video { filter: saturate(.42) contrast(1.16) brightness(.82) sepia(.26); }
+        .signup-final .grade__layer { z-index: 1; }
+        .signup-final__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(10,10,10,.66) 0%, rgba(10,10,10,.54) 50%, rgba(10,10,10,.72) 100%); }
+        .signup-final__inner { position: relative; z-index: 3; }
+        html .signup-final .signup-final__eyebrow { color: var(--accent); }
+        html[data-signup="a"] .reserve { --r-btn-bg: var(--accent); --r-btn-fg: #0a0a0a; --r-focus: var(--accent); }
+        .reserve__input:focus { border-bottom-color: var(--r-focus); box-shadow: 0 1px 0 0 var(--r-focus); }
+        .reserve__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .reserve__btn:hover:not(:disabled) { filter: brightness(1.08); }
+        .reserve__consent input { accent-color: var(--accent); }
+        .signup-final__price strong, .signup-final__price b { color: var(--accent); }
+        html .signup-final .reserve { background: rgba(10,10,10,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(245,166,35,.28); border-radius: 18px; padding: 1.5rem; }
+        .signup-final__works { margin: 2.75rem 0 0; }
+        .signup-final__works-label { display: block; font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: 1.1rem; }
+        .signup-final__works-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 1.6rem; }
+        .signup-final__works-item { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; min-width: 64px; }
+        .signup-final__works-item img { width: 48px; height: 48px; object-fit: contain; border-radius: 12px; filter: drop-shadow(0 0 6px rgba(255,255,255,0.12)); }
+        .signup-final__works-item span { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600; color: #fff; }
+        .signup-final__store { margin-top: 2rem; }
+        html .signup-final .signup-final__price, html .signup-final .signup-final__fine { color: #fff; }
+        @media (prefers-reduced-motion: reduce) { .signup-final__video { display: none; } .signup-final { background: #0a0a0a url('images/black-marble.jpg') center/cover; } }
+        @media (max-width: 600px) { .signup-final .reserve { padding: 1.1rem; } .signup-final__works-row { gap: 1rem 1.1rem; } }
+
+
         /* ==========================================
            SIGN-UP MODULE (three placements). html[data-signup] = a | b
            a: bare on black, hairline input. b: marble panel, black text.
@@ -2732,7 +2759,7 @@
                 <img src="images/m-cropped.png" alt="M" class="nav__logo-m">
                 <div class="nav__logo-group">
                     <img src="images/metron-cropped.png" alt="Metron" class="nav__logo-wordmark-img">
-                    <span class="nav__logo-subtitle">The AI for athletes who win</span>
+                    <span class="nav__logo-subtitle">Performance, democratized</span>
                 </div>
             </a>
             <div class="nav__links">
@@ -2812,7 +2839,7 @@
                 </a>
                 <a href="#features" class="mega-panel__item">
                     <div class="mega-panel__item-title">Built to win</div>
-                    <div class="mega-panel__item-desc">The AI for athletes who win. A plan built for you, with Arete, your AI coach, in your corner.</div>
+                    <div class="mega-panel__item-desc">Performance, democratized. A plan built for you, with Arete, your AI coach, in your corner.</div>
                 </a>
             </div>
             <div class="mega-panel__featured" style="gap: 1.2rem;">
@@ -3165,6 +3192,11 @@
          BETA CTA
     ========================================== -->
     <section class="signup-final" id="beta">
+        <video class="signup-final__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+            <source src="videos/montage-web.mp4" type="video/mp4">
+        </video>
+        <div class="grade" aria-hidden="true"><div class="grade__lift grade__layer"></div><div class="grade__warm grade__layer"></div><div class="grade__grain grade__layer"></div><div class="grade__vig grade__layer"></div></div>
+        <div class="signup-final__scrim" aria-hidden="true"></div>
         <div class="signup-final__inner">
             <span class="signup-final__eyebrow reveal">30 days free, no card</span>
             <h2 class="signup-final__headline reveal reveal-delay-1">Stop guessing.<br>Start winning.</h2>
@@ -3194,6 +3226,16 @@
                     <p class="reserve__error" data-r="error" role="alert" hidden></p>
                     <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
                 </form>
+            </div>
+            <div class="signup-final__works reveal">
+                <span class="signup-final__works-label">Works with</span>
+                <div class="signup-final__works-row">
+                    <div class="signup-final__works-item"><img src="images/health.png" alt="" width="48" height="48"><span>Apple Health</span></div>
+                    <div class="signup-final__works-item"><img src="images/oura.png" alt="" width="48" height="48"><span>Oura</span></div>
+                    <div class="signup-final__works-item"><img src="images/whoop.png" alt="" width="48" height="48"><span>WHOOP</span></div>
+                    <div class="signup-final__works-item"><img src="images/withings.png" alt="" width="48" height="48"><span>Withings</span></div>
+                    <div class="signup-final__works-item"><img src="images/garmin.png" alt="" width="48" height="48"><span>Garmin</span></div>
+                </div>
             </div>
             <p class="signup-final__store">Coming to the App Store January 1.</p>
             <p class="signup-final__fine">iPhone only. United States only. 18+.</p>
