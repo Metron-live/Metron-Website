@@ -2385,8 +2385,22 @@
         .signup-final__works-item span { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600; color: #fff; }
         .signup-final__store { margin-top: 2rem; }
         html .signup-final .signup-final__price, html .signup-final .signup-final__fine { color: #fff; }
+        /* ---- Review fixes: legible nav on marble, ink logo, solid amber CTA ---- */
+        .nav.scrolled .nav__logo-m, .nav.scrolled .nav__logo-wordmark-img { filter: brightness(0) !important; opacity: 1; }
+        .nav.scrolled .nav__logo-subtitle { -webkit-text-fill-color: var(--text-primary) !important; color: var(--text-primary) !important; }
+        .nav.scrolled .nav__link, .nav.scrolled .nav__mega-trigger { -webkit-text-fill-color: var(--text-primary) !important; color: var(--text-primary) !important; opacity: 1 !important; animation: none !important; }
+        .nav.scrolled .nav__mega-trigger:hover, .nav.scrolled .nav__mega-trigger.active { -webkit-text-fill-color: #8a5a00 !important; color: #8a5a00 !important; }
+        .nav.scrolled .nav__cta { background: var(--accent) !important; border-color: var(--accent) !important; -webkit-text-fill-color: #0a0a0a !important; color: #0a0a0a !important; font-weight: 700; opacity: 1 !important; animation: none !important; }
+        .nav.scrolled .nav__links, .nav.scrolled .nav__cta, .nav.scrolled .nav__logo-subtitle, .nav.scrolled .nav__logo-m, .nav.scrolled .nav__logo-wordmark-img { opacity: 1 !important; animation: none !important; }
+        .nav.scrolled .nav__cta:hover { filter: brightness(1.06); }
+        @media (max-width: 600px) {
+            .signup-final__works-row { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+            .signup-final__works-item { min-width: 0; flex: 1 1 0; gap: 0.35rem; }
+            .signup-final__works-item img { width: 40px; height: 40px; border-radius: 10px; }
+            .signup-final__works-item span { font-size: 0.65rem; }
+        }
         @media (prefers-reduced-motion: reduce) { .signup-final__video { display: none; } .signup-final { background: #0a0a0a url('images/black-marble.jpg') center/cover; } }
-        @media (max-width: 600px) { .signup-final .reserve { padding: 1.1rem; } .signup-final__works-row { gap: 1rem 1.1rem; } }
+        @media (max-width: 600px) { .signup-final .reserve { padding: 1.1rem; }  }
 
 
         /* ==========================================
