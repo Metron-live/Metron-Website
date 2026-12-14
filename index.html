@@ -2345,6 +2345,8 @@
             background: rgba(0,0,0,0.06);
             z-index: 0;
         }
+        .beta-section { scroll-margin-top: 0; }
+        @media (max-width: 768px) { .beta-section { padding-top: calc(var(--section-v) + 84px); } }
         .beta-section__inner {
             position: relative;
             z-index: 1;
@@ -3317,7 +3319,7 @@
                 <a href="#" style="display: inline-block; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
                     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height: 54px;">
                 </a>
-                <span style="font-family: 'Cardo', serif; font-size: 0.95rem; font-weight: 400; font-style: italic; color: rgba(255,255,255,0.5); letter-spacing: 0.03em;">iPhone only. United States only. Ages 18 and over.</span>
+                <span style="font-family: 'Cardo', serif; font-size: 0.95rem; font-weight: 400; font-style: italic; color: #1a1a1a; letter-spacing: 0.03em;">iPhone only. United States only. Ages 18 and over.</span>
             </div>
         </div>
     </section>
