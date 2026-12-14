@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metron: Your Unfair Advantage | The AI for athletes who win</title>
+    <title>Metron: Your Unfair Advantage | Performance, democratized</title>
 
     <meta property="og:title" content="Metron: Your Unfair Advantage">
     <meta property="og:description" content="Performance, democratized. A training plan built around your goal, your schedule and your gear, with Arete, your AI coach.">
@@ -20,7 +20,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Metron: Your Unfair Advantage">
-    <meta name="twitter:description" content="The AI for athletes who win. Performance, democratized.">
+    <meta name="twitter:description" content="Performance, democratized.">
     <meta name="description" content="Performance, democratized. A training plan built around your goal, your schedule and your gear, with Arete, your AI coach.">
 
     <script defer data-domain="metron.live" src="https://plausible.io/js/script.js"></script>
@@ -2345,6 +2345,8 @@
             background: rgba(0,0,0,0.06);
             z-index: 0;
         }
+        .beta-section { scroll-margin-top: 0; }
+        @media (max-width: 768px) { .beta-section { padding-top: calc(var(--section-v) + 84px); } }
         .beta-section__inner {
             position: relative;
             z-index: 1;
@@ -2405,6 +2407,27 @@
             background: rgba(255,255,255,0.8);
             flex-shrink: 0;
         }
+
+
+        /* Sign-up form (phone or email code), styled with the existing beta-form inputs and .btn buttons */
+        .reserve { text-align: left; font-family: 'Inter', sans-serif; color: #fff; margin-bottom: 2rem; }
+        .reserve__label { display: block; font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 0.6rem; }
+        .reserve__row { display: flex; gap: 0.625rem; }
+        .reserve__input { flex: 1; min-width: 0; padding: 0.85rem 1rem; border: 1.5px solid var(--border-dark); border-radius: 10px; font-size: 0.95rem; font-family: 'Inter', sans-serif; background: url('images/marble.png') center/cover; color: var(--text-primary); transition: border-color var(--ease); }
+        .reserve__input::placeholder { color: var(--text-muted); }
+        .reserve__input:focus { outline: none; border-color: var(--accent); }
+        .reserve__btn { flex-shrink: 0; border: 2px solid rgba(255,255,255,0.55); }
+        .reserve__btn:disabled { opacity: 0.6; cursor: default; }
+        .reserve__consent { display: flex; gap: 0.7rem; align-items: flex-start; margin: 1rem 0 0.5rem; font-size: 0.78rem; line-height: 1.5; color: #fff; }
+        .reserve__consent input { margin-top: 0.15rem; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+        .reserve a { color: #fff; text-decoration: underline; }
+        .reserve__note { font-size: 0.78rem; color: rgba(255,255,255,0.85); margin-top: 0.9rem; }
+        .reserve__error { font-size: 0.9rem; font-weight: 600; color: #ffd2d2; margin-top: 0.9rem; }
+        .reserve__links { font-size: 0.85rem; display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.9rem; }
+        .reserve__links button { background: none; border: 0; padding: 0; font: inherit; color: #fff; text-decoration: underline; cursor: pointer; }
+        .reserve__done { font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: #fff; padding: 0.5rem 0; }
+        .reserve [hidden] { display: none !important; }
+        @media (max-width: 600px) { .reserve__row { flex-direction: column; } .reserve__input { font-size: 16px; } }
 
         .beta-form {
             display: flex;
@@ -2799,7 +2822,7 @@
                 <img src="images/m-cropped.png" alt="M" class="nav__logo-m">
                 <div class="nav__logo-group">
                     <img src="images/metron-cropped.png" alt="Metron" class="nav__logo-wordmark-img">
-                    <span class="nav__logo-subtitle">The AI for athletes who win</span>
+                    <span class="nav__logo-subtitle">Performance, democratized</span>
                 </div>
             </a>
             <div class="nav__links">
@@ -2879,7 +2902,7 @@
                 </a>
                 <a href="#features" class="mega-panel__item">
                     <div class="mega-panel__item-title">Built to win</div>
-                    <div class="mega-panel__item-desc">The AI for athletes who win. A plan built for you, with Arete, your AI coach, in your corner.</div>
+                    <div class="mega-panel__item-desc">Performance, democratized. A plan built for you, with Arete, your AI coach, in your corner.</div>
                 </a>
             </div>
             <div class="mega-panel__featured" style="gap: 1.2rem;">
@@ -3265,11 +3288,38 @@
                 <li>Connect Apple Health</li>
             </ul>
 
+            <div class="reveal reveal-delay-2">
+                <form class="reserve" data-reserve novalidate>
+                    <div data-r="step-contact">
+                        <label class="reserve__label" for="reserve-contact">US phone number or email</label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-contact" data-r="contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="(555) 555-0123 or you@email.com" maxlength="320">
+                            <button type="submit" class="btn btn-primary reserve__btn" data-r="send">Send code</button>
+                        </div>
+                        <label class="reserve__consent" data-r="consent-wrap" hidden>
+                            <input type="checkbox" data-r="consent">
+                            <span>Text me Metron launch news and product updates. By checking this and submitting, you agree to receive recurring automated texts from Metron at the number above. Consent is not a condition of any purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. See our <a href="/privacy.html#text-messages">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</span>
+                        </label>
+                        <p class="reserve__note" data-r="note">We'll email you once when Metron launches.</p>
+                    </div>
+                    <div data-r="step-code" hidden>
+                        <label class="reserve__label" for="reserve-code">Enter the 6-digit code we sent to <span data-r="sent-to"></span></label>
+                        <div class="reserve__row">
+                            <input class="reserve__input" id="reserve-code" data-r="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code">
+                            <button type="submit" class="btn btn-primary reserve__btn" data-r="verify">Confirm</button>
+                        </div>
+                        <p class="reserve__links"><button type="button" data-r="resend">Send a new code</button><button type="button" data-r="back">Use a different number or email</button></p>
+                    </div>
+                    <p class="reserve__error" data-r="error" role="alert" hidden></p>
+                    <p class="reserve__done" data-r="done" role="status" hidden>You're on the list. We'll send you the download link on launch day.</p>
+                </form>
+            </div>
+
             <div class="reveal reveal-delay-3" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;">
                 <a href="#" style="display: inline-block; opacity: 0.9; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
                     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height: 54px;">
                 </a>
-                <span style="font-family: 'Cardo', serif; font-size: 0.95rem; font-weight: 400; font-style: italic; color: rgba(255,255,255,0.5); letter-spacing: 0.03em;">iPhone only. United States only. Ages 18 and over.</span>
+                <span style="font-family: 'Cardo', serif; font-size: 0.95rem; font-weight: 400; font-style: italic; color: #1a1a1a; letter-spacing: 0.03em;">iPhone only. United States only. Ages 18 and over.</span>
             </div>
         </div>
     </section>
@@ -3833,6 +3883,87 @@
                 setFeature(Math.min(2, Math.floor(progress * 3)));
             }, { passive: true });
         }
+
+        // ==========================================
+        // 6. LAUNCH RESERVATION FORMS (phone or email, verified by code). One script, every .reserve module.
+        // ==========================================
+        (function () {
+            const API = 'https://api.metron.live/launch/reservations';
+            let ref = null;
+            try {
+                const r = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+                if (/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{7}$/.test(r)) ref = r;
+            } catch (e) {}
+            function kind(v) {
+                v = v.trim();
+                if (v.indexOf('@') !== -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'email' : 'bad';
+                const d = v.replace(/\D/g, '');
+                if (d.length === 10 || (d.length === 11 && d.charAt(0) === '1')) return 'phone';
+                return 'bad';
+            }
+            async function post(path, body) {
+                const res = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+                if (res.ok) return;
+                let msg = 'Something went wrong. Please try again.';
+                if (res.status === 429) msg = 'Too many tries. Please wait a while and try again.';
+                else if (res.status === 503) msg = 'Sign-up is unavailable right now. Please try again later.';
+                else if (res.status === 400 && path === '/start') msg = 'Check your US phone number or email and try again.';
+                else if (res.status === 400) msg = 'That code did not work. Check it and try again.';
+                throw new Error(msg);
+            }
+            document.querySelectorAll('[data-reserve]').forEach(function (form) {
+                const q = (k) => form.querySelector('[data-r="' + k + '"]');
+                const contactEl = q('contact'), codeEl = q('code'), consentWrap = q('consent-wrap'), consentEl = q('consent');
+                const noteEl = q('note'), errEl = q('error'), stepContact = q('step-contact'), stepCode = q('step-code');
+                const sendBtn = q('send'), verifyBtn = q('verify');
+                let step = 'contact', sentContact = '', sentIsPhone = false;
+                function showError(msg) { errEl.textContent = msg; errEl.hidden = !msg; }
+                function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+                function syncHints() {
+                    const v = contactEl.value.trim();
+                    const isPhone = v !== '' && v.indexOf('@') === -1 && /\d/.test(v);
+                    consentWrap.hidden = !isPhone;
+                    if (!isPhone) consentEl.checked = false;
+                    noteEl.textContent = isPhone ? "We'll text your code, then one text when Metron launches." : "We'll email you once when Metron launches.";
+                }
+                async function sendCode() {
+                    showError('');
+                    const v = contactEl.value.trim(), k = kind(v);
+                    if (k === 'bad') { showError('Enter a US phone number or an email.'); return; }
+                    busy(sendBtn, true, 'Sending');
+                    try {
+                        const body = { contact: v }; if (ref) body.ref = ref;
+                        await post('/start', body);
+                        sentContact = v; sentIsPhone = (k === 'phone');
+                        q('sent-to').textContent = v;
+                        stepContact.hidden = true; stepCode.hidden = false; step = 'code';
+                        codeEl.value = ''; codeEl.focus();
+                    } catch (e) { showError(e.message || 'Something went wrong. Please try again.'); }
+                    finally { busy(sendBtn, false, 'Send code'); }
+                }
+                async function checkCode() {
+                    showError('');
+                    const code = codeEl.value.trim();
+                    if (!/^\d{6}$/.test(code)) { showError('Enter the 6-digit code.'); return; }
+                    busy(verifyBtn, true, 'Checking');
+                    try {
+                        const body = { contact: sentContact, code: code, consent_marketing: sentIsPhone && consentEl.checked }; if (ref) body.ref = ref;
+                        await post('/check', body);
+                        stepContact.hidden = true; stepCode.hidden = true; q('done').hidden = false;
+                    } catch (e) { showError(e.message || 'Something went wrong. Please try again.'); }
+                    finally { busy(verifyBtn, false, 'Confirm'); }
+                }
+                contactEl.addEventListener('input', syncHints);
+                form.addEventListener('submit', function (e) { e.preventDefault(); if (step === 'contact') sendCode(); else checkCode(); });
+                q('resend').addEventListener('click', async function () {
+                    showError('');
+                    try { const b = { contact: sentContact }; if (ref) b.ref = ref; await post('/start', b); showError('A new code is on its way.'); }
+                    catch (e) { showError(e.message); }
+                });
+                q('back').addEventListener('click', function () { showError(''); stepCode.hidden = true; stepContact.hidden = false; step = 'contact'; contactEl.focus(); });
+                syncHints();
+            });
+        })();
 
         // Beta section form
         const betaForm = document.getElementById('beta-form');
