@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Interest List (Under-18 Athletes) | Metron</title>
+    <meta name="description" content="Adults-only parent and legal guardian interest list for future under-18 availability. Metron is for ages 18 and over today.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FAFAF8;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-subtle: rgba(245, 245, 243, 0.9);
+            --text-primary: #1A1A1A;
+            --text-secondary: #444444;
+            --text-muted: #6E6E6E;
+            --border: rgba(26, 26, 26, 0.12);
+            --accent: #D97706;
+            --accent-hover: #B45309;
+            --accent-soft: rgba(217, 119, 6, 0.08);
+            --error: #B91C1C;
+            --error-bg: rgba(185, 28, 28, 0.06);
+            --success: #166534;
+            --success-bg: rgba(22, 101, 52, 0.07);
+        }
+
+        body {
+            font-family: 'Cardo', Georgia, serif;
+            background-color: var(--bg);
+            background-image: url('/images/marble.png');
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 18px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            height: 72px;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            background: rgba(250, 250, 248, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .nav-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo__wordmark {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .nav-back {
+            font-family: 'Cardo', Georgia, serif;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .nav-back:hover,
+        .nav-back:focus-visible {
+            color: var(--accent);
+            outline: none;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 5rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            border-radius: 999px;
+            padding: 0.35rem 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Cardo', Georgia, serif;
+            font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 60ch;
+        }
+
+        .notice-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .notice-box p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .notice-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .notice-box strong {
+            color: var(--text-primary);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.25rem;
+            box-shadow: 0 12px 36px rgba(26, 26, 26, 0.05);
+        }
+
+        .card h2 {
+            font-family: 'Cardo', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-sub {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .field {
+            margin-bottom: 1.5rem;
+        }
+
+        .field label {
+            display: block;
+            font-family: 'Cardo', Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .field-help {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+        }
+
+        .field input[type="email"],
+        .field select {
+            width: 100%;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: #FFFFFF;
+            border: 1px solid rgba(26, 26, 26, 0.22);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field input[type="email"]:focus,
+        .field select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 1rem 1.1rem;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 1.75rem;
+        }
+
+        .checkbox-field input[type="checkbox"] {
+            margin-top: 0.25rem;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checkbox-field label {
+            font-family: 'Cardo', Georgia, serif;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #FFFFFF;
+            background: #1A1A1A;
+            border: 1px solid #1A1A1A;
+            border-radius: 10px;
+            padding: 0.95rem 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        }
+
+        .submit-btn:hover:not(:disabled),
+        .submit-btn:focus-visible:not(:disabled) {
+            background: var(--accent);
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status-msg {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 1rem 1.15rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+
+        .status-msg--success {
+            background: var(--success-bg);
+            border: 1px solid rgba(22, 101, 52, 0.25);
+            color: var(--success);
+        }
+
+        .status-msg--error {
+            background: var(--error-bg);
+            border: 1px solid rgba(185, 28, 28, 0.25);
+            color: var(--error);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2.75rem 0 2rem;
+        }
+
+        .divider__line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider__heptagon {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 1.4;
+        }
+
+        .privacy-section h2 {
+            font-family: 'Cardo', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .privacy-section p,
+        .privacy-section li {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .privacy-section ul {
+            padding-left: 1.35rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .privacy-section a {
+            color: var(--accent-hover);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .privacy-section a:hover {
+            color: var(--text-primary);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(250, 250, 248, 0.9);
+            padding: 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .footer-links a {
+            font-family: 'Cardo', Georgia, serif;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 0 1.25rem; }
+            main { padding: 3rem 1.15rem 3.5rem; }
+            .card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" aria-label="Metron home">
+                <svg width="28" height="22" viewBox="0 0 56 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <mask id="nav-dot-mask">
+                        <rect width="56" height="44" fill="white"/>
+                        <circle cx="28" cy="22" r="4" fill="black"/>
+                    </mask>
+                    <g mask="url(#nav-dot-mask)">
+                        <path d="M0 44L14 0L28 22L14 44H0Z" fill="#1A1A1A"/>
+                        <path d="M28 22L42 0L56 44H42L28 22Z" fill="#1A1A1A"/>
+                    </g>
+                </svg>
+                <span class="nav-logo__wordmark">Metron</span>
+            </a>
+            <a href="/" class="nav-back">&larr; Back to Metron</a>
+        </div>
+    </nav>
+
+    <main>
+        <span class="eyebrow">Adults Only &middot; Ages 18+</span>
+        <h1>Parent &amp; Guardian Interest List</h1>
+        <p class="lead">
+            Metron is for ages 18 and over today. If you are a parent or legal guardian of an athlete ages 13 to 17, you can leave your own email address below so we can notify you if that changes.
+        </p>
+
+        <div class="notice-box" role="note">
+            <p><strong>Ages 18 and over at launch.</strong> The Metron app is currently available only to adults age 18 and older.</p>
+            <p><strong>No date is promised.</strong> Joining this list does not create an account, does not reserve access, and does not promise any release date or timeline.</p>
+            <p><strong>Adults only &mdash; do not submit teen details.</strong> This form is strictly for parents and legal guardians. Please do not enter a teen&rsquo;s email address or personal details.</p>
+        </div>
+
+        <section class="card" aria-labelledby="waitlist-heading">
+            <h2 id="waitlist-heading">Notify me when under-18 eligibility changes</h2>
+            <p class="card-sub">We collect only your email address and your athlete&rsquo;s age band.</p>
+
+            <form id="parent-waitlist-form" action="https://formspree.io/f/xkogdvbl" method="POST">
+                <div class="field">
+                    <label for="parent-email">Parent or guardian email address</label>
+                    <input
+                        type="email"
+                        id="parent-email"
+                        name="email"
+                        placeholder="parent@example.com"
+                        autocomplete="email"
+                        inputmode="email"
+                        required
+                    >
+                    <span class="field-help">Enter your own adult email address only. Do not enter a teen&rsquo;s email address.</span>
+                </div>
+
+                <div class="field">
+                    <label for="athlete-age-band">Athlete age band</label>
+                    <select id="athlete-age-band" name="athlete_age_band" required>
+                        <option value="" disabled selected>Select an age band</option>
+                        <option value="13-15">13 to 15</option>
+                        <option value="16-17">16 to 17</option>
+                    </select>
+                    <span class="field-help">Age band only. Do not share a date of birth or any identifying details about your teen.</span>
+                </div>
+
+                <div class="checkbox-field">
+                    <input
+                        type="checkbox"
+                        id="adult-confirmation"
+                        name="adult_confirmation"
+                        value="confirmed_18_plus_parent_or_guardian"
+                        required
+                    >
+                    <label for="adult-confirmation">
+                        I confirm that I am at least 18 years old and a parent or legal guardian, and that the email address above belongs to me.
+                    </label>
+                </div>
+
+                <button type="submit" id="waitlist-submit" class="submit-btn">Join Parent Interest List</button>
+            </form>
+
+            <div id="waitlist-success" class="status-msg status-msg--success" role="status" aria-live="polite">
+                <strong>You&rsquo;re on the parent interest list.</strong> We have recorded your email address and selected age band. We will only use this to let you know if Metron&rsquo;s 18-and-over eligibility changes in the future.
+            </div>
+
+            <div id="waitlist-error" class="status-msg status-msg--error" role="alert" aria-live="polite">
+                Something went wrong while submitting your request. Please check your details and try again, or email <a href="mailto:privacy@metron.live">privacy@metron.live</a>.
+            </div>
+        </section>
+
+        <div class="divider" aria-hidden="true">
+            <div class="divider__line"></div>
+            <svg class="divider__heptagon" viewBox="0 0 20 20"><polygon points="10,1 17,4.5 19,12 14.5,18.5 5.5,18.5 1,12 3,4.5"/></svg>
+            <div class="divider__line"></div>
+        </div>
+
+        <section class="privacy-section" aria-labelledby="what-we-collect-heading">
+            <h2 id="what-we-collect-heading">What we collect &mdash; and what we never ask for here</h2>
+            <ul>
+                <li><strong>Collected:</strong> Only the adult parent or legal guardian&rsquo;s email address, the selected athlete age band (13 to 15 or 16 to 17), and your 18+ parent/guardian confirmation.</li>
+                <li><strong>Not collected:</strong> No teen name, no teen email address, no school, no date of birth, no photo, and no health, wellness, or activity information about your teen.</li>
+                <li><strong>Purpose:</strong> Solely to notify parents and legal guardians if Metron later changes its 18-and-over eligibility. This page makes no medical, clinical, or training claims and is not medical advice.</li>
+                <li><strong>Removal:</strong> To remove your email address from this interest list at any time, email <a href="mailto:privacy@metron.live">privacy@metron.live</a>.</li>
+            </ul>
+            <p>
+                Review our <a href="/privacy.html">Privacy Policy</a>, <a href="/terms.html">Terms of Service</a>, and <a href="/health-data-privacy.html">Consumer Health Data Privacy Policy</a> for full details on how Metron Health AI, Inc. handles information.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="/" class="footer-logo">Metron</a>
+            <div class="footer-links">
+                <a href="/privacy.html">Privacy</a>
+                <a href="/terms.html">Terms</a>
+                <a href="/health-data-privacy.html">Consumer Health Data Privacy</a>
+                <a href="/support.html">Support</a>
+                <a href="/parents.html">Parent Waitlist (Under 18)</a>
+            </div>
+            <span class="footer-copy">&copy; 2026 Metron Health AI, Inc.</span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var ALLOWED_BANDS = { '13-15': true, '16-17': true };
+            var form = document.getElementById('parent-waitlist-form');
+            var emailInput = document.getElementById('parent-email');
+            var bandSelect = document.getElementById('athlete-age-band');
+            var adultCheckbox = document.getElementById('adult-confirmation');
+            var submitBtn = document.getElementById('waitlist-submit');
+            var successEl = document.getElementById('waitlist-success');
+            var errorEl = document.getElementById('waitlist-error');
+
+            if (!form) return;
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                errorEl.style.display = 'none';
+
+                if (!form.checkValidity() || !ALLOWED_BANDS[bandSelect.value] || !adultCheckbox.checked) {
+                    form.reportValidity();
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+
+                try {
+                    var formData = new FormData();
+                    formData.append('email', emailInput.value.trim());
+                    formData.append('athlete_age_band', bandSelect.value);
+                    formData.append('adult_confirmation', adultCheckbox.value);
+
+                    var response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Submission failed with status ' + response.status);
+                    }
+
+                    form.style.display = 'none';
+                    successEl.style.display = 'block';
+                } catch (err) {
+                    errorEl.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Join Parent Interest List';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
